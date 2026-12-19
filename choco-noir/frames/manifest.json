@@ -1,0 +1,7 @@
+{
+  "frameCount": 540,
+  "fps": 10,
+  "pattern": "f%04d.webp",
+  "desktop": {"width": 1600, "height": 900, "path": "frames/desktop/"},
+  "mobile": {"width": 960, "height": 540, "path": "frames/mobile/"}
+}
