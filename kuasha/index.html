@@ -1,210 +1,187 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kuasha — Clear answers from foggy notes</title>
-<meta name="description" content="Kuasha is a fictional AI workspace concept. A design demo.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;color:#10201E;background:#F6F4EF}
-a{color:inherit;text-decoration:none}
-h1,h2,.mark,.line{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em}
-.track{height:400vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden}
-.hero,.next{position:absolute;inset:0}
-.hero{background:#d9d0d8}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 100%}
-.rope,.glyphs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.car{position:absolute;left:0;top:0;width:140px;transform-origin:50% 6%;will-change:transform}
-nav{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:24px 48px;z-index:3}
-.mark{font-size:24px;font-weight:700}
-.links{display:flex;gap:32px;font-size:15px;position:absolute;left:50%;transform:translateX(-50%)}
-.menu{display:none;background:none;border:0;font:600 15px Inter,sans-serif;color:inherit}
-.btn{display:inline-block;border-radius:6px;padding:14px 24px;font-weight:600;font-size:15px;background:#fff;position:relative;overflow:hidden}
-.primary{background:#E8A317}
-.primary:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 4s ease-in-out infinite}
-@keyframes shine{0%,60%{left:-60%}90%,100%{left:130%}}
-.copy{position:absolute;left:0;right:0;top:13%;text-align:center;padding:0 24px;z-index:2}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em}
-h1{font-size:clamp(48px,min(6.2vw,10vh),88px);line-height:1;margin:16px 0}
-h1 span{display:block}
-.sub{max-width:520px;margin:0 auto 24px;line-height:1.6}
-.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.tags{position:absolute;left:48px;bottom:32px;display:flex;gap:8px}
-.tags li{list-style:none;font-size:13px;padding:8px 12px;border-radius:6px;background:rgba(255,255,255,.85)}
-.in{animation:in .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*120ms)}
-@keyframes in{from{opacity:0;transform:translateY(16px);filter:blur(8px)}}
-.fog{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-.line{position:absolute;left:0;right:0;top:46%;text-align:center;font-size:clamp(28px,4vw,52px);font-weight:600;padding:0 24px;z-index:6;opacity:0;pointer-events:none}
-.next{background:#F6F4EF;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;opacity:0;visibility:hidden}
-h2{font-size:clamp(32px,4.4vw,60px);line-height:1.05;text-align:center;margin-bottom:32px}
-.mock{width:min(640px,100%);display:grid;gap:12px}
-.search,.card{background:#fff;border:1px solid #E2DED4;border-radius:6px;padding:18px 20px}
-.search{color:#4d5a58}
-.card p{line-height:1.6;margin-bottom:16px}
-.src{display:inline-block;font-size:13px;border:1px solid #E8A317;border-radius:6px;padding:6px 10px;margin:0 8px 8px 0}
-.note{font-size:13px;margin-top:24px;color:#66716f;text-align:center}
-@media (max-width:720px){
- nav{padding:16px 20px}
- .menu{display:block}
- .links{display:none;position:absolute;right:20px;left:auto;top:56px;transform:none;flex-direction:column;gap:16px;background:#fff;padding:20px;border-radius:6px}
- .links.open{display:flex}
- nav>.btn{display:none}
- .copy{top:12%}
- h1{font-size:clamp(34px,10.2vw,48px)}
- .row{flex-direction:column;max-width:280px;margin:0 auto}
- .bg{object-position:75% 100%}
- .car{width:90px}
- .tags{left:12px;right:12px;bottom:16px;justify-content:center;flex-wrap:wrap}
-}
-@media (prefers-reduced-motion:reduce){
- .track{height:auto}
- .stage{position:static;height:auto;overflow:visible}
- .hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
- .next{position:relative;min-height:100vh;opacity:1;visibility:visible}
- .fog,.line{display:none}
- .in,.primary:after{animation:none}
-}
-</style>
+<meta name="description" content="Kuasha is a fictional AI workspace concept that answers questions from your notes and shows the source. Interactive design demo.">
+<meta name="theme-color" content="#F6F4EF">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bricolage.woff2" crossorigin>
+<link rel="preload" as="image" href="background-1920.webp" imagesrcset="background-1920.webp 1920w, background.webp 2688w" imagesizes="max(100vw, 178vh)">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className='js'</script>
+<script src="app.js" defer></script>
 </head>
 <body>
-<main class="track">
-<div class="stage">
- <section class="next" id="how">
-  <h2>Every note, one clear answer.</h2>
-  <div class="mock">
-   <div class="search">What did we decide about the launch date?</div>
-   <div class="card">
-    <p>The launch moved to the second week of March, so the team has time to finish onboarding tests.</p>
-    <span class="src">Meeting notes, 12 Feb</span><span class="src">Voice memo, 14 Feb</span>
-   </div>
-  </div>
-  <p class="note">Kuasha is a fictional product. This page is a design demo.</p>
- </section>
- <section class="hero">
-  <img class="bg" src="background.webp" alt="Misty terraced tea gardens at dawn with a small tea stall">
-  <svg class="rope" aria-hidden="true"><path fill="none" stroke="#2f3b3a" stroke-width="1.5"/></svg>
-  <img class="car" src="cablecar.webp" alt="">
-  <canvas class="glyphs" aria-hidden="true"></canvas>
-  <nav>
-   <a class="mark in" style="--i:0" href="#">Kuasha</a>
-   <div class="links in" style="--i:1" id="links"><a href="#how">Product</a><a href="#how">Use cases</a><a href="#how">Pricing</a><a href="#how">Journal</a></div>
-   <a class="btn primary in" style="--i:2" href="#how">Try free</a>
-   <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<a class="skip" href="#product">Skip to the demo</a>
+<header class="bar">
+  <a class="mark" href="#top">Kuasha</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#product">Product</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#use-cases">Use cases</a>
+    <a href="#faq">FAQ</a>
   </nav>
-  <div class="copy">
-   <p class="eyebrow in" style="--i:3">YOUR SECOND MEMORY</p>
-   <h1><span class="in" style="--i:4">Clear answers from</span><span class="in" style="--i:5">foggy notes.</span></h1>
-   <p class="sub in" style="--i:6">Drop in notes, links and voice memos. Ask a question and get an answer that points to its source.</p>
-   <div class="row in" style="--i:7"><a class="btn primary" href="#how">Start writing</a><a class="btn" href="#how">See how it works</a></div>
+  <a class="btn primary small bar-cta" href="#product">Explore the demo</a>
+</header>
+
+<main id="top">
+<div class="track">
+  <div class="stage">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="bg" src="background-1920.webp" srcset="background-1920.webp 1920w, background.webp 2688w" sizes="max(100vw, 178vh)" width="1920" height="1080" alt="Misty terraced tea gardens at dawn with a small tea stall" fetchpriority="high">
+      <svg class="rope" aria-hidden="true"><path fill="none" stroke="#2f3b3a" stroke-width="1.5"/></svg>
+      <img class="car" src="cablecar-420.webp" width="420" height="455" alt="">
+      <canvas class="glyphs" aria-hidden="true"></canvas>
+      <div class="copy">
+        <p class="eyebrow in" style="--i:0">YOUR AI-POWERED SECOND MEMORY</p>
+        <h1 id="hero-title"><span class="in" style="--i:1">Clear answers</span> <span class="in" style="--i:2">from foggy notes.</span></h1>
+        <p class="sub in" style="--i:3">Capture notes, links and voice memos. Ask anything and get answers grounded in your own sources.</p>
+        <div class="row in" style="--i:4"><a class="btn primary" href="#product">Explore the demo</a><a class="btn" href="#how-it-works">How it works</a></div>
+      </div>
+      <a class="cue" href="#product"><span>Scroll to clear the fog</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      <button class="pause" type="button" aria-pressed="false">Pause motion</button>
+    </section>
+    <canvas class="fog" aria-hidden="true"></canvas>
+    <p class="line">Now ask. The fog lifts.</p>
   </div>
-  <ul class="tags in" style="--i:8"><li>Private</li><li>Searchable</li><li>Works offline</li></ul>
- </section>
- <canvas class="fog" aria-hidden="true"></canvas>
- <p class="line">Now ask. The fog lifts.</p>
 </div>
+
+<section class="product" id="product" aria-labelledby="product-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="product-title">Ask your notes. Check the source.</h2>
+      <p>Pick a collection, read the answer, then open a citation to see the sentence behind it.</p>
+    </div>
+    <div class="app">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>kuasha — demo workspace</span></div>
+      <div class="panes">
+        <div class="library" role="group" aria-label="Library">
+          <p class="label">Library</p>
+          <button type="button" data-set="launch" aria-pressed="true">Launch planning<small>2 notes</small></button>
+          <button type="button" data-set="research" aria-pressed="false">Onboarding research<small>2 notes</small></button>
+          <button type="button" data-set="voice" aria-pressed="false">Team voice memos<small>2 transcripts</small></button>
+        </div>
+        <div class="answer">
+          <p class="label">Question</p>
+          <h3 id="question">What did we decide about the launch date?</h3>
+          <div class="reveal" id="reply" aria-live="polite">
+            <p>The team moved the launch to <strong>Tuesday, 16 March</strong>. <button type="button" class="cite" data-src="0" aria-label="Source 1: Launch sync notes">1</button></p>
+            <p>The extra week is for finishing the onboarding tests before anyone new signs up. <button type="button" class="cite" data-src="1" aria-label="Source 2: Voice memo from Ira">2</button></p>
+          </div>
+          <p class="hint">Sample data only. No AI is running in this demo.</p>
+        </div>
+        <aside class="source" aria-label="Source preview">
+          <div id="preview">
+            <article class="note">
+              <p class="label">Source 1 · Meeting notes</p>
+              <h4>Launch sync, 12 February</h4>
+              <p>Present: Ira, Sam, Noor. <mark>We are moving the launch from 9 March to Tuesday, 16 March.</mark> Sam will update the announcement draft.</p>
+            </article>
+            <article class="note">
+              <p class="label">Source 2 · Voice memo transcript</p>
+              <h4>Ira, 14 February</h4>
+              <p>Quick one before I forget. <mark>The extra week is so we can finish the onboarding tests before anyone new signs up.</mark> Noor has the list.</p>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <dialog class="drawer" aria-label="Source preview">
+      <form method="dialog"><button class="btn small" autofocus>Close</button></form>
+      <div id="drawer-body"></div>
+    </dialog>
+  </div>
+</section>
+
+<section class="steps" id="how-it-works" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">From capture to clarity</h2>
+    <ol>
+      <li>
+        <div><h3>Capture</h3><p>Drop in a note, paste a link or add a voice memo. It stays in its own words.</p></div>
+        <div class="ui" aria-label="Example: three captured items">
+          <p class="item"><b>Note</b>Launch sync, 12 February</p>
+          <p class="item"><b>Link</b>Article on first-run checklists</p>
+          <p class="item"><b>Memo</b>Ira, 14 February · 0:42</p>
+        </div>
+      </li>
+      <li>
+        <div><h3>Ask</h3><p>Type the question the way you would ask a colleague who was in the room.</p></div>
+        <div class="ui" aria-label="Example: a question"><p class="ask">What did we decide about the launch date?<span aria-hidden="true">↵</span></p></div>
+      </li>
+      <li>
+        <div><h3>Verify</h3><p>Every claim carries a number. Open it and read the original sentence yourself.</p></div>
+        <div class="ui" aria-label="Example: a highlighted source sentence"><p class="quote"><mark>We are moving the launch from 9 March to Tuesday, 16 March.</mark></p><small>Launch sync, 12 February</small></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="benefits" aria-labelledby="benefit-title">
+  <div class="wrap">
+    <h2 id="benefit-title">Built for remembering why</h2>
+    <article class="b1">
+      <div><h3>One place for what you know</h3><p>Meeting notes, saved links and spoken thoughts sit side by side, so one question can reach all three.</p></div>
+      <div class="stack" aria-hidden="true"><p>Meeting note</p><p>Saved link</p><p>Voice memo</p></div>
+    </article>
+    <article class="b2">
+      <div><h3>Answers that show their source</h3><p>An answer is only as useful as your ability to check it. Each sentence points back to where it came from.</p></div>
+      <p class="big">The launch is on <mark>16 March</mark>.<sup>1</sup></p>
+    </article>
+    <article class="b3">
+      <div><h3>The decision, without the dig</h3><p>Ask for the outcome and see the trail that led to it, in order.</p></div>
+      <ol class="trail"><li><b>9 Mar</b>Original date</li><li><b>12 Feb</b>Decision to move</li><li><b>16 Mar</b>New launch date</li></ol>
+    </article>
+  </div>
+</section>
+
+<section class="uses" id="use-cases" aria-labelledby="uses-title">
+  <div class="wrap">
+    <h2 id="uses-title">Three ways to use it</h2>
+    <article>
+      <h3>Researchers</h3>
+      <ol><li><b>Collect</b>Interview notes and saved papers after each session.</li><li><b>Ask</b>“Where did people get stuck during setup?”</li><li><b>Check</b>Open the quoted interview before it goes in the report.</li></ol>
+    </article>
+    <article>
+      <h3>Creative teams</h3>
+      <ol><li><b>Collect</b>Briefs, reference links and feedback memos for a campaign.</li><li><b>Ask</b>“What did the client say about the colour direction?”</li><li><b>Check</b>Read the exact feedback before the next round.</li></ol>
+    </article>
+    <article>
+      <h3>Busy professionals</h3>
+      <ol><li><b>Collect</b>A thirty-second memo on the way out of each meeting.</li><li><b>Ask</b>“What did I promise to send this week?”</li><li><b>Check</b>Open the memo and confirm who asked and by when.</li></ol>
+    </article>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title">Questions, answered plainly</h2>
+    <div>
+      <details><summary>How would Kuasha work?</summary><p>In the concept, you add notes, links and voice memos. When you ask a question, it finds the relevant passages, writes a short answer and cites each one.</p></details>
+      <details><summary>Is there a real AI behind this demo?</summary><p>No. The questions, answers and notes are written in advance and run in your browser.</p></details>
+      <details><summary>Can I upload my own notes?</summary><p>No. The demo has no upload, account, checkout or sign-up form.</p></details>
+      <details><summary>What if the sources do not answer a question?</summary><p>The intended behaviour is to say so rather than guess. This demo only offers questions its sample notes can answer.</p></details>
+      <details><summary>Is Kuasha a product I can buy?</summary><p>No. Kuasha is a fictional brand made for a design concept.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap">
+    <h2 id="final-title">Find clarity in what you already know.</h2>
+    <a class="btn primary" href="#product">Back to the demo</a>
+  </div>
+</section>
 </main>
-<script>
-(()=>{
-const $=s=>document.querySelector(s);
-const menu=$('.menu'),links=$('#links');
-document.querySelectorAll('a[href="#how"]').forEach(a=>a.onclick=e=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;e.preventDefault();links.classList.remove("open");scrollTo({top:document.body.scrollHeight,behavior:"smooth"})});
-menu.onclick=()=>menu.setAttribute('aria-expanded',links.classList.toggle('open'));
-const track=$('.track'),stage=$('.stage'),hero=$('.hero'),next=$('.next'),copy=$('.copy'),tags=$('.tags'),
- car=$('.car'),path=$('.rope path'),fog=$('.fog'),line=$('.line'),glyph=$('.glyphs'),
- fx=fog.getContext('2d'),gx=glyph.getContext('2d'),
- still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W,H,mobile,letters=[],puffs=[],sprites=[];
-const clamp=v=>Math.max(0,Math.min(1,v)),ease=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 
-/* soft wispy puff sprites from layered value noise */
-function sprite(r,g,b){
- const S=192,c=document.createElement('canvas');c.width=c.height=S;
- const x=c.getContext('2d'),im=x.createImageData(S,S),grid=Array.from({length:64*64},rnd);
- const n=(u,v)=>{const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,s=a*a*(3-2*a),t=b*b*(3-2*b),
-  p=(i,j)=>grid[(j&63)*64+(i&63)];
-  return (p(i,j)*(1-s)+p(i+1,j)*s)*(1-t)+(p(i,j+1)*(1-s)+p(i+1,j+1)*s)*t};
- const ox=rnd()*40,oy=rnd()*40;
- for(let j=0;j<S;j++)for(let i=0;i<S;i++){
-  const u=i/S,v=j/S,f=.55*n(ox+u*5,oy+v*5)+.3*n(ox+u*11,oy+v*11)+.15*n(ox+u*23,oy+v*23);
-  const d=Math.hypot(u-.5,v-.5)*2+(f-.5)*1.1,k=(j*S+i)*4;
-  im.data[k]=r;im.data[k+1]=g;im.data[k+2]=b;
-  im.data[k+3]=255*ease(0,.75,1-d)*clamp(.35+f*1.1)*(1-ease(.8,1,Math.hypot(u-.5,v-.5)*2));
- }
- x.putImageData(im,0,0);return c;
-}
-
-function size(){
- W=stage.clientWidth;H=still?hero.clientHeight:stage.clientHeight;mobile=W<=720;
- glyph.width=W;glyph.height=H;fog.width=Math.ceil(W/2);fog.height=Math.ceil(stage.clientHeight/2);
- seed=11;const chars='অআকখগমনরলসতপabcdefgkmnrst';
- letters=Array.from({length:mobile?15:30},()=>({x:rnd(),y:.68+rnd()*.28,p:rnd()*6.3,c:chars[Math.floor(rnd()*chars.length)]}));
- puffs=[];
- (mobile?[1,2]:[0,1,2]).forEach(layer=>{
-  const count=Math.round([26,22,16][layer]*(mobile?.6:1));
-  for(let i=0;i<count;i++)puffs.push({layer,tx:(i%6+rnd())/6*1.2-.1,ty:rnd()*1.1-.05,
-   ox:(rnd()-.5)*.14,oy:(rnd()-.5)*.05,s:.6+rnd()*.7,p:rnd()*6.3,k:Math.floor(rnd()*3),d:rnd()*.12});
- });
-}
-
-const ropeY=(t)=>H*(mobile?.66:.6)+Math.sin(Math.PI*t)*H*.035;
-function drawHero(t){
- let d='';for(let i=0;i<=40;i++)d+=(i?'L':'M')+(W*i/40)+' '+ropeY(i/40);
- path.setAttribute('d',d);
- const cw=mobile?90:140,ch=cw*1276/1178,u=still?.12:1-((t/24000+.12)%1),px=u*(W+cw*2)-cw;
- car.style.transform=`translate(${px-cw/2}px,${ropeY(clamp(px/W))-ch*.06}px) rotate(${still?0:Math.sin(t/900)*1.5}deg)`;
- gx.clearRect(0,0,W,H);gx.font=`${mobile?12:14}px monospace`;gx.fillStyle='#fff';
- letters.forEach(l=>{gx.globalAlpha=.55+.25*Math.sin(t/1100+l.p);
-  gx.fillText(l.c,l.x*W+Math.sin(t/2600+l.p)*8,l.y*H+Math.cos(t/2100+l.p)*6)});
-}
-if(!still)setInterval(()=>{const chars='অআকখগমনরলসতপabcdefgkmnrst';
- for(let i=0;i<4;i++){const l=letters[Math.random()*letters.length|0];if(l)l.c=chars[Math.random()*chars.length|0]}},400);
-
-function drawFog(t,p){
- const w=fog.width,h=fog.height,big=Math.max(w,h),open=ease(.85,.99,p);
- fx.clearRect(0,0,w,h);
- if(p<=.002)return;
- puffs.forEach(q=>{
-  const l=q.layer,g=ease(l*.08+q.d,.55+l*.05+q.d*.5,p);
-  const born=ease(l*.1+q.d*.5,l*.1+q.d*.5+.14,p);if(!born)return;
-  const vx=(.48+q.ox)*w,vy=(.65+q.oy)*h;
-  let x=vx+(q.tx*w-vx)*g+Math.sin(t/3200+q.p)*w*.015*(l+1);
-  const y=vy+(q.ty*h-vy)*g+Math.cos(t/4100+q.p)*h*.01;
-  const s=big*(.05+g*[.3,.4,.52][l])*q.s;
-  x+=(q.tx<.5?-1:1)*open*w*(.8+l*.2);
-  fx.globalAlpha=born*([.5,.65,.8][l])*(1-ease(.93,1,p));
-  fx.drawImage(sprites[q.k],x-s,y-s*.65,s*2,s*1.3);
- });
- const solid=ease(.45,.68,p)*(1-ease(.85,.95,p));
- if(solid){fx.globalAlpha=solid;fx.fillStyle='#E9ECEA';fx.fillRect(0,0,w,h)}
- fx.globalAlpha=1;
-}
-
-let smooth=0;
-function frame(t){
- if(still){drawHero(t);return}
- const target=clamp(-track.getBoundingClientRect().top/(track.offsetHeight-stage.offsetHeight||1));
- smooth+=(target-smooth)*.09;if(Math.abs(target-smooth)<.0005)smooth=target;
- const p=smooth,gone=p>.75;
- if(!gone)drawHero(t);
- hero.style.visibility=gone?'hidden':'visible';hero.style.opacity=gone?0:1;
- next.style.visibility=gone?'visible':'hidden';next.style.opacity=gone?1:0;
- const f=ease(.45,.62,p);
- [copy,tags].forEach(el=>{el.style.opacity=f?1-f:'';el.style.filter=f?`blur(${f*10}px)`:''});
- line.style.opacity=ease(.72,.78,p)*(1-ease(.85,.91,p));
- drawFog(t,p);
- requestAnimationFrame(frame);
-}
-/* fill-mode from the load animation would override scroll fading */
-tags.addEventListener('animationend',()=>tags.classList.remove('in'));
-sprites=[sprite(236,232,230),sprite(233,236,234),sprite(240,233,229)];
-addEventListener('resize',()=>{size();if(still)drawHero(0)});
-size();
-if(still){car.complete?drawHero(0):car.onload=()=>drawHero(0);drawHero(0)}else requestAnimationFrame(frame);
-})();
-</script>
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top">Kuasha</a>
+    <nav aria-label="Footer"><a href="#product">Product</a><a href="#how-it-works">How it works</a><a href="#use-cases">Use cases</a><a href="#faq">FAQ</a></nav>
+    <p>Kuasha is a fictional product. This site is a design demo.</p>
+  </div>
+</footer>
 </body>
 </html>
