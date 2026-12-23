@@ -6,7 +6,7 @@ const header = $('.header');
 const menu = $('.menu-toggle');
 const chapters = all('.chapter');
 const progress = $('.progress');
-const obstacles = all('.intro, .chapter h2, .ingredient, .frames, .ritual li, .benefit-art, .benefits li, .shop-art, .purchase, .cta-copy, .footer-top, .fine, footer .wordmark');
+const obstacles = all('.intro, .sun-ribbon, .story-copy, .formula-note, .chapter h2, .ingredient, .frames, .ritual li, .benefit-art, .benefits li, .shop-art, .purchase, .cta-copy, .footer-top, .fine, footer .wordmark');
 const phone = matchMedia('(max-width: 700px)');
 let lenis;
 
@@ -35,6 +35,9 @@ phone.addEventListener('change', () => toggleMenu(false));
 
 let current = -1;
 function updatePage() {
+  const quick = $('.quick-buy');
+  const buyRect = $('.buy').getBoundingClientRect();
+  quick.hidden = !phone.matches || $('.shop').getBoundingClientRect().top > 90 || buyRect.bottom < innerHeight - 2;
   header.classList.toggle('scrolled', scrollY > 80);
   const rects = chapters.map(section => section.getBoundingClientRect());
   const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
@@ -49,7 +52,7 @@ function updatePage() {
     const rect = element.getBoundingClientRect();
     return rect.left < indicator.right + 6 && rect.top < indicator.bottom + 6 && rect.bottom > indicator.top - 6;
   }));
-  progress.classList.toggle('light', rects[3].top < indicator.top && rects[3].bottom > indicator.top);
+  progress.classList.toggle('light', [1,3].some(i => rects[i].top < indicator.top && rects[i].bottom > indicator.top));
 }
 window.addEventListener('scroll', updatePage, { passive: true });
 window.addEventListener('resize', updatePage);
@@ -65,9 +68,6 @@ function loadNear(element, callback) {
   }, { rootMargin: '100% 0px' });
   observer.observe(element);
 }
-const tilted = $('.float .tilted');
-loadNear($('.marquee'), () => { tilted.src = tilted.dataset.src; });
-
 // Use native anchor behaviour in the static version.
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
@@ -90,40 +90,50 @@ document.addEventListener('click', event => {
 });
 
 function dripScene() {
-  $('.ambient').hidden = false;
-  const scene = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: {
-      id: 'drop', trigger: '.drip', start: 'top top', pin: true,
-      end: () => '+=' + innerHeight * (phone.matches ? 1.25 : 1.85),
-      scrub: true, anticipatePin: 1
+  const video = $('.tide video');
+  const playhead = {time:0};
+  // Decode one seek at a time, dropping any superseded scroll positions.
+  function seek() {
+    if (!video.seeking && video.readyState && Math.abs(video.currentTime-playhead.time) > .026)
+      video.currentTime = playhead.time;
+  }
+  video.addEventListener('seeked', seek);
+  video.addEventListener('loadeddata',()=>video.removeAttribute('poster'),{once:true});
+  video.addEventListener('loadedmetadata', seek);
+  loadNear($('.drip'), () => {
+    if (!reduced.matches && !video.src) {
+      video.preload='auto';
+      // Local previews may not implement byte range requests. Keep the short
+      // scrub clip in a single seekable buffer for the lifetime of this page.
+      fetch(video.dataset.film).then(r=>{
+        if(!r.ok)throw new Error('Film unavailable');
+        return r.blob();
+      }).then(blob=>{
+        video.src=URL.createObjectURL(blob);
+        video.load();
+        const player=$('.cinema video');
+        if(!player.closest('dialog').open)player.src=video.src;
+      }).catch(()=>{video.src=video.dataset.film});
     }
   });
-  // Both halves start from the same photograph. The tip ends at 40.2%
-  // and the neck starts at 46%, leaving space for a detached drop.
-  gsap.from('.drip h2 span:first-child', {
-    y: 42, opacity: 0, immediateRender: false, duration: .8, ease: 'power3.out',
-    scrollTrigger: { trigger: '.drip', start: 'top 78%', once: true }
-  });
-  gsap.from('.pipette', { yPercent: 11, ease: 'power2.out',
-    scrollTrigger: {trigger: '.drip', start: 'top 62%', end: 'top top', scrub: true} });
-  scene.to('.ambient', { opacity: 0, duration: .01, onComplete: () => $('.ambient').hidden = true,
-      onReverseComplete: () => $('.ambient').hidden = false }, .13)
-    .to('.artwork', {scale:1.08, duration:.68}, 0)
-    .to('.artwork', {scale:1, duration:.32, ease:'power2.out'}, .68)
-    .to('.open', { yPercent: 52, opacity: 0, duration: .27, ease: 'power2.in' }, .13)
-    .to('.pipette', { clipPath: 'inset(0 0 59.8%)', duration: .05 }, .27)
-    .to('.falling', { opacity: 1, duration: .03 }, .27)
-    .to('.falling', { yPercent: 575, scaleY: 1.15, duration: .39, ease: 'power1.in' }, .32)
-    .to('.falling', { opacity: 0, scaleY: .52, duration: .04 }, .69)
-    .fromTo('.splash', { scale: .6 }, { scale: 1, opacity: 1, duration: .2, ease: 'power3.out' }, .7)
-    .to('.impact', { opacity: 1, duration: .07 }, .69)
-    .to('.impact', { opacity: .48, duration: .24 }, .76)
-    .from('.drip h2 span:last-child', { y: 42, autoAlpha: 0, duration: .2, ease: 'power2.out' }, .73);
+  const scene = gsap.timeline({defaults:{ease:'none'},scrollTrigger:{
+    id:'drop',trigger:'.drip',start:'top top',pin:true,anticipatePin:1,
+    end:()=>'+='+innerHeight*(phone.matches?1.18:1.5),scrub:.16
+  }});
+  scene.from('.pipette',{yPercent:10,duration:.18,ease:'power1.out'},0)
+    .to('.ambient',{autoAlpha:0,duration:.03},.12)
+    .to('.open',{yPercent:45,opacity:0,duration:.2,ease:'power1.in'},.12)
+    .to('.pipette',{clipPath:'inset(0 0 59.8%)',duration:.035},.26)
+    .to('.falling',{opacity:1,duration:.02},.26)
+    .to('.falling',{yPercent:190,scale:2.4,scaleY:2.8,duration:.14,ease:'power2.in'},.27)
+    .to('.artwork',{scale:1.18,opacity:0,duration:.12},.34)
+    .fromTo('.tide',{scale:.15,opacity:0},{opacity:1,scale:1,duration:.19,ease:'power2.out'},.32)
+    .to(playhead,{time:4.24,duration:.64,onUpdate:seek},.36)
+    .from('.drip h2 span:last-child',{autoAlpha:0,y:30,duration:.13,ease:'power2.out'},.59)
+    .to('.tide',{scale:1.17,duration:.26},.74);
+  return ()=>{video.removeEventListener('seeked',seek);video.removeEventListener('loadedmetadata',seek)};
 }
 
-// The layout slots are also the static, reduced-motion images. Use their
-// measured centres as anchors, including the pin spacer inserted above them.
 function travellingBottle() {
   const bottle = $('.hero-bottle');
   const pictures = all('.float img');
@@ -131,19 +141,13 @@ function travellingBottle() {
   const pose = (time, duration, x, y, width, rotation, opacity) => {
     travel.to(bottle, { x, y, scale: width / bottle.offsetWidth, rotation, opacity, duration }, time);
   };
-  function changeImage(start, duration, from, to) {
-    travel.to(pictures[from], { opacity: 0, duration }, start)
-      .to(pictures[to], { opacity: 1, duration }, start);
-  }
   function measure() {
     const h = innerHeight;
-    const [hero, middle] = all('.bottle-slot:not(.lighting)').map(slot => {
+    const [hero] = all('.bottle-slot:not(.lighting)').map(slot => {
       const rect = slot.getBoundingClientRect();
       return { x: rect.left + rect.width / 2, y: rect.top + scrollY + rect.height / 2, size: slot.offsetWidth };
     });
-    const dark = $('.ingredients').getBoundingClientRect();
-    const darkTop = dark.top + scrollY;
-    const startDrip = ScrollTrigger.getById('drop').start;
+    const startDrip = $('.hero').offsetHeight;
     travel.pause(0).clear();
     gsap.set(pictures, { opacity: i => i === 0 ? 1 : 0, rotation: 0 });
     gsap.set(bottle, { xPercent: -50, yPercent: -50, x: hero.x, y: hero.y, rotation: 10, scale: hero.size / bottle.offsetWidth, opacity: 1 });
@@ -154,15 +158,6 @@ function travellingBottle() {
       pose(0, exit * .64, hero.x - innerWidth * .04, hero.y - exit * .42, hero.size * .83, 4, 1);
       pose(exit * .64, exit * .36, innerWidth / 2, hero.y - exit * .72, hero.size * .62, 0, 0);
     }
-    const center = middle.y - h * .5;
-    const enter = center - h * .48;
-    const leave = darkTop - h * .5 - middle.size * .5;
-    changeImage(enter - 2, 2, 0, 1);
-    pose(enter, 0, middle.x, h * .96, middle.size * .77, -29, 0);
-    pose(enter, h * .48, middle.x, h * .5, middle.size, -12, 1);
-    pose(center, Math.max(0, leave - center), middle.x, h * .5, middle.size, -5, 1);
-    pose(leave, h * .36, middle.x, h * .14, middle.size * .78, 9, 0);
-
     travel.time(scrollY);
   }
   document.body.classList.add('travelling');
@@ -174,26 +169,10 @@ function travellingBottle() {
 }
 
 function typography() {
-  const strips = all('.strips>div');
-  const originals = strips.map(row => row.innerHTML);
-  const loops = strips.map((row, i) => {
-    row.innerHTML = '<span>' + originals[i] + '</span>';
-    row.append(row.firstChild.cloneNode(true));
-    return gsap.fromTo(row, { xPercent: i ? -50 : 0 }, {
-      xPercent: i ? 0 : -50, ease: 'none', duration: 32, repeat: -1
-    });
-  });
-  ScrollTrigger.create({
-    trigger: '.marquee', start: 'top bottom', end: 'bottom top',
-    onToggle: self => loops.forEach(loop => loop.paused(!self.isActive)),
-    onUpdate(self) {
-      const rate = 1 + Math.min(5, Math.abs(self.getVelocity()) / 430);
-      loops.forEach(loop => {
-        loop.timeScale(rate);
-        gsap.to(loop, { timeScale: 1, duration: .65, overwrite: true });
-      });
-    }
-  });
+  gsap.fromTo('.orange',{scale:1.15,yPercent:-4},{scale:1.08,yPercent:3,ease:'none',
+    scrollTrigger:{trigger:'.marquee',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.fromTo('.sun-ribbon',{xPercent:6},{xPercent:-5,ease:'none',
+    scrollTrigger:{trigger:'.marquee',start:'top bottom',end:'bottom top',scrub:true}});
   for (const heading of all('.chapter:not(.drip) h2')) {
     gsap.fromTo(all(':scope > span', heading), {
       clipPath: 'inset(-25% -20% 125%)', y: 35, autoAlpha: 0
@@ -212,7 +191,7 @@ function typography() {
     strokeDashoffset: 1, immediateRender: false, duration: 1.25, stagger: .12,
     scrollTrigger: { trigger: '.orbit', start: 'top bottom', once: true }
   });
-  return () => strips.forEach((row, i) => { row.innerHTML = originals[i]; });
+  return () => {};
 }
 
 // The travel layer owns the scroll pose. Its children own the entrance,
@@ -546,6 +525,12 @@ function imageSet(buttons, images, onPick) {
 const ingredients = all('.ingredient');
 const paths = all('.connections path');
 const focusIngredient = imageSet(ingredients, all('.lens img'), index => {
+  $('.formula-note p').textContent = [
+    'Vitamin C is at the heart of lumi. At 15%, it targets dullness and uneven tone.',
+    'Hyaluronic acid helps hold water in the skin for lasting hydration.',
+    'Ferulic acid works alongside vitamin C to help brighten dull skin.',
+    'Niacinamide helps smooth the look of pores and uneven texture.'
+  ][index];
   paths.forEach((line,i) => line.classList.toggle('active', i === index));
 });
 ingredients.forEach((button, i) => {
@@ -570,7 +555,7 @@ function showSize(size) {
   galleryImages[0].alt = 'lumi Vitamin C Serum, ' + size + ' ml';
   $('img', galleryButtons[0]).src = src;
   // The in-hand campaign shot shows the 30 ml label.
-  galleryButtons[1].hidden = size !== '30';
+  galleryButtons[1].hidden = galleryButtons[4].hidden = size !== '30';
   gallery(0);
 }
 zoom.addEventListener('click', event => {
@@ -607,10 +592,11 @@ function editorialMotion() {
       onUpdate(self) {
         const index = Math.min(2, Math.floor(self.progress * 3));
         if (index !== last) step(index);
+        $('.routine').style.setProperty('--part',Math.max(.12,self.progress*3-index));
         last = index;
       }
     });
-    return () => ritual.classList.remove('guided');
+    return () => {ritual.classList.remove('guided');$('.routine').style.removeProperty('--part')};
   });
   for (const target of ['.benefit-art img','.lifestyle']) {
     gsap.fromTo(target, {scale:1.13, yPercent:-4}, {
@@ -634,7 +620,7 @@ if (window.gsap && window.ScrollTrigger) {
       lenis = new Lenis({ autoRaf: true, lerp: .105 });
       lenis.on('scroll', ScrollTrigger.update);
     }
-    dripScene();
+    const clearDrip = dripScene();
     const resetEditorial = editorialMotion();
     travellingBottle();
     const resetHero = heroMotion();
@@ -643,6 +629,7 @@ if (window.gsap && window.ScrollTrigger) {
     document.fonts.ready.then(() => ScrollTrigger.refresh());
     return () => {
       document.body.classList.remove('travelling');
+      clearDrip();
       resetEditorial();
       resetHero();
       resetText();
@@ -678,6 +665,10 @@ function updateForm() {
     price.animate([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'none'}], {duration:320});
   }
   price.textContent = amount(cost(choice));
+  $('.unit').textContent = '₹' + (cost(choice) / (100 * quantity * Number(choice.size))).toFixed(2) + ' per ml';
+  $('.quick-buy small').textContent = '× '+quantity;
+  $('.quick-buy select').value=choice.size;
+  $('.quick-buy strong').textContent = price.textContent;
   $('.stepper output').value = quantity;
   $('[data-change="-1"]').disabled = quantity === 1;
   $('[data-change="1"]').disabled = quantity === 99;
@@ -754,3 +745,4 @@ $('.newsletter').addEventListener('submit', event => {
 });
 updateForm();
 renderCart();
+startStudio();

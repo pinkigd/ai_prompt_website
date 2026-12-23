@@ -1,17 +1,17 @@
-# lumi
+# lumi — From Sunlight to Skin
 
-A single-page skincare concept with nine chapters, a scroll-driven serum drop, an interactive formula, a three-step morning routine and a product gallery. [Open the live site](https://pinkigd.github.io/ai_prompt_website/lumi/site/).
+[Live concept](https://pinkigd.github.io/ai_prompt_website/lumi/site/)
 
-## Local preview
+A nine-chapter product story. Run `python -m http.server 8000 --bind 127.0.0.1` in this folder. No build step is required. Publish index.html, main.js, studio.js, styles.css, dawn.css and the images directory together.
 
-Serve this folder with `python -m http.server 8000 --bind 127.0.0.1` and open [localhost](http://127.0.0.1:8000/). No build step is needed.
+## Experience
 
-## Publish
+The story opens in morning light, follows a drop from a citrus close-up into a rendered film and explores four ingredients. Swipe the ingredient lens, choose a routine step or scroll through the desktop sequence. Use Play the film for playback with controls. Reduced motion uses static scenes until a visitor starts playback.
 
-Keep `index.html`, `styles.css`, `main.js` and the `images/` folder together under `lumi/site/` on the GitHub Pages branch. The eight campaign images in `images/` were generated for this concept and encoded as WebP. The original bottle, splash and ingredient assets still load from the parent lumi folder through jsDelivr. GSAP, ScrollTrigger, Lenis and Google Fonts also require internet access.
+Select 360° in the shop to rotate the printed cylinder by dragging or using arrow keys. Front and Back snap to each face. The viewer projects artwork onto a cylindrical surface over a rotationally symmetric bottle photograph. The rear label is illustrative. The 30 ml carton and in-hand image are hidden for the larger variant. The quick purchase bar on phones supports both sizes.
 
-## Controls
+## Production notes
 
-Choose an ingredient to change the circular close-up. On desktop the morning routine advances with the scroll position. All three steps work by click, tap and keyboard. Choose a product thumbnail or swipe the photo, then press the image to magnify it. Selecting 50 ml replaces the bottle and hides the in-hand 30 ml shot.
+The two silent MP4s are original rendered animations for the liquid and moving sunlight. Campaign images are AI-generated. The original product photos use jsDelivr. Google Fonts, GSAP, ScrollTrigger and Lenis load from their respective CDNs.
 
-Reduced motion disables the intro, pinned sequence, travel and automatic step changes. The cart uses browser storage. Prices are in INR. The checkout, subscription service and newsletter are demonstrations only. No payment or email is collected.
+This fictional shop stores cart contents in the browser. Prices are INR. There is no checkout, recurring billing or newsletter service. The concept label is not a complete ingredient declaration.
