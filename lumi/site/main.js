@@ -249,7 +249,7 @@ function typography() {
 
 // The travel layer owns the scroll pose. Its children own the entrance,
 // breathing and pointer tilt, so one action cannot overwrite another.
-let introPlayed = false;
+let introPlayed = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function heroMotion() {
   const hero = $('.hero');
   const arrival = $('.arrival');
@@ -260,6 +260,16 @@ function heroMotion() {
   const drops = all('.drop-bob');
   const sunshine = $('h1 em');
   const sweep = $('.sweep');
+  // Keep text contrast on both sides of the moving fill boundary.
+  const primary = $('.intro .primary');
+  const fill = document.createElement('span');
+  fill.className = 'fill-window';
+  fill.setAttribute('aria-hidden','true');
+  const contents = document.createElement('span');
+  contents.className = 'fill-contents';
+  contents.append($('span', primary).cloneNode(true), $('svg', primary).cloneNode(true));
+  fill.append(contents);
+  primary.append(fill);
   const abort = new AbortController();
   const { signal } = abort;
   const play = !introPlayed && scrollY < 2 && !location.hash;
@@ -278,8 +288,8 @@ function heroMotion() {
   const nudge = gsap.timeline({repeat:-1, repeatDelay:1.4})
     .to('.seal g', {y:4, yoyo:true, repeat:1, duration:.3, ease:'sine.inOut'});
   const breath = gsap.timeline({repeat:-1, yoyo:true, defaults:{duration:4, ease:'sine.inOut'}})
-    .fromTo(glow, {scale:.9, opacity:.55}, {scale:1.15, opacity:1}, 0)
-    .fromTo(arrival, {scale:1}, {scale:1.015}, 0);
+    .fromTo(glow, {scale:1.15, opacity:1}, {scale:.9, opacity:.55}, 0)
+    .fromTo(arrival, {scale:1.015}, {scale:1}, 0);
   const rain = gsap.timeline({repeat:-1, repeatDelay:2.2})
     .fromTo('.rain img', {xPercent:0, yPercent:0, opacity:0, scale:0},
       {xPercent:55, yPercent:45, scale:1, opacity:1, duration:.55, ease:'power2.out'})
@@ -302,7 +312,7 @@ function heroMotion() {
     const intro = gsap.timeline({defaults:{ease:'power3.out'}, onComplete:finish});
     // The parent is already tilted 10 degrees and scaled to the measured slot.
     const ratio = $('.hero-art .bottle-slot').offsetWidth / $('.hero-bottle').offsetWidth;
-    intro.fromTo(glow, {scale:.6, opacity:0}, {scale:.9, opacity:.55, duration:1.2}, 0)
+    intro.fromTo(glow, {scale:.6, opacity:0}, {scale:1.15, opacity:1, duration:1.2}, 0)
       .from(letters, {yPercent:105, duration:.9, stagger:.08, ease:'power4.out'}, .05)
       .from(['.header .logo', 'nav a', '.nav-actions'], {y:-10, opacity:0, duration:.5, stagger:.055}, .1)
       .from(arrival, {x:-10.42/ratio, y:-59.09/ratio, rotation:-24, ease:'elastic.out(1,.6)', duration:1.4}, .24)
@@ -350,6 +360,7 @@ function heroMotion() {
   pointerMedia.add('(min-width: 701px) and (pointer:fine) and (hover:hover)', heroPointer);
   return () => {
     abort.abort();
+    fill.remove();
     pointerMedia.revert();
     resetDrops.forEach(reset => reset());
     hero.classList.remove('revealing');
@@ -416,6 +427,7 @@ function heroPointer() {
   const shine = $('.glass div');
   const cta = $('.intro .primary');
   const caption = $('span', cta);
+  const tintedCaption = $('.fill-contents span', cta);
   const word = $('.hero-art .wordmark');
   const depths = all('.drop-depth');
   const glowX = gsap.quickSetter('.hero-art .glow', 'x', 'px');
@@ -447,6 +459,7 @@ function heroPointer() {
     request();
   }
   function measure(time) {
+    if (!inside && !visible) return;
     const hit = inside && document.elementFromPoint(mouseX, mouseY);
     const active = !!hit && (hero.contains(hit) || header.contains(hit) || hit.matches('.bottle-hit'))
       && hero.getBoundingClientRect().bottom > mouseY && !document.hidden;
@@ -487,6 +500,7 @@ function heroPointer() {
     frame = 0;
     if (dirty) measure(time);
     dirty = false;
+    if (!visible && !x && !y && !magnetX && !magnetY) return;
     if (visible) {
       x += (u-x)*.08;
       y += (v-y)*.08;
@@ -513,8 +527,10 @@ function heroPointer() {
     glowX(6*x);
     glowY(6*y);
     depths.forEach((layer,i) => move(layer, x*(24+3*i), y*(24+3*i)));
+    if (!visible && Math.abs(magnetX) + Math.abs(magnetY) < .01) magnetX = magnetY = 0;
     move(cta, magnetX, magnetY);
     move(caption, magnetX*.32, magnetY*.32);
+    move(tintedCaption, magnetX*.32, magnetY*.32);
     const settling = visible ? Math.abs(x-u)+Math.abs(y-v) > .0006 ||
       Math.abs(mouseX-ringX)+Math.abs(mouseY-ringY) > .1 : (x || y);
     if (settling || Math.abs(aimX-magnetX)+Math.abs(aimY-magnetY) > .01) frame = requestAnimationFrame(render);
@@ -534,7 +550,7 @@ function heroPointer() {
     cursor.hidden = true;
     cursor.className = 'pointer';
     body.classList.remove('custom-pointer');
-    for (const node of [word, tilt, shine, cta, caption, ...depths]) node.style.removeProperty('transform');
+    for (const node of [word, tilt, shine, cta, caption, tintedCaption, ...depths]) node.style.removeProperty('transform');
     glowX(0);
     glowY(0);
   };

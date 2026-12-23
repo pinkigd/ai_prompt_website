@@ -64,7 +64,7 @@ nav a,.footer-top a,.view-cart{position:relative}
 
 /* A common square frame keeps each product view registered during crossfades. */
 .hero-bottle,.bottle-slot,.glow,.shadow,.drip-stage,.impact{position:absolute;left:50%;top:50%;translate:-50% -50%;pointer-events:none;aspect-ratio:1}
-.hero-bottle{display:none;translate:none;position:fixed;top:0;left:0;width:100vw;z-index:5;mix-blend-mode:multiply;will-change:transform}
+.hero-bottle{display:none;translate:none;position:fixed;top:0;left:0;width:min(100vw, max(60vw,73svh),1254px);z-index:5;mix-blend-mode:multiply;will-change:transform}
 .travelling .hero-bottle{display:block}
 .travelling .still{opacity:0}
 .artwork,.bottle-slot:not(.lighting){mix-blend-mode:multiply}
@@ -370,10 +370,9 @@ html.lenis,html.lenis body{height:auto}
 .hero-art .glow,.hero-art .wordmark,.shadow{translate:none;transform:translate(-50%,-50%)}
 .letters{display:flex;overflow:hidden}
 .letters span{display:block}
-.letters span:last-child{padding-right:.06em;margin-right:-.06em}
 .letters{padding-inline:.06em;margin-inline:-.06em}
 h1>span>span{display:block}
-h1 em{position:relative}
+h1 em{position:relative;display:inline-block}
 .sweep,h1 em::before,.sweep span{position:absolute;inset:0 -.14em;pointer-events:none}
 .sweep{overflow:hidden;opacity:0;mask-image:linear-gradient(90deg,transparent,#000 38% 62%,transparent)}
 .sweep span{inset:0;padding-inline:.14em;color:transparent;background:linear-gradient(95deg,#f39a1e,#ffc36b,#f39a1e);background-clip:text;-webkit-background-clip:text}
@@ -383,6 +382,7 @@ h1 em::before,.sweep,.sweep span{line-height:inherit;text-align:left;white-space
 .drop-anchor{position:absolute;aspect-ratio:1;mix-blend-mode:multiply}
 .drop-bob{position:relative}
 .drop-bob .bead{width:100%;inset:0;rotate:var(--angle)}
+.drop-bob:has(.drop-control:disabled) .bead{rotate:var(--angle)!important}
 .drop-control{position:absolute;left:52%;top:46%;translate:-50% -50%;width:52%;min-width:32px;aspect-ratio:1;border-radius:50%;z-index:1}
 .drop-control:enabled{pointer-events:auto}
 .spray{position:absolute;left:52%;top:46%;width:max(22%,14px);pointer-events:none;clip-path:inset(0 0 25%);mix-blend-mode:multiply}
@@ -408,9 +408,9 @@ h1 em::before,.sweep,.sweep span{line-height:inherit;text-align:left;white-space
 .ring::before{border:1px solid var(--orange)}
 .ring::after{inset:-32px;background:radial-gradient(closest-side,#ffc36bfa,#ffc36b88 48%,transparent);opacity:0;transform:scale(.4)}
 .ring span{font-size:10px;font-weight:800;letter-spacing:.14em;opacity:0;z-index:1;transition:opacity .2s}
-.pointer.over-control .ring::before{transform:scale(1.55556)}
+.pointer.over-control .ring::before{transform:scale(1.55556);opacity:.52}
 .pointer:is(.over-control,.over-glass) .dot,.pointer.over-glass .ring::before{opacity:0}
-.pointer.over-glass :is(.ring::after,.ring span){opacity:1;transform:scale(1)}
+.pointer.over-glass .ring span{opacity:1}
 .pointer.over-glass .ring::after{opacity:1;transform:scale(1)}
 @media(max-width:700px){.rain{top:46%}}
 @media(pointer:coarse){.drop-control{min-width:44px}}
@@ -421,9 +421,11 @@ h1 em::before,.sweep,.sweep span{line-height:inherit;text-align:left;white-space
   .revealing h1>span:last-child{clip-path:inset(-.1em -.25em -.22em)}
   .progress i{transform-origin:left}
   .intro .primary{position:relative;overflow:hidden;isolation:isolate;transition:scale .16s}
-  .intro .primary::before{position:absolute;inset:0;content:"";background:var(--orange);transform:translateX(-101%);transition:transform .38s cubic-bezier(.2,.8,.2,1);z-index:-1}
-  .intro .primary:hover{background:var(--ink);box-shadow:0 8px 20px #73350613;color:var(--ink)}
-  .intro .primary:hover::before{transform:none}
+  .intro .primary:hover{background:var(--ink);box-shadow:0 8px 20px #73350613}
+  .fill-window,.fill-contents{position:absolute;inset:0;gap:inherit;pointer-events:none;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+  .fill-window{overflow:hidden;transform:translateX(-101%)}
+  .fill-contents{display:flex;align-items:center;justify-content:center;background:var(--orange);color:var(--ink);transform:translateX(101%)}
+  .intro .primary:hover :is(.fill-window,.fill-contents){transform:none}
   .intro .primary:hover svg{translate:4px 0}
   .intro .primary:active{scale:.96}
   .glow-link{position:relative}
@@ -443,7 +445,7 @@ h1 em::before,.sweep,.sweep span{line-height:inherit;text-align:left;white-space
   .custom-pointer,.custom-pointer *{cursor:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .pointer,.sweep,.rain,.glass,.bottle-hit{display:none}
+  .pointer,.sweep,.rain,.glass,.bottle-hit,.fill-window{display:none}
   .primary:hover svg,.glow-link:hover svg{translate:none}
   .primary:hover{box-shadow:0 8px 20px #73350613}
   nav a::after{scale:none;opacity:0}
