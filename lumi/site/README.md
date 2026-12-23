@@ -1,17 +1,17 @@
 # lumi
 
-A nine-section, static Vitamin C Serum concept. Open `index.html` in a browser or run `python -m http.server 8000 --bind 127.0.0.1` here and visit [localhost](http://127.0.0.1:8000/). No build step is required.
+A single-page skincare concept with nine chapters, a scroll-driven serum drop, an interactive formula, a three-step morning routine and a product gallery. [Open the live site](https://pinkigd.github.io/ai_prompt_website/lumi/site/).
 
-## GitHub Pages
+## Local preview
 
-1. Put `index.html`, `styles.css` and `main.js` together at the root of your GitHub repository on the `main` branch.
-2. In **Settings → Pages**, select **Deploy from a branch**, then **main** and **/ (root)**. Save.
-3. Open the published URL shown in Pages after deployment. Check **See it glow** and **Shop the serum**.
+Serve this folder with `python -m http.server 8000 --bind 127.0.0.1` and open [localhost](http://127.0.0.1:8000/). No build step is needed.
 
-## Assets and demo limits
+## Publish
 
-The page needs internet access for Google Fonts, jsDelivr scripts and the supplied WebP files. The original local PNGs are unnecessary for deployment. Add `lumi-lifestyle-16x9.webp` to the existing `lumi/` folder in `pinkigd/ai_prompt_website` to replace the final glow and bottle automatically once the CDN has updated.
+Keep `index.html`, `styles.css`, `main.js` and the `images/` folder together under `lumi/site/` on the GitHub Pages branch. The eight campaign images in `images/` were generated for this concept and encoded as WebP. The original bottle, splash and ingredient assets still load from the parent lumi folder through jsDelivr. GSAP, ScrollTrigger, Lenis and Google Fonts also require internet access.
 
-The demo cart uses local browser storage. Size, quantity and subscription pricing are interactive. No checkout, recurring billing or mailing service is connected. The newsletter preview validates the address locally and discards it.
+## Controls
 
-Enable reduced motion in the operating system to view static scenes without pinning, travel or scrolling type.
+Choose an ingredient to change the circular close-up. On desktop the morning routine advances with the scroll position. All three steps work by click, tap and keyboard. Choose a product thumbnail or swipe the photo, then press the image to magnify it. Selecting 50 ml replaces the bottle and hides the in-hand 30 ml shot.
+
+Reduced motion disables the intro, pinned sequence, travel and automatic step changes. The cart uses browser storage. Prices are in INR. The checkout, subscription service and newsletter are demonstrations only. No payment or email is collected.

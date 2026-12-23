@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf3ea">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f9c9a8'/%3E%3Cpath d='M14 8v12q0 4 5 4' fill='none' stroke='%233b2a22' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:image" content="https://pinkigd.github.io/ai_prompt_website/lumi/site/images/lumi-morning.webp">
+  <meta property="og:title" content="lumi — Vitamin C Serum">
   <title>lumi — Vitamin C Serum</title>
   <meta name="description" content="Explore lumi's lightweight 15% Vitamin C Serum, the ingredients inside and a three-step morning ritual.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -14,7 +16,7 @@
   <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-dropper-drip-hero-1x1.webp">
   <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-serum-drop-1x1.webp">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Nunito:wght@800;900&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=solar1">
   <script>
     // Prevent a flash of the end pose. Fail open if the CDN is unavailable.
     if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -25,7 +27,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
-  <script defer src="./main.js"></script>
+  <script defer src="./main.js?v=solar1"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -64,8 +66,6 @@
         </div>
       </div>
       <img class="product tilted" data-src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-bottle-tilted-1x1.webp" alt="">
-      <img class="product horizontal" data-src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-bottle-horizontal-1x1.webp" alt="">
-      <img class="product angle" data-src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-bottle-angle-1x1.webp" alt="">
     </div>
   </div>
 
@@ -146,62 +146,79 @@
     <section class="ingredients chapter" id="ingredients" aria-labelledby="inside-title">
       <h2 id="inside-title"><span>What’s inside <em>matters.</em></span></h2>
       <div class="orbit">
+        <div class="lens" aria-hidden="true">
+          <img loading="lazy" src="images/lumi-citrus.webp" alt="" class="active">
+          <img loading="lazy" src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-ingredient-water-ring-1x1.webp" alt="">
+          <img loading="lazy" src="images/lumi-texture.webp" alt="">
+          <img loading="lazy" src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-ingredient-cream-1x1.webp" alt="">
+        </div>
         <svg class="connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="M16 18 46 43" pathLength="1"/><path d="M84 18 54 43" pathLength="1"/>
           <path d="M16 68 46 49" pathLength="1"/><path d="M84 68 54 49" pathLength="1"/>
         </svg>
-        <div class="ingredient">
-          <img src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-ingredient-orange-1x1.webp" alt="A juicy orange slice" loading="lazy" width="200" height="200">
-          <div><h3>Vitamin C (15%)</h3><p>Brightens and evens tone</p></div>
-        </div>
-        <div class="ingredient">
-          <img src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-ingredient-water-ring-1x1.webp" alt="A ring of clear water" loading="lazy" width="200" height="200">
-          <div><h3>Hyaluronic Acid</h3><p>Deep, lasting hydration</p></div>
-        </div>
-        <div class="ingredient">
-          <img src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-ingredient-oil-drop-1x1.webp" alt="A golden drop of oil" loading="lazy" width="200" height="200">
-          <div><h3>Ferulic Acid</h3><p>Boosts vitamin C, fights dullness</p></div>
-        </div>
-        <div class="ingredient">
-          <img src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-ingredient-cream-1x1.webp" alt="A swirl of cream" loading="lazy" width="200" height="200">
-          <div><h3>Niacinamide</h3><p>Smooths texture and pores</p></div>
-        </div>
+        <button type="button" class="ingredient" aria-pressed="true">
+          <img src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-ingredient-orange-1x1.webp" alt="" loading="lazy" width="200" height="200">
+          <span>Vitamin C (15%)</span><small>Brightens and evens tone</small>
+        </button>
+        <button type="button" class="ingredient" aria-pressed="false">
+          <img src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-ingredient-water-ring-1x1.webp" alt="" loading="lazy" width="200" height="200">
+          <span>Hyaluronic Acid</span><small>Deep, lasting hydration</small>
+        </button>
+        <button type="button" class="ingredient" aria-pressed="false">
+          <img src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-ingredient-oil-drop-1x1.webp" alt="" loading="lazy" width="200" height="200">
+          <span>Ferulic Acid</span><small>Boosts vitamin C, fights dullness</small>
+        </button>
+        <button type="button" class="ingredient" aria-pressed="false">
+          <img src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-ingredient-cream-1x1.webp" alt="" loading="lazy" width="200" height="200">
+          <span>Niacinamide</span><small>Smooths texture and pores</small>
+        </button>
       </div>
     </section>
 
     <section class="ritual chapter" id="ritual" aria-labelledby="ritual-title">
-      <h2 id="ritual-title"><span>Your <em>ritual.</em></span></h2>
-      <ol>
-        <li><span>01</span>Cleanse</li><li><span>02</span>3 drops, morning</li><li><span>03</span>Moisturise + SPF</li>
-      </ol>
-      <div class="bottle-slot lighting"><div class="glow"></div></div>
-      <div class="bottle-slot">
-        <img class="still product" loading="lazy" src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-bottle-horizontal-1x1.webp" alt="lumi serum resting on its side">
+      <div class="ritual-scene">
+        <div class="frames" aria-hidden="true">
+          <img src="images/lumi-cleanse.webp" loading="lazy" alt="" class="active">
+          <img src="images/lumi-apply.webp" loading="lazy" alt="">
+          <img src="images/lumi-protect.webp" loading="lazy" alt="">
+        </div>
+        <div class="routine">
+          <h2 id="ritual-title"><span>Your <em>ritual.</em></span></h2>
+          <ol>
+            <li><button type="button" aria-pressed="true"><span>01</span>Cleanse<small>Wash your face and gently pat dry.</small></button></li>
+            <li><button type="button" aria-pressed="false"><span>02</span>3 drops, morning<small>Press three drops of lumi into your skin.</small></button></li>
+            <li><button type="button" aria-pressed="false"><span>03</span>Moisturise + SPF<small>Finish with moisturiser, then sunscreen.</small></button></li>
+          </ol>
+        </div>
       </div>
     </section>
 
     <section class="benefits chapter" id="why" aria-labelledby="why-title">
-      <div class="benefit-art">
-        <div class="glow"></div>
-        <div class="bottle-slot">
-          <img class="still product" src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-bottle-angle-1x1.webp" loading="lazy" alt="lumi serum, three-quarter view">
-        </div>
-      </div>
+      <div class="benefit-art"><img loading="lazy" src="images/lumi-texture.webp" alt="Close-up of bubbles suspended in golden serum"></div>
       <h2 id="why-title"><span>Why <strong class="logo">lumi</strong>?</span></h2>
       <ul>
-        <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4C21 13 11 21 11 30a13 13 0 0 0 26 0c0-9-10-17-13-26ZM17 29q0 6 6 8M38 5v10m-5-5h10"/></svg>Clean formula</li>
-        <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 22C9 13 17 5 24 5q11 0 6 12M33 17c12-5 16 12 4 15M27 34q-2 12-12 6M12 33C0 24 9 14 17 17M6 42 42 6"/></svg>Fragrance-free</li>
-        <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 36C0 9 28 16 40 5c2 17-1 39-25 33M6 44q8-13 23-21M19 29l1-7M19 29l9 1"/></svg>Vegan &amp; cruelty-free</li>
-        <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4q8 6 17 7c0 17-3 26-17 33C10 37 7 28 7 11q9-1 17-7ZM16 23l6 6 11-12"/></svg>Dermatologist-friendly</li>
+        <li><details name="benefit"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4C21 13 11 21 11 30a13 13 0 0 0 26 0c0-9-10-17-13-26ZM17 29q0 6 6 8M38 5v10m-5-5h10"/></svg>Clean formula</summary><p>A lightweight serum built around 15% vitamin C.</p></details></li>
+        <li><details name="benefit"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 22C9 13 17 5 24 5q11 0 6 12M33 17c12-5 16 12 4 15M27 34q-2 12-12 6M12 33C0 24 9 14 17 17M6 42 42 6"/></svg>Fragrance-free</summary><p>No added fragrance in your morning routine.</p></details></li>
+        <li><details name="benefit"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 36C0 9 28 16 40 5c2 17-1 39-25 33M6 44q8-13 23-21M19 29l1-7M19 29l9 1"/></svg>Vegan &amp; cruelty-free</summary><p>Made without animal-derived ingredients or animal testing.</p></details></li>
+        <li><details name="benefit"><summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4q8 6 17 7c0 17-3 26-17 33C10 37 7 28 7 11q9-1 17-7ZM16 23l6 6 11-12"/></svg>Dermatologist-friendly</summary><p>Explore the four key ingredients and what each one does. <a href="#ingredients">View ingredients</a></p></details></li>
       </ul>
     </section>
 
     <section class="shop chapter" id="shop" aria-labelledby="shop-title">
       <div class="shop-card">
         <div class="shop-art">
-          <div class="glow"></div>
-          <div class="bottle-slot">
-            <img class="still product" src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-bottle-angle-1x1.webp" loading="lazy" alt="lumi Vitamin C Serum with a rounded peach dropper">
+          <button class="zoom" type="button" aria-pressed="false" aria-label="Magnify product photo">
+            <img src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-bottle-front-1x1.webp" alt="Bottle" loading="lazy" class="product active">
+            <img src="images/lumi-held.webp" alt="In hand" loading="lazy">
+            <img src="images/lumi-texture.webp" alt="Texture" loading="lazy">
+            <img src="images/lumi-apply.webp" alt="On skin" loading="lazy">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+          </button>
+          <div class="gallery" role="group" aria-label="Product photos">
+            <button type="button" aria-label="Bottle" aria-pressed="true"><img src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-bottle-front-1x1.webp" loading="lazy" alt=""></button>
+            <button type="button" aria-label="In hand" aria-pressed="false"><img src="images/lumi-held.webp" loading="lazy" alt=""></button>
+            <button type="button" aria-label="Texture" aria-pressed="false"><img src="images/lumi-texture.webp" loading="lazy" alt=""></button>
+            <button type="button" aria-label="On skin" aria-pressed="false"><img src="images/lumi-apply.webp" loading="lazy" alt=""></button>
           </div>
         </div>
         <form class="purchase">
@@ -222,16 +239,14 @@
             </div>
             <button type="submit" class="pill primary">Add to cart <svg aria-hidden="true"><use href="#bag"/></svg></button>
           </div>
+          <details name="product"><summary>Key ingredients</summary><p>15% vitamin C, hyaluronic acid, ferulic acid and niacinamide.</p></details>
+          <details name="product"><summary>How to use</summary><p>Press three drops onto clean skin each morning. Follow with moisturiser and sunscreen.</p></details>
         </form>
       </div>
     </section>
 
     <section class="final chapter" id="start" aria-labelledby="start-title">
-      <img class="lifestyle" data-src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-lifestyle-16x9.webp" alt="lumi Vitamin C Serum in a daily beauty routine">
-      <div class="fallback">
-        <img class="backdrop" src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-glow-bg-16x9.webp" alt="" loading="lazy">
-        <img class="product" src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/lumi/lumi-bottle-angle-1x1.webp" alt="lumi serum in warm sunlight" loading="lazy">
-      </div>
+      <img class="lifestyle" loading="lazy" src="images/lumi-morning.webp" alt="A woman feeling the morning sun on her cheek">
       <div class="cta-copy">
         <h2 id="start-title"><span>Start your</span> <span><em>glow</em> today.</span></h2>
         <a class="pill primary" href="#shop">Shop now <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -252,7 +267,7 @@
         <p role="status">Demo only. Your email stays private.</p>
       </form>
     </div>
-    <div class="wordmark" aria-hidden="true">lumi</div>
+    <div class="wordmark" aria-hidden="true"><span>l</span><span>u</span><span>m</span><span>i</span></div>
     <div class="fine"><span>© 2026 lumi</span><span>Concept project. All imagery is AI-generated.</span><a href="#serum">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
   </footer>
 

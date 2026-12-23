@@ -6,7 +6,7 @@ const header = $('.header');
 const menu = $('.menu-toggle');
 const chapters = all('.chapter');
 const progress = $('.progress');
-const obstacles = all('.intro, .ingredient, .ritual li, .benefits li, .purchase, .cta-copy, .footer-top, .fine');
+const obstacles = all('.intro, .chapter h2, .ingredient, .frames, .ritual li, .benefit-art, .benefits li, .shop-art, .purchase, .cta-copy, .footer-top, .fine, footer .wordmark');
 const phone = matchMedia('(max-width: 700px)');
 let lenis;
 
@@ -55,7 +55,6 @@ window.addEventListener('scroll', updatePage, { passive: true });
 window.addEventListener('resize', updatePage);
 updatePage();
 
-// The future lifestyle photo never displaces the fallback unless it loads.
 function loadNear(element, callback) {
   if (!('IntersectionObserver' in window)) return callback();
   const observer = new IntersectionObserver(entries => {
@@ -66,16 +65,8 @@ function loadNear(element, callback) {
   }, { rootMargin: '100% 0px' });
   observer.observe(element);
 }
-const photo = $('.lifestyle');
-loadNear($('.final'), () => {
-  photo.onload = () => $('.final').classList.add('with-photo');
-  photo.onerror = () => photo.remove();
-  photo.src = photo.dataset.src;
-});
-for (const [image, section] of [['tilted', '.marquee'], ['horizontal', '.ritual'], ['angle', '.benefits']]) {
-  const img = $('.float .' + image);
-  loadNear($(section), () => { img.src = img.dataset.src; });
-}
+const tilted = $('.float .tilted');
+loadNear($('.marquee'), () => { tilted.src = tilted.dataset.src; });
 
 // Use native anchor behaviour in the static version.
 document.addEventListener('click', event => {
@@ -99,11 +90,12 @@ document.addEventListener('click', event => {
 });
 
 function dripScene() {
+  $('.ambient').hidden = false;
   const scene = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
       id: 'drop', trigger: '.drip', start: 'top top', pin: true,
-      end: () => '+=' + innerHeight * (phone.matches ? 1.8 : 2.5),
+      end: () => '+=' + innerHeight * (phone.matches ? 1.25 : 1.85),
       scrub: true, anticipatePin: 1
     }
   });
@@ -113,7 +105,12 @@ function dripScene() {
     y: 42, opacity: 0, immediateRender: false, duration: .8, ease: 'power3.out',
     scrollTrigger: { trigger: '.drip', start: 'top 78%', once: true }
   });
-  scene.to('.ambient', { visibility: 'hidden', duration: .001 }, .13)
+  gsap.from('.pipette', { yPercent: 11, ease: 'power2.out',
+    scrollTrigger: {trigger: '.drip', start: 'top 62%', end: 'top top', scrub: true} });
+  scene.to('.ambient', { opacity: 0, duration: .01, onComplete: () => $('.ambient').hidden = true,
+      onReverseComplete: () => $('.ambient').hidden = false }, .13)
+    .to('.artwork', {scale:1.08, duration:.68}, 0)
+    .to('.artwork', {scale:1, duration:.32, ease:'power2.out'}, .68)
     .to('.open', { yPercent: 52, opacity: 0, duration: .27, ease: 'power2.in' }, .13)
     .to('.pipette', { clipPath: 'inset(0 0 59.8%)', duration: .05 }, .27)
     .to('.falling', { opacity: 1, duration: .03 }, .27)
@@ -140,13 +137,12 @@ function travellingBottle() {
   }
   function measure() {
     const h = innerHeight;
-    const [hero, middle, ritual, benefit, shop] = all('.bottle-slot:not(.lighting)').map(slot => {
+    const [hero, middle] = all('.bottle-slot:not(.lighting)').map(slot => {
       const rect = slot.getBoundingClientRect();
       return { x: rect.left + rect.width / 2, y: rect.top + scrollY + rect.height / 2, size: slot.offsetWidth };
     });
     const dark = $('.ingredients').getBoundingClientRect();
     const darkTop = dark.top + scrollY;
-    const darkBottom = dark.bottom + scrollY;
     const startDrip = ScrollTrigger.getById('drop').start;
     travel.pause(0).clear();
     gsap.set(pictures, { opacity: i => i === 0 ? 1 : 0, rotation: 0 });
@@ -167,34 +163,6 @@ function travellingBottle() {
     pose(center, Math.max(0, leave - center), middle.x, h * .5, middle.size, -5, 1);
     pose(leave, h * .36, middle.x, h * .14, middle.size * .78, 9, 0);
 
-    // Keep the square above/below the cocoa panel, even mid-transition.
-    const appear = Math.max(darkBottom - h * .5, ritual.y - h * 1.08);
-    const rest = ritual.y - h * .5;
-    changeImage(appear - 2, 2, 1, 2);
-    pose(appear, 0, ritual.x, ritual.y - appear, ritual.size * .8, -8, 0);
-    const settle = Math.min(h * .22, rest - appear);
-    pose(appear, settle, ritual.x, ritual.y - appear - settle, ritual.size, 0, 1);
-    const land = shop.y - h * .5;
-    if (phone.matches) {
-      const out = ritual.y + ritual.size * .19;
-      pose(appear + settle, out - appear - settle, ritual.x, ritual.y - out, ritual.size, 0, 1);
-      pose(out, h * .06, ritual.x, ritual.y - out - h * .06, ritual.size, 0, 0);
-      const arrive = land - h * .55;
-      changeImage(arrive - 2, 2, 2, 3);
-      pose(arrive, 0, shop.x, shop.y - arrive, shop.size * .85, -13, 0);
-      pose(arrive, land - arrive, shop.x, h * .5, shop.size, 0, 1);
-    } else {
-      // Turn the pipette upward before blending into the three-quarter view.
-      const turn = benefit.y - h * .5;
-      const span = turn - rest;
-      pose(appear + settle, rest - appear - settle, ritual.x, h * .5, ritual.size, 0, 1);
-      pose(rest, span * .62, benefit.x, h * .43, benefit.size, -16, 1);
-      travel.to(pictures[2], { rotation: 90, duration: span * .62 }, rest);
-      changeImage(rest + span * .62, span * .17, 2, 3);
-      pose(rest + span * .79, span * .21, benefit.x, h * .5, benefit.size, -9, 1);
-      pose(turn, land - turn, shop.x, h * .5, shop.size, 0, 1);
-    }
-    pose(land, h * .5 + shop.size, shop.x, -shop.size, shop.size, 0, 1);
     travel.time(scrollY);
   }
   document.body.classList.add('travelling');
@@ -558,6 +526,107 @@ function heroPointer() {
 }
 
 
+
+// Pair each control with its photograph. Keep the descriptions visible even
+// without scroll motion, keyboard focus, or a device that supports hover.
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+function imageSet(buttons, images, onPick) {
+  function pick(index) {
+    buttons.forEach((b, i) => {
+      b.setAttribute('aria-pressed', i === index);
+      images[i].classList.toggle('active', i === index);
+      images[i].setAttribute('aria-hidden', i !== index);
+    });
+    onPick?.(index);
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => pick(i)));
+  pick(0);
+  return pick;
+}
+const ingredients = all('.ingredient');
+const paths = all('.connections path');
+const focusIngredient = imageSet(ingredients, all('.lens img'), index => {
+  paths.forEach((line,i) => line.classList.toggle('active', i === index));
+});
+ingredients.forEach((button, i) => {
+  button.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') focusIngredient(i);
+  });
+  button.addEventListener('focus', () => focusIngredient(i));
+});
+const step = imageSet(all('.routine button'), all('.frames img'));
+const zoom = $('.zoom');
+const galleryButtons = all('.gallery button');
+const galleryImages = all('.zoom img');
+const gallery = imageSet(galleryButtons, galleryImages, () => zoom.setAttribute('aria-pressed', false));
+const standard = galleryImages[0].getAttribute('src');
+const large = 'images/lumi-fifty.webp';
+let sizeShown;
+function showSize(size) {
+  if (size === sizeShown) return;
+  sizeShown = size;
+  const src = size === '30' ? standard : large;
+  galleryImages[0].src = src;
+  galleryImages[0].alt = 'lumi Vitamin C Serum, ' + size + ' ml';
+  $('img', galleryButtons[0]).src = src;
+  // The in-hand campaign shot shows the 30 ml label.
+  galleryButtons[1].hidden = size !== '30';
+  gallery(0);
+}
+zoom.addEventListener('click', event => {
+  const open = zoom.getAttribute('aria-pressed') !== 'true';
+  const image = $('img.active', zoom);
+  const r = image.getBoundingClientRect();
+  if (open) image.style.transformOrigin = event.detail && !event.target.closest('svg')
+    ? ((event.clientX-r.left)/r.width*100) + '% ' + ((event.clientY-r.top)/r.height*100) + '%'
+    : 'center';
+  zoom.setAttribute('aria-pressed', open);
+});
+zoom.addEventListener('keydown', e => {
+  if (e.key === 'Escape') zoom.setAttribute('aria-pressed', false);
+});
+let swipe;
+zoom.addEventListener('touchstart', e => { swipe = e.touches[0]; }, {passive:true});
+zoom.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - swipe.clientX;
+  if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(e.changedTouches[0].clientY - swipe.clientY)) return;
+  const options = galleryButtons.filter(b => !b.hidden);
+  const i = options.findIndex(b => b.getAttribute('aria-pressed') === 'true');
+  options[(i + (dx < 0 ? 1 : -1) + options.length) % options.length].click();
+}, {passive:true});
+
+function editorialMotion() {
+  const guided = gsap.matchMedia();
+  guided.add('(min-width: 701px) and (min-height: 680px)', () => {
+    const ritual = $('.ritual');
+    ritual.classList.add('guided');
+    let last = 0;
+    ScrollTrigger.create({
+      trigger: ritual, start: () => 'top ' + header.offsetHeight,
+      end: () => '+=' + (ritual.offsetHeight - $('.ritual-scene').offsetHeight),
+      onUpdate(self) {
+        const index = Math.min(2, Math.floor(self.progress * 3));
+        if (index !== last) step(index);
+        last = index;
+      }
+    });
+    return () => ritual.classList.remove('guided');
+  });
+  for (const target of ['.benefit-art img','.lifestyle']) {
+    gsap.fromTo(target, {scale:1.13, yPercent:-4}, {
+      scale:1.09, yPercent:4, ease:'none',
+      scrollTrigger:{trigger:$(target).parentElement,start:'top bottom',end:'bottom top',scrub:true}
+    });
+  }
+  gsap.from('footer .wordmark span', {
+    yPercent:22, opacity:0, duration:.95, ease:'power3.out', stagger:.075,
+    scrollTrigger:{trigger:'footer',start:'top 88%',once:true}
+  });
+  gsap.from('.shop-art', {opacity:0,y:35,duration:.85,ease:'power3.out',
+    scrollTrigger:{trigger:'.shop',start:'top 90%',once:true}});
+  return () => guided.revert();
+}
+
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
@@ -566,6 +635,7 @@ if (window.gsap && window.ScrollTrigger) {
       lenis.on('scroll', ScrollTrigger.update);
     }
     dripScene();
+    const resetEditorial = editorialMotion();
     travellingBottle();
     const resetHero = heroMotion();
     const resetText = typography();
@@ -573,6 +643,7 @@ if (window.gsap && window.ScrollTrigger) {
     document.fonts.ready.then(() => ScrollTrigger.refresh());
     return () => {
       document.body.classList.remove('travelling');
+      resetEditorial();
       resetHero();
       resetText();
       lenis?.destroy();
@@ -601,7 +672,12 @@ function selection() {
 function updateForm() {
   const choice = selection();
   $('.detail span').textContent = choice.size + ' ml';
-  $('.price').textContent = amount(cost(choice));
+  showSize(choice.size);
+  const price = $('.price');
+  if (!reduced.matches && price.textContent !== amount(cost(choice))) {
+    price.animate([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'none'}], {duration:320});
+  }
+  price.textContent = amount(cost(choice));
   $('.stepper output').value = quantity;
   $('[data-change="-1"]').disabled = quantity === 1;
   $('[data-change="1"]').disabled = quantity === 99;
@@ -617,6 +693,7 @@ function renderCart() {
   if (!items.length) list.textContent = 'Your cart is empty.';
   items.forEach((item, index) => {
     const row = $('#cart-item').content.firstElementChild.cloneNode(true);
+    if (item.size === '50') $('img', row).src = large;
     $('p', row).textContent = item.size + ' ml × ' + item.quantity + (item.subscribe ? ' · Subscription (−10%)' : '');
     $('span', row).textContent = amount(cost(item));
     $('button', row).addEventListener('click', () => {
@@ -647,7 +724,25 @@ form.addEventListener('submit', event => {
   if (existing) existing.quantity += quantity;
   else items.push(choice);
   saveCart();
-  showCart();
+  if (reduced.matches || !window.gsap) return showCart();
+  const submit = $('.buy .primary');
+  submit.disabled = true;
+  const icon = $('svg', submit).cloneNode(true);
+  const a = $('svg', submit).getBoundingClientRect();
+  const b = cartButton.getBoundingClientRect();
+  Object.assign(icon.style, {position:'fixed',top:a.top+'px',left:a.left+'px',
+    zIndex:25,pointerEvents:'none',color:'var(--accent)'});
+  document.body.append(icon);
+  gsap.to(icon, {x:b.left-a.left,y:b.top-a.top+10,rotation:12,duration:.46,ease:'power2.inOut',
+    onComplete() {
+      icon.remove();
+      submit.disabled = false;
+      if (!cart.open) { submit.focus({preventScroll:true}); showCart(); }
+    }});
+
+});
+cart.addEventListener('click', event => {
+  if (event.target === cart && event.clientX < cart.getBoundingClientRect().left) cart.close();
 });
 cart.addEventListener('close', () => lenis?.start());
 all('.cart-open,.view-cart').forEach(button => button.addEventListener('click', showCart));
