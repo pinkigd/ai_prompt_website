@@ -41,13 +41,19 @@ const sets = {
   }
 };
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+const icon = name => {
+  const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use');
+  s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#' + name); s.append(u); return s;
+};
 const reply = $('#reply'), preview = $('#preview'), drawer = $('.drawer'), body = $('#drawer-body');
 let current = 'launch', opener = null;
 
 function note(i) {
   const [type, title, before, hit, after] = sets[current].s[i], a = el('article', '', 'note');
   const p = el('p'); p.append(before, el('mark', hit), after);
-  a.append(el('p', `Source ${i + 1} · ${type}`, 'label'), el('h4', title), p);
+  const label = el('p', '', 'label');
+  label.append(icon(type.startsWith('Voice') ? 'mic' : 'doc'), `Source ${i + 1} · ${type}`);
+  a.append(label, el('h4', title), p);
   return a;
 }
 function select(i) {
@@ -84,6 +90,36 @@ $$('.library button').forEach(b => b.addEventListener('click', () => {
   render(b.dataset.set);
 }));
 select(0);
+
+/* ---------- audience selector ---------- */
+const auds = $$('.aud'), list = $('.auds');
+list.setAttribute('role', 'tablist');
+const pick = (t, focus) => {
+  auds.forEach(b => {
+    const on = b === t, panel = document.getElementById(b.dataset.panel);
+    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+    panel.hidden = !on;
+  });
+  if (focus) t.focus();
+};
+auds.forEach((b, i) => {
+  const panel = document.getElementById(b.dataset.panel);
+  b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', panel.id);
+  panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', b.id); panel.tabIndex = 0;
+  b.addEventListener('click', () => pick(b));
+  b.addEventListener('keydown', e => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? auds.length - 1 : step ? (i + step + auds.length) % auds.length : -1;
+    if (to >= 0) { e.preventDefault(); pick(auds[to], true); }
+  });
+});
+pick(auds[0]);
+
+/* ---------- reveal product visuals once ---------- */
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); }
+}), { threshold: .25 });
+$$('.rv').forEach(n => seen.observe(n));
 
 /* ---------- hero: cable car, letters, fog ---------- */
 const track = $('.track'), stage = $('.stage'), hero = $('.hero'), copy = $('.copy'), cue = $('.cue'),
@@ -133,7 +169,7 @@ function drawScene() {
   gx.clearRect(0, 0, W, H);
   gx.font = `${phone ? 13 : 15}px monospace`; gx.fillStyle = '#fff';
   letters.forEach(l => {
-    gx.globalAlpha = .6 + .25 * Math.sin(clock / 1100 + l.p);
+    gx.globalAlpha = .36 + .16 * Math.sin(clock / 1100 + l.p);
     gx.fillText(l.c, l.x * W + Math.sin(clock / 2600 + l.p) * 8, l.y * H + Math.cos(clock / 2100 + l.p) * 6);
   });
 }
@@ -205,11 +241,13 @@ car.addEventListener('load', paint);
 pause.addEventListener('click', () => {
   paused = !paused;
   pause.setAttribute('aria-pressed', paused);
-  pause.textContent = paused ? 'Play motion' : 'Pause motion';
+  $('span', pause).textContent = paused ? 'Play motion' : 'Pause motion';
+  $('use', pause).setAttribute('href', paused ? '#play' : '#pause');
   wake();
 });
-/* keyboard users tabbing into the demo must not be left behind the hero */
-product.addEventListener('focusin', () => { if (!reduce.matches && progress() < .98) scrollTo({ top: product.offsetTop, behavior: 'instant' }); });
+/* keyboard focus only: scrolling on a tap would move the button before the click lands.
+   keyboard users tabbing into the demo must not be left behind the hero */
+product.addEventListener('focusin', e => { if (e.target.matches(':focus-visible') && !reduce.matches && progress() < .98) scrollTo({ top: product.offsetTop, behavior: 'instant' }); });
 /* and tabbing back into the hero brings it back */
-hero.addEventListener('focusin', () => { if (!reduce.matches && progress() > .3) scrollTo({ top: 0, behavior: 'instant' }); });
+hero.addEventListener('focusin', e => { if (e.target.matches(':focus-visible') && !reduce.matches && progress() > .3) scrollTo({ top: 0, behavior: 'instant' }); });
 })();

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kuasha — Clear answers from foggy notes</title>
 <meta name="description" content="Kuasha is a fictional AI workspace concept that answers questions from your notes and shows the source. Interactive design demo.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#F6F4EF">
 <link rel="preload" as="font" type="font/woff2" href="fonts/bricolage.woff2" crossorigin>
 <link rel="preload" as="image" href="background-1920.webp" imagesrcset="background-1920.webp 1920w, background.webp 2688w" imagesizes="max(100vw, 178vh)">
@@ -13,9 +14,21 @@
 <script src="app.js" defer></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="k" viewBox="0 0 32 32"><path d="M7.5 15.5a8.5 8.5 0 0 1 17 0z" fill="#E8A317"/><path d="M4 19.5c4-2.4 8 2.4 12 0s8 2.4 12 0M8 25c2.7-1.8 5.3 1.8 8 0s5.3 1.8 8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></symbol>
+<symbol id="down" viewBox="0 0 20 20"><path d="M10 4v12M5 11l5 5 5-5"/></symbol>
+<symbol id="folder" viewBox="0 0 20 20"><path d="M2.5 15.5v-11h5l2 2h8v9z"/></symbol>
+<symbol id="doc" viewBox="0 0 20 20"><path d="M5 2.5h6.5L15 6v11.5H5zM11 2.5V6.500h4M7.500 10h5M7.500 13h5"/></symbol>
+<symbol id="mic" viewBox="0 0 20 20"><path d="M10 2.500a2.500 2.500 0 0 1 2.500 2.500v4a2.500 2.500 0 0 1-5 0V5A2.500 2.500 0 0 1 10 2.500zM4.500 9a5.500 5.500 0 0 0 11 0M10 14.500v3"/></symbol>
+<symbol id="link" viewBox="0 0 20 20"><path d="M8.500 11.500a3.500 3.500 0 0 0 5 0l2.500-2.500a3.500 3.500 0 0 0-5-5l-1 1M11.500 8.500a3.500 3.500 0 0 0-5 0L4 11a3.500 3.500 0 0 0 5 5l1-1"/></symbol>
+<symbol id="user" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.200"/><path d="M4 17c.8-3.300 3-5 6-5s5.200 1.700 6 5"/></symbol>
+<symbol id="play" viewBox="0 0 20 20"><path d="M7 4.500v11l8.500-5.500z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></symbol>
+</svg>
 <a class="skip" href="#product">Skip to the demo</a>
 <header class="bar">
-  <a class="mark" href="#top">Kuasha</a>
+  <a class="mark" href="#top"><svg class="logo" aria-hidden="true"><use href="#k"/></svg>Kuasha</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
     <a href="#product">Product</a>
@@ -38,10 +51,10 @@
         <p class="eyebrow in" style="--i:0">YOUR AI-POWERED SECOND MEMORY</p>
         <h1 id="hero-title"><span class="in" style="--i:1">Clear answers</span> <span class="in" style="--i:2">from foggy notes.</span></h1>
         <p class="sub in" style="--i:3">Capture notes, links and voice memos. Ask anything and get answers grounded in your own sources.</p>
-        <div class="row in" style="--i:4"><a class="btn primary" href="#product">Explore the demo</a><a class="btn" href="#how-it-works">How it works</a></div>
+        <div class="row in" style="--i:4"><a class="btn primary" href="#product">Explore the demo <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn" href="#how-it-works">How it works</a></div>
       </div>
-      <a class="cue" href="#product"><span>Scroll to clear the fog</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-      <button class="pause" type="button" aria-pressed="false">Pause motion</button>
+      <a class="cue" href="#product"><span>Scroll to clear the fog</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
+      <button class="pause" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#pause"/></svg><span>Pause motion</span></button>
     </section>
     <canvas class="fog" aria-hidden="true"></canvas>
     <p class="line">Now ask. The fog lifts.</p>
@@ -59,13 +72,14 @@
       <div class="panes">
         <div class="library" role="group" aria-label="Library">
           <p class="label">Library</p>
-          <button type="button" data-set="launch" aria-pressed="true">Launch planning<small>2 notes</small></button>
-          <button type="button" data-set="research" aria-pressed="false">Onboarding research<small>2 notes</small></button>
-          <button type="button" data-set="voice" aria-pressed="false">Team voice memos<small>2 transcripts</small></button>
+          <button type="button" data-set="launch" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#folder"/></svg><span>Launch planning<small>2 notes</small></span></button>
+          <button type="button" data-set="research" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#doc"/></svg><span>Onboarding research<small>2 notes</small></span></button>
+          <button type="button" data-set="voice" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#mic"/></svg><span>Team voice memos<small>2 transcripts</small></span></button>
         </div>
         <div class="answer">
-          <p class="label">Question</p>
+          <div class="who"><span class="av"><svg class="i" aria-hidden="true"><use href="#user"/></svg></span>You asked</div>
           <h3 id="question">What did we decide about the launch date?</h3>
+          <div class="who k"><span class="av"><svg class="i" aria-hidden="true"><use href="#k"/></svg></span>Kuasha answered</div>
           <div class="reveal" id="reply" aria-live="polite">
             <p>The team moved the launch to <strong>Tuesday, 16 March</strong>. <button type="button" class="cite" data-src="0" aria-label="Source 1: Launch sync notes">1</button></p>
             <p>The extra week is for finishing the onboarding tests before anyone new signs up. <button type="button" class="cite" data-src="1" aria-label="Source 2: Voice memo from Ira">2</button></p>
@@ -75,12 +89,12 @@
         <aside class="source" aria-label="Source preview">
           <div id="preview">
             <article class="note">
-              <p class="label">Source 1 · Meeting notes</p>
+              <p class="label"><svg class="i" aria-hidden="true"><use href="#doc"/></svg>Source 1 · Meeting notes</p>
               <h4>Launch sync, 12 February</h4>
               <p>Present: Ira, Sam, Noor. <mark>We are moving the launch from 9 March to Tuesday, 16 March.</mark> Sam will update the announcement draft.</p>
             </article>
             <article class="note">
-              <p class="label">Source 2 · Voice memo transcript</p>
+              <p class="label"><svg class="i" aria-hidden="true"><use href="#mic"/></svg>Source 2 · Voice memo transcript</p>
               <h4>Ira, 14 February</h4>
               <p>Quick one before I forget. <mark>The extra week is so we can finish the onboarding tests before anyone new signs up.</mark> Noor has the list.</p>
             </article>
@@ -100,20 +114,27 @@
     <h2 id="how-title">From capture to clarity</h2>
     <ol>
       <li>
-        <div><h3>Capture</h3><p>Drop in a note, paste a link or add a voice memo. It stays in its own words.</p></div>
-        <div class="ui" aria-label="Example: three captured items">
-          <p class="item"><b>Note</b>Launch sync, 12 February</p>
-          <p class="item"><b>Link</b>Article on first-run checklists</p>
-          <p class="item"><b>Memo</b>Ira, 14 February · 0:42</p>
+        <div><p class="num">1</p><h3>Capture</h3><p>Drop in a note, paste a link or add a voice memo. It stays in its own words.</p></div>
+        <div class="ui rv" role="img" aria-label="Example: a note, a link and a voice memo added to Launch planning">
+          <p class="uih"><svg class="i" aria-hidden="true"><use href="#folder"/></svg>Launch planning<span>3 items</span></p>
+          <p class="item"><svg class="i" aria-hidden="true"><use href="#doc"/></svg><span><b>Launch sync</b>12 February</span></p>
+          <p class="item"><svg class="i" aria-hidden="true"><use href="#link"/></svg><span><b>First-run checklists</b>onboarding.example</span></p>
+          <p class="item new"><svg class="i" aria-hidden="true"><use href="#mic"/></svg><span><b>Ira, on the extra week</b>14 February</span><svg class="wave" viewBox="0 0 110 28" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="9.4" width="2.500" height="9.3" rx="1.250" class='on'/><rect x="5" y="8.1" width="2.500" height="11.7" rx="1.250" class='on'/><rect x="10" y="7.4" width="2.500" height="13.3" rx="1.250" class='on'/><rect x="15" y="8.8" width="2.500" height="10.3" rx="1.250" class='on'/><rect x="20" y="6.5" width="2.500" height="14.9" rx="1.250" class='on'/><rect x="25" y="7.6" width="2.500" height="12.8" rx="1.250" class='on'/><rect x="30" y="3.9" width="2.500" height="20.1" rx="1.250" class='on'/><rect x="35" y="11.8" width="2.500" height="4.3" rx="1.250" class='on'/><rect x="40" y="9.9" width="2.500" height="8.2" rx="1.250"/><rect x="45" y="10.3" width="2.500" height="7.5" rx="1.250"/><rect x="50" y="11.8" width="2.500" height="4.3" rx="1.250"/><rect x="55" y="8.0" width="2.500" height="12.1" rx="1.250"/><rect x="60" y="4.8" width="2.500" height="18.4" rx="1.250"/><rect x="65" y="8.8" width="2.500" height="10.4" rx="1.250"/><rect x="70" y="7.6" width="2.500" height="12.8" rx="1.250"/><rect x="75" y="5.0" width="2.500" height="18.1" rx="1.250"/><rect x="80" y="11.5" width="2.500" height="5.1" rx="1.250"/><rect x="85" y="8.9" width="2.500" height="10.2" rx="1.250"/><rect x="90" y="7.7" width="2.500" height="12.7" rx="1.250"/><rect x="95" y="7.2" width="2.500" height="13.7" rx="1.250"/><rect x="100" y="7.3" width="2.500" height="13.4" rx="1.250"/><rect x="105" y="7.8" width="2.500" height="12.3" rx="1.250"/></svg><em>0:42</em></p>
         </div>
       </li>
       <li>
-        <div><h3>Ask</h3><p>Type the question the way you would ask a colleague who was in the room.</p></div>
-        <div class="ui" aria-label="Example: a question"><p class="ask">What did we decide about the launch date?<span aria-hidden="true">↵</span></p></div>
+        <div><p class="num">2</p><h3>Ask</h3><p>Type the question the way you would ask a colleague who was in the room.</p></div>
+        <div class="ui rv" role="img" aria-label="Example: a question typed over the Launch planning collection">
+          <p class="ask">What did we decide about the launch date?<i class="caret"></i></p>
+          <p class="askbar"><span class="chip"><svg class="i" aria-hidden="true"><use href="#folder"/></svg>Launch planning</span><span class="send"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span></p>
+        </div>
       </li>
       <li>
-        <div><h3>Verify</h3><p>Every claim carries a number. Open it and read the original sentence yourself.</p></div>
-        <div class="ui" aria-label="Example: a highlighted source sentence"><p class="quote"><mark>We are moving the launch from 9 March to Tuesday, 16 March.</mark></p><small>Launch sync, 12 February</small></div>
+        <div><p class="num">3</p><h3>Verify</h3><p>Every claim carries a number. Open it and read the original sentence yourself.</p></div>
+        <div class="ui verify rv" role="img" aria-label="Example: an answer linked to the sentence in its source note">
+          <p class="claim"><svg class="i" aria-hidden="true"><use href="#k"/></svg><span>The team moved the launch to <b>Tuesday, 16 March</b>. <sup>1</sup></span></p>
+          <div class="paper"><p class="label"><svg class="i" aria-hidden="true"><use href="#doc"/></svg>Launch sync, 12 February</p><p><mark>We are moving the launch from 9 March to Tuesday, 16 March.</mark> Sam will update the announcement draft.</p></div>
+        </div>
       </li>
     </ol>
   </div>
@@ -123,16 +144,31 @@
   <div class="wrap">
     <h2 id="benefit-title">Built for remembering why</h2>
     <article class="b1">
-      <div><h3>One place for what you know</h3><p>Meeting notes, saved links and spoken thoughts sit side by side, so one question can reach all three.</p></div>
-      <div class="stack" aria-hidden="true"><p>Meeting note</p><p>Saved link</p><p>Voice memo</p></div>
+      <div class="scene rv" role="img" aria-label="Example: a meeting note, a saved link and a voice memo in one collection">
+        <div class="card note-c"><p class="label"><svg class="i" aria-hidden="true"><use href="#doc"/></svg>Meeting note<span>12 Feb</span></p><h4>Launch sync</h4><p>Present: Ira, Sam, Noor. We are moving the launch from 9 March to Tuesday, 16 March. Sam will update the announcement draft.</p></div>
+        <div class="card link-c"><p class="label"><svg class="i" aria-hidden="true"><use href="#link"/></svg>Saved link<span>10 Feb</span></p><h4>First-run checklists that people finish</h4><p class="dom">onboarding.example</p></div>
+        <div class="card memo-c"><p class="label"><svg class="i" aria-hidden="true"><use href="#mic"/></svg>Voice memo<span>14 Feb</span></p><h4>Ira, on the extra week</h4><p class="player"><span class="pl"><svg class="i" aria-hidden="true"><use href="#play"/></svg></span><svg class="wave" viewBox="0 0 170 28" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="2.5" width="2.500" height="22.9" rx="1.250" class='on'/><rect x="5" y="4.8" width="2.500" height="18.5" rx="1.250" class='on'/><rect x="10" y="7.5" width="2.500" height="13.1" rx="1.250" class='on'/><rect x="15" y="6.2" width="2.500" height="15.5" rx="1.250" class='on'/><rect x="20" y="8.7" width="2.500" height="10.7" rx="1.250" class='on'/><rect x="25" y="10.8" width="2.500" height="6.4" rx="1.250" class='on'/><rect x="30" y="8.9" width="2.500" height="10.3" rx="1.250" class='on'/><rect x="35" y="10.0" width="2.500" height="7.9" rx="1.250" class='on'/><rect x="40" y="10.0" width="2.500" height="8.0" rx="1.250" class='on'/><rect x="45" y="7.0" width="2.500" height="14.0" rx="1.250" class='on'/><rect x="50" y="11.4" width="2.500" height="5.2" rx="1.250" class='on'/><rect x="55" y="4.9" width="2.500" height="18.1" rx="1.250" class='on'/><rect x="60" y="10.4" width="2.500" height="7.2" rx="1.250" class='on'/><rect x="65" y="6.3" width="2.500" height="15.4" rx="1.250"/><rect x="70" y="11.3" width="2.500" height="5.4" rx="1.250"/><rect x="75" y="8.0" width="2.500" height="12.1" rx="1.250"/><rect x="80" y="6.5" width="2.500" height="14.9" rx="1.250"/><rect x="85" y="10.6" width="2.500" height="6.8" rx="1.250"/><rect x="90" y="8.9" width="2.500" height="10.3" rx="1.250"/><rect x="95" y="10.1" width="2.500" height="7.7" rx="1.250"/><rect x="100" y="10.4" width="2.500" height="7.3" rx="1.250"/><rect x="105" y="8.8" width="2.500" height="10.3" rx="1.250"/><rect x="110" y="11.4" width="2.500" height="5.2" rx="1.250"/><rect x="115" y="12.0" width="2.500" height="4.1" rx="1.250"/><rect x="120" y="4.9" width="2.500" height="18.2" rx="1.250"/><rect x="125" y="8.0" width="2.500" height="12.0" rx="1.250"/><rect x="130" y="9.4" width="2.500" height="9.3" rx="1.250"/><rect x="135" y="9.8" width="2.500" height="8.4" rx="1.250"/><rect x="140" y="4.9" width="2.500" height="18.2" rx="1.250"/><rect x="145" y="2.5" width="2.500" height="22.9" rx="1.250"/><rect x="150" y="6.0" width="2.500" height="16.0" rx="1.250"/><rect x="155" y="6.2" width="2.500" height="15.5" rx="1.250"/><rect x="160" y="9.2" width="2.500" height="9.7" rx="1.250"/><rect x="165" y="7.3" width="2.500" height="13.4" rx="1.250"/></svg><em>0:42</em></p></div>
+      </div>
+      <div class="txt"><h3>One place for what you know</h3><p>Meeting notes, saved links and spoken thoughts sit side by side, so one question can reach all three.</p></div>
     </article>
     <article class="b2">
-      <div><h3>Answers that show their source</h3><p>An answer is only as useful as your ability to check it. Each sentence points back to where it came from.</p></div>
-      <p class="big">The launch is on <mark>16 March</mark>.<sup>1</sup></p>
+      <div class="txt"><h3>Answers that show their source</h3><p>An answer is only as useful as your ability to check it. Each sentence points back to where it came from.</p></div>
+      <div class="proof rv">
+        <p class="big">The launch is on <mark>16 March</mark>.<sup>1</sup></p>
+        <div class="card" aria-label="Source 1"><p class="label"><svg class="i" aria-hidden="true"><use href="#doc"/></svg>Source 1<span>12 Feb</span></p><h4>Launch sync</h4><p><mark>We are moving the launch from 9 March to Tuesday, 16 March.</mark></p></div>
+      </div>
     </article>
     <article class="b3">
-      <div><h3>The decision, without the dig</h3><p>Ask for the outcome and see the trail that led to it, in order.</p></div>
-      <ol class="trail"><li><b>9 Mar</b>Original date</li><li><b>12 Feb</b>Decision to move</li><li><b>16 Mar</b>New launch date</li></ol>
+      <div class="txt"><h3>The decision, without the dig</h3><p>Ask for the outcome and see the trail that led to it, in order.</p></div>
+      <div class="trail rv">
+        <svg class="cable" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q83 14 167 12Q333 54 500 12Q667 54 833 12Q917 14 1000 12"/></svg>
+        <img src="cablecar-420.webp" width="420" height="455" alt="" loading="lazy">
+        <ol>
+          <li><i class="node"><svg class="i" aria-hidden="true"><use href="#doc"/></svg></i><b>2 February</b><strong>Planned for 9 March</strong><span>First plan</span></li>
+          <li><i class="node"><svg class="i" aria-hidden="true"><use href="#doc"/></svg></i><b>12 February</b><strong>Moved to 16 March</strong><span>Launch sync</span></li>
+          <li class="now"><i class="node"><svg class="i" aria-hidden="true"><use href="#mic"/></svg></i><b>14 February</b><strong>Reason: finish the onboarding tests</strong><span>Voice memo from Ira</span></li>
+        </ol>
+      </div>
     </article>
   </div>
 </section>
@@ -140,18 +176,47 @@
 <section class="uses" id="use-cases" aria-labelledby="uses-title">
   <div class="wrap">
     <h2 id="uses-title">Three ways to use it</h2>
-    <article>
-      <h3>Researchers</h3>
-      <ol><li><b>Collect</b>Interview notes and saved papers after each session.</li><li><b>Ask</b>“Where did people get stuck during setup?”</li><li><b>Check</b>Open the quoted interview before it goes in the report.</li></ol>
-    </article>
-    <article>
-      <h3>Creative teams</h3>
-      <ol><li><b>Collect</b>Briefs, reference links and feedback memos for a campaign.</li><li><b>Ask</b>“What did the client say about the colour direction?”</li><li><b>Check</b>Read the exact feedback before the next round.</li></ol>
-    </article>
-    <article>
-      <h3>Busy professionals</h3>
-      <ol><li><b>Collect</b>A thirty-second memo on the way out of each meeting.</li><li><b>Ask</b>“What did I promise to send this week?”</li><li><b>Check</b>Open the memo and confirm who asked and by when.</li></ol>
-    </article>
+    <div class="aud-grid">
+      <div class="auds" aria-label="Audience"><button type="button" class="aud" id="t-res" data-panel="p-res"><b>Researchers</b><span>Turn a stack of sessions into findings you can defend.</span></button><button type="button" class="aud" id="t-cre" data-panel="p-cre"><b>Creative teams</b><span>Keep the brief, the references and the feedback in one conversation.</span></button><button type="button" class="aud" id="t-pro" data-panel="p-pro"><b>Busy professionals</b><span>Leave the meeting, record thirty seconds, find it on Friday.</span></button></div>
+      <div class="ctxs">
+      <div class="ctx" id="p-res">
+        <h3>Researchers</h3>
+        <div class="col"><p class="label">Collect</p><p class="item"><svg class="i" aria-hidden="true"><use href="#doc"/></svg><span>Interview, participant 4</span></p><p class="item"><svg class="i" aria-hidden="true"><use href="#link"/></svg><span>First-run guidance paper</span></p><p class="item"><svg class="i" aria-hidden="true"><use href="#mic"/></svg><span>Thoughts after session two</span></p></div>
+        <div class="talk">
+          <p class="label">Ask</p>
+          <p class="q"><span class="av"><svg class="i" aria-hidden="true"><use href="#user"/></svg></span>Where did people get stuck during setup?</p>
+          <p class="a"><span class="av"><svg class="i" aria-hidden="true"><use href="#k"/></svg></span><span>At the import step. People were not sure which files would work. <sup>1</sup></span></p>
+          <p class="label">Check</p>
+          <div class="paper"><p class="label"><svg class="i" aria-hidden="true"><use href="#doc"/></svg>Interview, participant 4</p><p><mark>I did not know if it would take my PDF, so I stopped there.</mark></p></div>
+          <p class="tip">Open the quoted interview before it goes in the report.</p>
+        </div>
+      </div>
+      <div class="ctx" id="p-cre">
+        <h3>Creative teams</h3>
+        <div class="col"><p class="label">Collect</p><p class="item"><svg class="i" aria-hidden="true"><use href="#doc"/></svg><span>Spring campaign brief</span></p><p class="item"><svg class="i" aria-hidden="true"><use href="#link"/></svg><span>Colour references</span></p><p class="item"><svg class="i" aria-hidden="true"><use href="#mic"/></svg><span>Client feedback call</span></p></div>
+        <div class="talk">
+          <p class="label">Ask</p>
+          <p class="q"><span class="av"><svg class="i" aria-hidden="true"><use href="#user"/></svg></span>What did the client say about the colour direction?</p>
+          <p class="a"><span class="av"><svg class="i" aria-hidden="true"><use href="#k"/></svg></span><span>Keep the warmth, and make the green quieter. <sup>1</sup></span></p>
+          <p class="label">Check</p>
+          <div class="paper"><p class="label"><svg class="i" aria-hidden="true"><use href="#mic"/></svg>Client feedback call</p><p><mark>We love how warm it feels. The green is shouting a little.</mark></p></div>
+          <p class="tip">Read the exact feedback before the next round.</p>
+        </div>
+      </div>
+      <div class="ctx" id="p-pro">
+        <h3>Busy professionals</h3>
+        <div class="col"><p class="label">Collect</p><p class="item"><svg class="i" aria-hidden="true"><use href="#mic"/></svg><span>After the Monday stand-up</span></p><p class="item"><svg class="i" aria-hidden="true"><use href="#doc"/></svg><span>Budget review</span></p><p class="item"><svg class="i" aria-hidden="true"><use href="#link"/></svg><span>Supplier comparison</span></p></div>
+        <div class="talk">
+          <p class="label">Ask</p>
+          <p class="q"><span class="av"><svg class="i" aria-hidden="true"><use href="#user"/></svg></span>What did I promise to send this week?</p>
+          <p class="a"><span class="av"><svg class="i" aria-hidden="true"><use href="#k"/></svg></span><span>The revised budget, to Lena, by Friday. <sup>1</sup></span></p>
+          <p class="label">Check</p>
+          <div class="paper"><p class="label"><svg class="i" aria-hidden="true"><use href="#mic"/></svg>After the Monday stand-up</p><p><mark>I told Lena she would have the revised budget by Friday.</mark></p></div>
+          <p class="tip">Open the memo and confirm who asked and by when.</p>
+        </div>
+      </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -171,14 +236,14 @@
 <section class="final" aria-labelledby="final-title">
   <div class="wrap">
     <h2 id="final-title">Find clarity in what you already know.</h2>
-    <a class="btn primary" href="#product">Back to the demo</a>
+    <a class="btn primary" href="#product">Back to the demo <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="mark" href="#top">Kuasha</a>
+    <a class="mark" href="#top"><svg class="logo" aria-hidden="true"><use href="#k"/></svg>Kuasha</a>
     <nav aria-label="Footer"><a href="#product">Product</a><a href="#how-it-works">How it works</a><a href="#use-cases">Use cases</a><a href="#faq">FAQ</a></nav>
     <p>Kuasha is a fictional product. This site is a design demo.</p>
   </div>
