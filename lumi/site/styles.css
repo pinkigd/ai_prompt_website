@@ -375,6 +375,7 @@ h1>span>span{display:block}
 h1 em{position:relative;display:inline-block}
 .sweep,h1 em::before,.sweep span{position:absolute;inset:0 -.14em;pointer-events:none}
 .sweep{overflow:hidden;opacity:0;mask-image:linear-gradient(90deg,transparent,#000 38% 62%,transparent)}
+.sweep span::before{content:attr(data-word)}
 .sweep span{inset:0;padding-inline:.14em;color:transparent;background:linear-gradient(95deg,#f39a1e,#ffc36b,#f39a1e);background-clip:text;-webkit-background-clip:text}
 h1 em::before{content:attr(data-word);padding-inline:.14em;opacity:0;text-shadow:0 0 .22em #ffc36b;transition:opacity .35s}
 h1 em:hover::before{opacity:1}

@@ -275,7 +275,7 @@ function heroMotion() {
   const play = !introPlayed && scrollY < 2 && !location.hash;
   introPlayed = true;
   sunshine.dataset.word = sunshine.firstChild.textContent;
-  $('span', sweep).textContent = sunshine.dataset.word;
+  $('span', sweep).dataset.word = sunshine.dataset.word;
   gsap.set([word, glow, $('.shadow')], {xPercent:-50, yPercent:-50, x:0, y:0});
 
   // Translate a window and counter-translate its text to sweep a fixed
@@ -354,7 +354,8 @@ function heroMotion() {
   exit.to(lines, {yPercent:-55, opacity:0, stagger:.09, duration:.64}, 0)
     .to(letters, {xPercent:i => (i-1.5)*13, opacity:0, duration:1}, 0)
     .to('.drop-anchor', {y:i => -[95,140,180][i], opacity:0, duration:1}, 0)
-    .to('.rain', {opacity:0, duration:.32}, 0);
+    .to('.rain', {opacity:0, duration:.32}, 0)
+    .fromTo('.shadow', {opacity:.6}, {opacity:0, duration:.68, immediateRender:false}, .02);
 
   const pointerMedia = gsap.matchMedia();
   pointerMedia.add('(min-width: 701px) and (pointer:fine) and (hover:hover)', heroPointer);
@@ -365,7 +366,7 @@ function heroMotion() {
     resetDrops.forEach(reset => reset());
     hero.classList.remove('revealing');
     document.body.classList.remove('in-hero');
-    $('.sweep span').textContent = '';
+    delete $('.sweep span').dataset.word;
   };
 }
 
