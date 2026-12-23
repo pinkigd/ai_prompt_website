@@ -25,6 +25,7 @@
 <symbol id="user" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.200"/><path d="M4 17c.8-3.300 3-5 6-5s5.200 1.700 6 5"/></symbol>
 <symbol id="play" viewBox="0 0 20 20"><path d="M7 4.500v11l8.500-5.500z" fill="currentColor"/></symbol>
 <symbol id="pause" viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></symbol>
+<symbol id="up" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></symbol>
 </svg>
 <a class="skip" href="#product">Skip to the demo</a>
 <header class="bar">
@@ -119,14 +120,18 @@
           <p class="uih"><svg class="i" aria-hidden="true"><use href="#folder"/></svg>Launch planning<span>3 items</span></p>
           <p class="item"><svg class="i" aria-hidden="true"><use href="#doc"/></svg><span><b>Launch sync</b>12 February</span></p>
           <p class="item"><svg class="i" aria-hidden="true"><use href="#link"/></svg><span><b>First-run checklists</b>onboarding.example</span></p>
-          <p class="item new"><svg class="i" aria-hidden="true"><use href="#mic"/></svg><span><b>Ira, on the extra week</b>14 February</span><svg class="wave" viewBox="0 0 110 28" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="9.4" width="2.500" height="9.3" rx="1.250" class='on'/><rect x="5" y="8.1" width="2.500" height="11.7" rx="1.250" class='on'/><rect x="10" y="7.4" width="2.500" height="13.3" rx="1.250" class='on'/><rect x="15" y="8.8" width="2.500" height="10.3" rx="1.250" class='on'/><rect x="20" y="6.5" width="2.500" height="14.9" rx="1.250" class='on'/><rect x="25" y="7.6" width="2.500" height="12.8" rx="1.250" class='on'/><rect x="30" y="3.9" width="2.500" height="20.1" rx="1.250" class='on'/><rect x="35" y="11.8" width="2.500" height="4.3" rx="1.250" class='on'/><rect x="40" y="9.9" width="2.500" height="8.2" rx="1.250"/><rect x="45" y="10.3" width="2.500" height="7.5" rx="1.250"/><rect x="50" y="11.8" width="2.500" height="4.3" rx="1.250"/><rect x="55" y="8.0" width="2.500" height="12.1" rx="1.250"/><rect x="60" y="4.8" width="2.500" height="18.4" rx="1.250"/><rect x="65" y="8.8" width="2.500" height="10.4" rx="1.250"/><rect x="70" y="7.6" width="2.500" height="12.8" rx="1.250"/><rect x="75" y="5.0" width="2.500" height="18.1" rx="1.250"/><rect x="80" y="11.5" width="2.500" height="5.1" rx="1.250"/><rect x="85" y="8.9" width="2.500" height="10.2" rx="1.250"/><rect x="90" y="7.7" width="2.500" height="12.7" rx="1.250"/><rect x="95" y="7.2" width="2.500" height="13.7" rx="1.250"/><rect x="100" y="7.3" width="2.500" height="13.4" rx="1.250"/><rect x="105" y="7.8" width="2.500" height="12.3" rx="1.250"/></svg><em>0:42</em></p>
+          <p class="item new"><svg class="i" aria-hidden="true"><use href="#mic"/></svg><span><b>Ira, on the extra week</b>14 February</span><svg class="wave" viewBox="0 0 85 28" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="6.0" width="2.5" height="15.9" rx="1.25"/><rect x="5" y="4.6" width="2.5" height="18.9" rx="1.25"/><rect x="10" y="8.9" width="2.5" height="10.2" rx="1.25"/><rect x="15" y="11.9" width="2.5" height="4.1" rx="1.25"/><rect x="20" y="4.6" width="2.5" height="18.9" rx="1.25"/><rect x="25" y="5.7" width="2.5" height="16.7" rx="1.25"/><rect x="30" y="4.8" width="2.5" height="18.4" rx="1.25"/><rect x="35" y="4.3" width="2.5" height="19.3" rx="1.25"/><rect x="40" y="3.6" width="2.5" height="20.8" rx="1.25"/><rect x="45" y="7.6" width="2.5" height="12.8" rx="1.25"/><rect x="50" y="7.9" width="2.5" height="12.2" rx="1.25"/><rect x="55" y="1.0" width="2.5" height="26.0" rx="1.25"/><rect x="60" y="4.7" width="2.5" height="18.7" rx="1.25"/><rect x="65" y="8.2" width="2.5" height="11.5" rx="1.25"/><rect x="70" y="12.0" width="2.5" height="4.0" rx="1.25"/><rect x="75" y="3.8" width="2.5" height="20.4" rx="1.25"/><rect x="80" y="9.1" width="2.5" height="9.8" rx="1.25"/></svg><em>0:08</em></p>
         </div>
       </li>
       <li>
         <div><p class="num">2</p><h3>Ask</h3><p>Type the question the way you would ask a colleague who was in the room.</p></div>
-        <div class="ui rv" role="img" aria-label="Example: a question typed over the Launch planning collection">
+        <div class="ui askui rv" role="group" aria-label="Try the sample question">
           <p class="ask">What did we decide about the launch date?<i class="caret"></i></p>
-          <p class="askbar"><span class="chip"><svg class="i" aria-hidden="true"><use href="#folder"/></svg>Launch planning</span><span class="send"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span></p>
+          <div class="askbar"><span class="chip"><svg class="i" aria-hidden="true"><use href="#folder"/></svg>Launch planning</span><button type="button" class="send" aria-label="Ask the sample question" aria-controls="ask-out"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+          <div class="ask-out" id="ask-out" aria-live="polite">
+            <p class="claim"><svg class="i" aria-hidden="true"><use href="#k"/></svg><span>The team moved the launch to <b>Tuesday, 16 March</b>. <sup>1</sup></span></p>
+            <p class="from"><svg class="i" aria-hidden="true"><use href="#doc"/></svg>1 · Launch sync, 12 February</p>
+          </div>
         </div>
       </li>
       <li>
@@ -144,18 +149,22 @@
   <div class="wrap">
     <h2 id="benefit-title">Built for remembering why</h2>
     <article class="b1">
-      <div class="scene rv" role="img" aria-label="Example: a meeting note, a saved link and a voice memo in one collection">
-        <div class="card note-c"><p class="label"><svg class="i" aria-hidden="true"><use href="#doc"/></svg>Meeting note<span>12 Feb</span></p><h4>Launch sync</h4><p>Present: Ira, Sam, Noor. We are moving the launch from 9 March to Tuesday, 16 March. Sam will update the announcement draft.</p></div>
+      <div class="scene rv" role="group" aria-label="Example: three items about onboarding in different formats">
+        <div class="card note-c"><p class="label"><svg class="i" aria-hidden="true"><use href="#doc"/></svg>Interview notes<span>3 Feb</span></p><h4>Onboarding round two</h4><p>Sessions went well until setup. Several people paused at import and asked which file types would work. Nobody struggled with sign-in.</p></div>
         <div class="card link-c"><p class="label"><svg class="i" aria-hidden="true"><use href="#link"/></svg>Saved link<span>10 Feb</span></p><h4>First-run checklists that people finish</h4><p class="dom">onboarding.example</p></div>
-        <div class="card memo-c"><p class="label"><svg class="i" aria-hidden="true"><use href="#mic"/></svg>Voice memo<span>14 Feb</span></p><h4>Ira, on the extra week</h4><p class="player"><span class="pl"><svg class="i" aria-hidden="true"><use href="#play"/></svg></span><svg class="wave" viewBox="0 0 170 28" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="2.5" width="2.500" height="22.9" rx="1.250" class='on'/><rect x="5" y="4.8" width="2.500" height="18.5" rx="1.250" class='on'/><rect x="10" y="7.5" width="2.500" height="13.1" rx="1.250" class='on'/><rect x="15" y="6.2" width="2.500" height="15.5" rx="1.250" class='on'/><rect x="20" y="8.7" width="2.500" height="10.7" rx="1.250" class='on'/><rect x="25" y="10.8" width="2.500" height="6.4" rx="1.250" class='on'/><rect x="30" y="8.9" width="2.500" height="10.3" rx="1.250" class='on'/><rect x="35" y="10.0" width="2.500" height="7.9" rx="1.250" class='on'/><rect x="40" y="10.0" width="2.500" height="8.0" rx="1.250" class='on'/><rect x="45" y="7.0" width="2.500" height="14.0" rx="1.250" class='on'/><rect x="50" y="11.4" width="2.500" height="5.2" rx="1.250" class='on'/><rect x="55" y="4.9" width="2.500" height="18.1" rx="1.250" class='on'/><rect x="60" y="10.4" width="2.500" height="7.2" rx="1.250" class='on'/><rect x="65" y="6.3" width="2.500" height="15.4" rx="1.250"/><rect x="70" y="11.3" width="2.500" height="5.4" rx="1.250"/><rect x="75" y="8.0" width="2.500" height="12.1" rx="1.250"/><rect x="80" y="6.5" width="2.500" height="14.9" rx="1.250"/><rect x="85" y="10.6" width="2.500" height="6.8" rx="1.250"/><rect x="90" y="8.9" width="2.500" height="10.3" rx="1.250"/><rect x="95" y="10.1" width="2.500" height="7.7" rx="1.250"/><rect x="100" y="10.4" width="2.500" height="7.3" rx="1.250"/><rect x="105" y="8.8" width="2.500" height="10.3" rx="1.250"/><rect x="110" y="11.4" width="2.500" height="5.2" rx="1.250"/><rect x="115" y="12.0" width="2.500" height="4.1" rx="1.250"/><rect x="120" y="4.9" width="2.500" height="18.2" rx="1.250"/><rect x="125" y="8.0" width="2.500" height="12.0" rx="1.250"/><rect x="130" y="9.4" width="2.500" height="9.3" rx="1.250"/><rect x="135" y="9.8" width="2.500" height="8.4" rx="1.250"/><rect x="140" y="4.9" width="2.500" height="18.2" rx="1.250"/><rect x="145" y="2.5" width="2.500" height="22.9" rx="1.250"/><rect x="150" y="6.0" width="2.500" height="16.0" rx="1.250"/><rect x="155" y="6.2" width="2.500" height="15.5" rx="1.250"/><rect x="160" y="9.2" width="2.500" height="9.7" rx="1.250"/><rect x="165" y="7.3" width="2.500" height="13.4" rx="1.250"/></svg><em>0:42</em></p></div>
+        <div class="card memo-c"><p class="label"><svg class="i" aria-hidden="true"><use href="#mic"/></svg>Voice memo<span>14 Feb</span></p><h4>Ira, on the extra week</h4>
+          <div class="player"><button type="button" class="pl" aria-label="Play sample voice memo"><svg class="i" aria-hidden="true"><use href="#play"/></svg></button><svg class="wave" viewBox="0 0 170 28" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="6.0" width="2.5" height="15.9" rx="1.25"/><rect x="5" y="2.8" width="2.5" height="22.3" rx="1.25"/><rect x="10" y="4.6" width="2.5" height="18.9" rx="1.25"/><rect x="15" y="5.2" width="2.5" height="17.7" rx="1.25"/><rect x="20" y="8.9" width="2.5" height="10.2" rx="1.25"/><rect x="25" y="9.2" width="2.5" height="9.6" rx="1.25"/><rect x="30" y="11.9" width="2.5" height="4.1" rx="1.25"/><rect x="35" y="8.7" width="2.5" height="10.7" rx="1.25"/><rect x="40" y="4.6" width="2.5" height="18.9" rx="1.25"/><rect x="45" y="5.2" width="2.5" height="17.6" rx="1.25"/><rect x="50" y="5.7" width="2.5" height="16.7" rx="1.25"/><rect x="55" y="7.0" width="2.5" height="13.9" rx="1.25"/><rect x="60" y="4.8" width="2.5" height="18.4" rx="1.25"/><rect x="65" y="7.3" width="2.5" height="13.4" rx="1.25"/><rect x="70" y="4.3" width="2.5" height="19.3" rx="1.25"/><rect x="75" y="6.5" width="2.5" height="15.1" rx="1.25"/><rect x="80" y="3.6" width="2.5" height="20.8" rx="1.25"/><rect x="85" y="8.3" width="2.5" height="11.3" rx="1.25"/><rect x="90" y="7.6" width="2.5" height="12.8" rx="1.25"/><rect x="95" y="9.8" width="2.5" height="8.3" rx="1.25"/><rect x="100" y="7.9" width="2.5" height="12.2" rx="1.25"/><rect x="105" y="4.1" width="2.5" height="19.8" rx="1.25"/><rect x="110" y="1.0" width="2.5" height="26.0" rx="1.25"/><rect x="115" y="1.4" width="2.5" height="25.2" rx="1.25"/><rect x="120" y="4.7" width="2.5" height="18.7" rx="1.25"/><rect x="125" y="6.8" width="2.5" height="14.4" rx="1.25"/><rect x="130" y="8.2" width="2.5" height="11.5" rx="1.25"/><rect x="135" y="11.7" width="2.5" height="4.6" rx="1.25"/><rect x="140" y="12.0" width="2.5" height="4.0" rx="1.25"/><rect x="145" y="2.6" width="2.5" height="22.9" rx="1.25"/><rect x="150" y="3.8" width="2.5" height="20.4" rx="1.25"/><rect x="155" y="7.0" width="2.5" height="13.9" rx="1.25"/><rect x="160" y="9.1" width="2.5" height="9.8" rx="1.25"/><rect x="165" y="10.1" width="2.5" height="7.9" rx="1.25"/></svg><em>0:08</em></div>
+          <audio preload="none" src="memo-ira.mp3"></audio>
+          <details class="trans"><summary>Transcript</summary><p>Quick one before I forget. The extra week is so we can finish the onboarding tests before anyone new signs up. Noor has the list.</p></details>
+        </div>
       </div>
       <div class="txt"><h3>One place for what you know</h3><p>Meeting notes, saved links and spoken thoughts sit side by side, so one question can reach all three.</p></div>
     </article>
     <article class="b2">
       <div class="txt"><h3>Answers that show their source</h3><p>An answer is only as useful as your ability to check it. Each sentence points back to where it came from.</p></div>
       <div class="proof rv">
-        <p class="big">The launch is on <mark>16 March</mark>.<sup>1</sup></p>
-        <div class="card" aria-label="Source 1"><p class="label"><svg class="i" aria-hidden="true"><use href="#doc"/></svg>Source 1<span>12 Feb</span></p><h4>Launch sync</h4><p><mark>We are moving the launch from 9 March to Tuesday, 16 March.</mark></p></div>
+        <p class="big">People got stuck at <mark>import</mark>.<sup>1</sup></p>
+        <div class="card"><p class="label"><svg class="i" aria-hidden="true"><use href="#doc"/></svg>Source 1<span>3 Feb</span></p><h4>Onboarding round two</h4><p>Sessions went well until setup. <mark>Several people paused at import and asked which file types would work.</mark></p></div>
       </div>
     </article>
     <article class="b3">
@@ -225,7 +234,7 @@
     <h2 id="faq-title">Questions, answered plainly</h2>
     <div>
       <details><summary>How would Kuasha work?</summary><p>In the concept, you add notes, links and voice memos. When you ask a question, it finds the relevant passages, writes a short answer and cites each one.</p></details>
-      <details><summary>Is there a real AI behind this demo?</summary><p>No. The questions, answers and notes are written in advance and run in your browser.</p></details>
+      <details><summary>Is there a real AI behind this demo?</summary><p>No. The questions, answers and notes are written in advance and run in your browser. The voice memo is a recording made with an AI voice.</p></details>
       <details><summary>Can I upload my own notes?</summary><p>No. The demo has no upload, account, checkout or sign-up form.</p></details>
       <details><summary>What if the sources do not answer a question?</summary><p>The intended behaviour is to say so rather than guess. This demo only offers questions its sample notes can answer.</p></details>
       <details><summary>Is Kuasha a product I can buy?</summary><p>No. Kuasha is a fictional brand made for a design concept.</p></details>
@@ -243,9 +252,9 @@
 
 <footer>
   <div class="wrap">
-    <a class="mark" href="#top"><svg class="logo" aria-hidden="true"><use href="#k"/></svg>Kuasha</a>
+    <div class="f-brand"><a class="mark" href="#top"><svg class="logo" aria-hidden="true"><use href="#k"/></svg>Kuasha</a><p>Kuasha is the Bengali word for mist. The idea is simple: ask, and let it clear.</p></div>
     <nav aria-label="Footer"><a href="#product">Product</a><a href="#how-it-works">How it works</a><a href="#use-cases">Use cases</a><a href="#faq">FAQ</a></nav>
-    <p>Kuasha is a fictional product. This site is a design demo.</p>
+    <div class="f-end"><p>Kuasha is a fictional product. This site is a design demo with sample data and an AI-generated voice memo.</p><a class="top" href="#top">Back to top <svg class="i" aria-hidden="true"><use href="#up"/></svg></a></div>
   </div>
 </footer>
 </body>

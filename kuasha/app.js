@@ -115,6 +115,33 @@ auds.forEach((b, i) => {
 });
 pick(auds[0]);
 
+/* ---------- sample question in "Ask" ---------- */
+const send = $('.send'), out = $('.ask-out'), outHTML = [...out.childNodes];
+let asking = 0;
+send.addEventListener('click', () => {
+  clearTimeout(asking);
+  const dots = el('div', '', 'dots'); dots.append(el('i'), el('i'), el('i')); dots.setAttribute('aria-hidden', 'true');
+  out.classList.add('on'); out.replaceChildren(dots);
+  asking = setTimeout(() => out.replaceChildren(...outHTML), reduce.matches ? 0 : 700);
+});
+
+/* ---------- sample voice memo ---------- */
+const player = $('.player'), audio = $('.memo-c audio'), pl = $('.pl'), bars = $$('rect', player), time = $('em', player);
+const clockText = s => `0:${String(Math.round(s)).padStart(2, '0')}`;
+let meter = 0;
+const showMemo = () => {
+  const on = !audio.paused, share = audio.duration ? audio.currentTime / audio.duration : 0;
+  bars.forEach((b, i) => b.classList.toggle('on', share > 0 && i / bars.length <= share));
+  time.textContent = share > 0 ? clockText(audio.currentTime) : '0:08';
+  pl.setAttribute('aria-label', on ? 'Pause sample voice memo' : 'Play sample voice memo');
+  $('use', pl).setAttribute('href', on ? '#pause' : '#play');
+  meter = on ? requestAnimationFrame(showMemo) : 0;
+};
+const syncMemo = () => { cancelAnimationFrame(meter); showMemo(); };
+pl.addEventListener('click', () => audio.paused ? audio.play().catch(() => { time.textContent = 'No audio'; }) : audio.pause());
+['play', 'pause'].forEach(n => audio.addEventListener(n, syncMemo));
+audio.addEventListener('ended', () => { audio.currentTime = 0; syncMemo(); });
+
 /* ---------- reveal product visuals once ---------- */
 const seen = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); }
@@ -128,7 +155,7 @@ const track = $('.track'), stage = $('.stage'), hero = $('.hero'), copy = $('.co
   product = $('.product');
 const clamp = v => Math.max(0, Math.min(1, v));
 const ease = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-let W = 0, H = 0, phone = false, letters = [], puffs = [], sprite, raf = 0, clock = 0, last = 0, lastGlyph = 0,
+let W = 0, H = 0, ropeAt = 0, carW = 112, phone = false, letters = [], puffs = [], sprite, raf = 0, clock = 0, last = 0, lastGlyph = 0,
   paused = false, visible = true, seed = 11;
 const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const chars = 'অআকখগমনরলসতপ';
@@ -150,6 +177,10 @@ function makeSprite() {
 
 function size() {
   W = hero.clientWidth; H = hero.clientHeight; phone = W <= 600;
+  const row = $('.copy .row');
+  carW = phone ? (W <= 360 ? 64 : 80) : 112;
+  /* the cable always keeps clear of the buttons */
+  ropeAt = Math.max(H * (phone ? .74 : .67), copy.offsetTop + row.offsetTop + row.offsetHeight + 28);
   const d = Math.min(devicePixelRatio || 1, 2);
   glyph.width = W * d; glyph.height = H * d; gx.setTransform(d, 0, 0, d, 0, 0);
   fog.width = Math.ceil(W / 3); fog.height = Math.ceil(H / 3);
@@ -158,13 +189,13 @@ function size() {
   puffs = Array.from({ length: phone ? 26 : 48 }, (_, i) => ({ x: (i % 8 + rnd()) / 8, y: rnd(), s: .7 + rnd() * .7, p: rnd() * 6.3 }));
 }
 
-const ropeY = u => H * (phone ? .74 : .67) + Math.sin(Math.PI * u) * H * .03;
+const ropeY = u => ropeAt + Math.sin(Math.PI * u) * H * .03;
 
 function drawScene() {
   let d = '';
   for (let i = 0; i <= 32; i++) d += `${i ? 'L' : 'M'}${W * i / 32} ${ropeY(i / 32)}`;
   path.setAttribute('d', d);
-  const cw = phone ? 80 : 112, u = 1 - (clock / 26000 + .25) % 1, px = u * (W + cw * 2) - cw;
+  const cw = carW, u = 1 - (clock / 26000 + .25) % 1, px = u * (W + cw * 2) - cw;
   car.style.transform = `translate(${px - cw / 2}px,${ropeY(clamp(px / W)) - cw * 1.083 * .06}px) rotate(${reduce.matches ? 0 : Math.sin(clock / 900) * 1.5}deg)`;
   gx.clearRect(0, 0, W, H);
   gx.font = `${phone ? 13 : 15}px monospace`; gx.fillStyle = '#fff';
