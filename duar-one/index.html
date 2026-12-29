@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duar One electric bike</title>
+<meta name="description" content="Duar One: a cinematic 3D scroll story for an electric mountain bike, from Himalayan dawn to a starry night. Design concept by Pinki Ghosh Dastidar.">
+<meta property="og:title" content="Duar One: 3D electric bike">
+<meta property="og:description" content="A cinematic 3D scroll story from Himalayan dawn to a starry night.">
+<meta property="og:image" content="https://pinkigd.github.io/ai_prompt_website/duar-one/share.jpg">
+<meta property="og:url" content="https://pinkigd.github.io/ai_prompt_website/duar-one/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<style>
+
+:root{--ink:#1d1712;--paper:#fff3e2;--night:#0a1230;--leaf:#1f4a2c;--red:#d92f17;--paint:#e2351d;--g:clamp(16px,3.4vw,52px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:400 17px/1.5 "Anek Latin",Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-weight:700;font-stretch:88%;line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}button,input{font:inherit}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:6px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:#b92410}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px var(--g);color:var(--ink);transition:color .4s,background .3s}
+header.lit{color:#fff}header.climb{background:var(--leaf)}header.reserve{background:var(--paper)}
+#crumbs{margin-right:auto}
+#crumbs ol{display:flex;align-items:center;margin:0;padding:0;list-style:none;white-space:nowrap}
+#crumbs li{display:flex;align-items:center;min-width:0}#crumbs li[hidden]{display:none}
+#crumbs li+li::before{content:"";flex:none;width:7px;height:7px;margin:0 12px 0 9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}
+#crumbs a{display:block;line-height:44px;overflow:hidden;text-overflow:ellipsis;font-weight:500;text-decoration:none}
+#crumbs a:hover{text-decoration:underline;text-underline-offset:5px}
+#crumbs li:first-child{flex:none}#crumbs li:first-child a{font-weight:800;font-stretch:115%;font-size:22px;letter-spacing:.02em}
+#crumbs [aria-current]{font-weight:700}
+header .btn{min-height:44px;padding:0 18px;color:#fff}
+.ico{flex:none;display:grid;place-items:center;width:48px;height:44px;padding:0;border:0;border-radius:6px;background:#0000;color:inherit;cursor:pointer}
+.ico:hover{background:color-mix(in srgb,currentColor 16%,transparent)}
+#menu{position:fixed;inset:0 0 0 auto;width:min(440px,100%);height:100%;max-width:none;max-height:none;margin:0;padding:12px var(--g) 28px;border:0;background:var(--paper);color:var(--ink);overflow-y:auto}
+#menu[open]{animation:slide .32s cubic-bezier(.2,.8,.2,1)}#menu::backdrop{background:#0a123099}
+@keyframes slide{from{transform:translateX(60px);opacity:0}}
+#menu>div{display:flex;align-items:center;justify-content:space-between;font-weight:600}
+#menu ol{margin:10px 0 0;padding:0;list-style:none}
+#menu li a{display:flex;align-items:center;gap:16px;min-height:72px;padding:8px;border-radius:8px;text-decoration:none;font-size:25px;font-weight:700;font-stretch:88%;line-height:1.1}
+#menu li a:hover{background:#1d171212}#menu li a[aria-current]{background:var(--ink);color:#fff}
+#menu li i{flex:none;width:76px;height:54px;border-radius:5px;background:var(--b) 50% 42%/cover}
+#menu li:nth-child(6){margin-top:12px;padding-top:12px;border-top:2px solid #1d171226}
+@media(max-width:620px){header{gap:4px}#crumbs li.mid{display:none}#crumbs li+li::before{margin:0 9px 0 6px}#menu li a{min-height:64px;font-size:22px}}
+
+#story{position:relative;height:820vh}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f0b48c}
+#stage>*{position:absolute}
+.bg{inset:-3%;background:center 50%/cover no-repeat;will-change:transform,opacity}
+#b0{background-image:url(dawn.jpg)}#b1{background-image:url(noon.jpg)}#b2{background-image:url(night.jpg)}
+#moonwrap,#studio{inset:0;overflow:hidden;will-change:clip-path}
+#moonwrap .bg{position:absolute}
+#moon{position:absolute;right:13%;top:13%;width:clamp(54px,7vw,104px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 62% 38%,#fffbea 0 30%,#e9e2cb 62%,#c9c4b6);box-shadow:0 0 60px 18px #dfe6ff55}
+#moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 40%,#a9a49a66 0 9%,#0000 10%),radial-gradient(circle at 55% 62%,#a9a49a55 0 13%,#0000 14%),radial-gradient(circle at 66% 30%,#a9a49a44 0 7%,#0000 8%)}
+#studio{background:var(--paint);transition:background .5s}
+#studio::after{content:"";position:absolute;inset:72% 0 0;background:#0002}
+#word{left:0;right:0;top:clamp(58px,9vh,96px);text-align:center;font-weight:800;font-stretch:125%;font-size:min(29vw,56vh);line-height:.8;letter-spacing:-.02em;color:#fff6e4;user-select:none;will-change:transform,opacity}
+#sea{inset:0;width:100%;height:100%;display:block}#sea[hidden]{display:none}
+#stage.sea>.bg,#stage.sea>#moonwrap,#stage.sea>#studio{display:none}
+#gl{inset:0;width:100%;height:100%;display:block}
+.beat{left:var(--g);right:var(--g);top:84px;bottom:clamp(24px,5vh,52px);pointer-events:none;visibility:hidden;opacity:0}
+.beat>*{position:absolute}.beat a,.beat label{pointer-events:auto}
+.beat h1,.beat h2{font-size:clamp(34px,5.3vw,78px)}
+.beat p{max-width:32ch}
+#t0{color:#fff}#t0 .l{left:0;bottom:0;display:grid;gap:16px;justify-items:start;text-shadow:0 1px 18px #3a160866}
+#t0 .r{right:0;bottom:0;text-align:right;text-shadow:0 1px 14px #3a1608aa}
+#t1{color:#fff}#t1 h2{left:0;bottom:0;max-width:9ch;text-shadow:0 1px 18px #3a160877}#t1 p{right:0;bottom:0;text-shadow:0 1px 14px #3a1608}
+#t2{text-shadow:0 0 22px #eaf4ff,0 0 10px #eaf4ffcc}#t2 h2{left:0;top:0;max-width:10ch}
+dl{margin:0;display:grid;gap:14px}dl div{display:grid}dt{order:2;font-size:15px;line-height:1.25}dd{margin:0;font-weight:700;font-stretch:88%;font-size:clamp(30px,4vw,58px);line-height:1;font-variant-numeric:tabular-nums}
+#t2 dl{right:0;top:0;text-align:right}
+#t3,#t4{color:#fff}#t3 h2{left:0;top:0;max-width:9ch}#t3 p{right:0;bottom:0;text-align:right}
+#t4 h2{right:0;top:22%;max-width:8ch;text-align:right}#t4 p{left:0;bottom:0}
+#t5{color:#fff}#t5.pale{color:var(--ink)}#t5 h2{left:0;top:0;max-width:9ch}
+#t5 fieldset{left:0;right:0;bottom:0;margin:0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#t5 legend{position:absolute;clip-path:inset(50%)}
+#t5 label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 10px;border:2px solid #0000;border-radius:6px;background:#0003;cursor:pointer;font-weight:500}
+#t5.pale label{background:#0001}
+#t5 label:has(:checked){border-color:currentColor}#t5 label:has(:focus-visible){outline:3px solid currentColor;outline-offset:3px}
+#t5 input{position:absolute;opacity:0}#t5 i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px #fff9}
+#t5 .btn{margin-left:auto;background:var(--ink)}
+#alt{left:var(--g);top:42%;width:120px;height:22vh;color:#fff;font-size:14px;line-height:1.1;text-shadow:0 1px 8px #0006;transition:color .4s}
+#alt::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:currentColor;opacity:.5}
+#alt b{position:absolute;left:0;bottom:calc(var(--a)*100%);transform:translateY(50%);padding-left:24px;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#alt b::after{content:"";position:absolute;left:0;top:50%;width:12px;height:12px;margin-top:-7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #fff}
+#load{left:50%;top:54%;transform:translateX(-50%);padding:8px 16px;border-radius:6px;background:#1d1712cc;color:#fff;font-size:15px;white-space:nowrap}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ #word{top:92px;font-size:33vw}
+ .beat{top:78px;bottom:26px}.beat p{max-width:30ch;font-size:16px}
+ #t0 .r{display:none}
+ #t1 h2{bottom:auto;top:0}#t1 p,#t3 p{left:0;right:auto;text-align:left}
+ #t2 dl{left:0;right:0;top:auto;bottom:0;grid-template-columns:repeat(3,minmax(0,1fr));text-align:left}
+ #t4 h2{top:0;right:auto;left:0;text-align:left}
+ #alt{display:none}#moon{top:20%}
+ #t5 label{padding-right:14px}#t5 .btn{margin:0;flex:1 1 100%;justify-content:center}
+}
+</style>
+<header id="hd" class="lit">
+ <nav id="crumbs" aria-label="Breadcrumb"><ol><li><a href="#top" data-go="dawn">Duar</a></li><li class="mid" id="c-ride"><a href="#top" data-go="dawn">The ride</a></li><li><a href="#top" id="c-now" data-go="dawn" aria-current="location">Dawn</a></li></ol></nav>
+ <button class="ico" id="open" aria-label="Open menu" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+ <a class="btn" href="#reserve">Reserve</a>
+</header>
+<dialog id="menu" aria-label="Menu"><div>Go to<button class="ico" id="shut" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><nav aria-label="All sections"><ol id="places"></ol></nav></dialog>
+<main id="top">
+<section id="story" aria-label="Duar One, from dawn to night">
+ <div id="stage">
+  <div class="bg" id="b0"></div>
+  <div class="bg" id="b1" style="opacity:0"></div>
+  <div id="moonwrap" style="clip-path:inset(100% 0 0)"><div class="bg" id="b2"></div><div id="moon"></div></div>
+  <div id="studio" style="clip-path:inset(100% 0 0)"></div>
+  <canvas id="sea" aria-hidden="true" hidden></canvas>
+  <div id="word" aria-hidden="true">DUAR</div>
+  <canvas id="gl" role="img" aria-label="Duar One electric mountain bike in 3D"></canvas>
+  <div class="beat" id="t0" style="visibility:visible;opacity:1"><div class="l"><h1>The electric bike<br>built for hill roads</h1><a class="btn" href="#reserve">Reserve Duar One</a></div><p class="r">Duar means door. The Dooars are where the plains open into the Himalaya.</p></div>
+  <div class="beat" id="t1"><h2>Leaves before the pickers do</h2><p>The motor sits inside the frame, low and quiet, so a ride through the tea rows at five in the morning wakes nobody.</p></div>
+  <div class="beat" id="t2"><h2>Made for the steep last mile</h2><dl><div><dt>km on one charge</dt><dd data-n="140">140</dd></div><div><dt>Nm of torque</dt><dd data-n="90">90</dd></div><div><dt>inch wide tyres</dt><dd data-n="4">4</dd></div></dl></div>
+  <div class="beat" id="t3"><h2>Stay up there after sunset</h2><p>The tail light glows from the moment you roll, and brightens when you brake.</p></div>
+  <div class="beat" id="t4"><h2>It lights the way home</h2><p>The headlamp switches itself on at dusk and dims for oncoming riders.</p></div>
+  <div class="beat" id="t5"><h2>Choose your paint</h2><fieldset><legend>Paint colour</legend><span id="paints" style="display:contents"></span><a class="btn" href="#reserve">Reserve this one</a></fieldset></div>
+  <div id="alt" aria-hidden="true" style="--a:0"><b id="altn">90 m</b></div>
+  <div id="load" role="status">Building the bike…</div>
+ </div>
+</section>
+
+<style>
+.band{padding:clamp(64px,9vw,132px) max(var(--g),calc(50vw - 620px))}
+.band h2{font-size:clamp(36px,5vw,64px)}
+#climb{background:var(--leaf);color:#fff3e2;padding-bottom:0}
+#climb .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(24px,6vw,90px);align-items:start}
+#say{font-size:clamp(21px,2.3vw,30px);line-height:1.35}#say b{font-weight:700;color:#ffd27a;font-variant-numeric:tabular-nums}
+#modes{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;border:0}#modes legend{padding:0 0 8px;font-size:15px}
+#modes label{position:relative;display:flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;background:#0003;cursor:pointer;font-weight:500}
+#modes input{position:absolute;opacity:0}#modes label:has(:checked){background:#ffd27a;color:var(--ink)}#modes label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+#hill{position:relative;margin:clamp(28px,5vw,60px) calc(50% - 50vw) 0;height:clamp(300px,34vw,430px);touch-action:pan-y}
+#hill svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hill input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}#hill input:active{cursor:grabbing}
+#hill:has(input:focus-visible){outline:3px solid #ffd27a;outline-offset:-3px}
+#hill text{font:500 14px "Anek Latin",Arial,sans-serif;fill:#fff3e2;text-anchor:middle}
+@media(max-width:760px){.band{padding-top:92px}#climb{padding-bottom:0}#climb .top{grid-template-columns:minmax(0,1fr)}}
+#reserve{background:var(--paper)}
+#reserve .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(24px,6vw,90px);align-items:start}
+#reserve p{margin-top:18px;max-width:42ch}
+form{display:grid;gap:16px}form label{display:grid;gap:6px;font-weight:500}
+form input{min-height:54px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font-size:17px}
+form .btn{min-height:56px;justify-content:center;font-size:18px}#pick{display:flex;align-items:center;gap:12px;font-weight:500}#pick i{width:30px;height:30px;border-radius:50%;background:var(--paint);box-shadow:inset 0 0 0 2px #0003}
+#ok{min-height:1.5em;font-weight:600;color:var(--leaf)}
+@media(max-width:760px){#reserve .in{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--night);color:#e6ebff;padding:40px var(--g) 28px;overflow:hidden}
+footer div{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:baseline}footer a{line-height:44px}footer p{margin-right:auto;max-width:52ch}
+footer strong{display:block;margin-top:24px;font-weight:800;font-stretch:125%;font-size:30vw;line-height:.72;letter-spacing:-.02em;text-align:center;color:#1b2857}
+</style>
+<section id="climb" class="band">
+ <div class="top"><h2>How high can you get today?</h2>
+  <div><p id="say" aria-live="polite">Ride to <b id="s1">the pine forest</b>, <b id="s2">44 km</b> out and <b id="s3">1,900 m</b> up, and you still have <b id="s4">55%</b> of the battery.</p>
+  <fieldset id="modes"><legend>Motor help</legend><label><input type="radio" name="m" id="m-eco" value=".72">Eco</label><label><input type="radio" name="m" id="m-trail" value="1" checked>Trail</label><label><input type="radio" name="m" id="m-boost" value="1.45">Boost</label></fieldset>
+  <p style="margin-top:14px;font-size:15px">Drag the bike along the hill. Sample route and figures.</p></div></div>
+ <div id="hill"><svg id="hs" aria-hidden="true"></svg><input type="range" id="km" min="0" max="80" step="1" value="44" aria-label="Distance to ride in kilometres"></div>
+</section>
+<section id="reserve" class="band"><div class="in">
+ <div><h2>Put your name on one</h2><p>Reserve a build slot and choose your size later. Your paint choice comes with you.</p><p>Duar One is a concept bike, so its specifications are samples and this form sends nothing.</p></div>
+ <form id="f"><div id="pick"><i></i><span id="pn">Palash red</span></div><label>Name<input id="nm" autocomplete="name" required></label><label>Email<input id="em" type="email" autocomplete="email" required></label><button class="btn">Reserve my slot</button><div id="ok" role="status"></div></form>
+</div></section>
+</main>
+<footer><div><p>Duar One is a design concept by Pinki Ghosh Dastidar. The bike is modelled in code and the landscapes are rendered from scratch. Preview of a paid design. All rights reserved.</p><a href="#top">Back to dawn</a></div><strong aria-hidden="true">DUAR</strong></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
