@@ -96,7 +96,9 @@ nav .btn{min-height:44px;padding:.55em 1.1em;font-size:15px}
 .kettle{left:83.2%;top:3.6%;width:14.4%}
 .vada{left:69.5%;top:26.5%;width:20.5%}
 .gate{left:65%;top:41%;width:34%}
-.dabba{left:24%;top:74%;width:15%}
+.dabba{left:24%;top:72%;width:15%}
+.dabba img{position:relative;z-index:1}
+.wheels{position:absolute;inset:0;width:100%;height:100%;overflow:visible;translate:calc(var(--mx,0)*24px) calc(var(--my,0)*24px);transition:translate .5s cubic-bezier(.2,.7,.3,1)}
 .taxi{left:65.6%;top:71.5%;width:31%}
 .b1{left:32.4%;top:47%;width:5.4%;z-index:6}.b2{left:56.5%;top:13%;width:4.6%;z-index:6}.b3{left:62%;top:50%;width:5.6%;z-index:6}
 .can{left:41.6%;top:27%;width:16.6%;z-index:5}
@@ -141,7 +143,7 @@ html.static #story{height:auto}html.static .hero,html.static .word,html.static .
       <div class="el chai"><svg class="steam" viewBox="0 0 60 90" aria-hidden="true"><path d="M20 88 C 0 70, 40 60, 20 42 S 40 14, 26 2"/><path d="M40 88 C 24 72, 56 62, 40 46 S 54 22, 46 10"/></svg><img src="fizzo-chai.webp" alt="Cutting chai" style="--d:30"></div>
       <div class="el kettle"><img src="fizzo-kettle.webp" alt="Tea kettle" style="--d:26"></div>
       <div class="el vada"><img src="fizzo-vada-pav-bubble.webp" alt="Vada pav thought bubble" style="--d:28"></div>
-      <div class="el dabba"><img src="fizzo-dabbawala.webp" alt="Dabbawala on a bicycle" style="--d:24"></div>
+      <div class="el dabba"><svg class="wheels" viewBox="0 0 1638 1393" aria-hidden="true"><g class="wh wr" data-c="438 1266"><circle cx="438" cy="1266" r="297" fill="none" stroke="#141414" stroke-width="26"/><circle cx="438" cy="1266" r="276" fill="none" stroke="#6b6b6b" stroke-width="7"/><g stroke="#2b2b2b" stroke-width="4"><line x1="438" y1="1266" x2="718" y2="1266"/><line x1="438" y1="1266" x2="701" y2="1362"/><line x1="438" y1="1266" x2="652" y2="1446"/><line x1="438" y1="1266" x2="578" y2="1508"/><line x1="438" y1="1266" x2="487" y2="1542"/><line x1="438" y1="1266" x2="389" y2="1542"/><line x1="438" y1="1266" x2="298" y2="1508"/><line x1="438" y1="1266" x2="224" y2="1446"/><line x1="438" y1="1266" x2="175" y2="1362"/><line x1="438" y1="1266" x2="158" y2="1266"/><line x1="438" y1="1266" x2="175" y2="1170"/><line x1="438" y1="1266" x2="224" y2="1086"/><line x1="438" y1="1266" x2="298" y2="1024"/><line x1="438" y1="1266" x2="389" y2="990"/><line x1="438" y1="1266" x2="487" y2="990"/><line x1="438" y1="1266" x2="578" y2="1024"/><line x1="438" y1="1266" x2="652" y2="1086"/><line x1="438" y1="1266" x2="701" y2="1170"/></g><circle cx="438" cy="1266" r="26" fill="#c9a227" stroke="#111" stroke-width="6"/></g><g class="wh wf" data-c="1531 1264"><circle cx="1531" cy="1264" r="297" fill="none" stroke="#141414" stroke-width="26"/><circle cx="1531" cy="1264" r="276" fill="none" stroke="#6b6b6b" stroke-width="7"/><g stroke="#2b2b2b" stroke-width="4"><line x1="1531" y1="1264" x2="1811" y2="1264"/><line x1="1531" y1="1264" x2="1794" y2="1360"/><line x1="1531" y1="1264" x2="1745" y2="1444"/><line x1="1531" y1="1264" x2="1671" y2="1506"/><line x1="1531" y1="1264" x2="1580" y2="1540"/><line x1="1531" y1="1264" x2="1482" y2="1540"/><line x1="1531" y1="1264" x2="1391" y2="1506"/><line x1="1531" y1="1264" x2="1317" y2="1444"/><line x1="1531" y1="1264" x2="1268" y2="1360"/><line x1="1531" y1="1264" x2="1251" y2="1264"/><line x1="1531" y1="1264" x2="1268" y2="1168"/><line x1="1531" y1="1264" x2="1317" y2="1084"/><line x1="1531" y1="1264" x2="1391" y2="1022"/><line x1="1531" y1="1264" x2="1482" y2="988"/><line x1="1531" y1="1264" x2="1580" y2="988"/><line x1="1531" y1="1264" x2="1671" y2="1022"/><line x1="1531" y1="1264" x2="1745" y2="1084"/><line x1="1531" y1="1264" x2="1794" y2="1168"/></g><circle cx="1531" cy="1264" r="26" fill="#c9a227" stroke="#111" stroke-width="6"/></g></svg><img src="fizzo-dabbawala.webp" alt="Dabbawala on a bicycle" style="--d:24"></div>
       <div class="el taxi"><img src="fizzo-taxi.webp" alt="Kaali-peeli taxi" style="--d:20"></div>
       <div class="el lime"><img src="fizzo-lime.webp" alt="Lime" style="--d:36"></div>
       <div class="el can" id="can"><div id="canDrop"><div class="canFloat"><img id="canImg" src="fizzo-can-lime-zap-tilted.webp" alt="FIZZO Lime Zap probiotic soda can" style="translate:none"></div></div></div>
@@ -375,6 +377,7 @@ if(!window.gsap||reduce){
     .to('.kettle',{x:'80vw',duration:3,ease:'power2.in'},27);
   // 3 dabba
   cap(3,30);word('#w3',30,39);
+  $$('.wh').forEach(g=>{tl.to(g,{rotation:1080,svgOrigin:g.dataset.c,duration:12,ease:'none'},30);tl.to(g,{rotation:1800,svgOrigin:g.dataset.c,duration:6,ease:'power2.out'},75)});
   tl.to('.dabba',{x:()=>P()?'14vw':'-4vw',y:()=>P()?'-14vh':'-30vh',scale:1.7,duration:5,ease:'power2.out'},30)
     .to('.vada',{autoAlpha:1,scale:1.25,x:()=>P()?'-40vw':'-8vw',y:'6vh',duration:2.5,ease:'back.out(2.4)'},33)
     .call(()=>pop(.8),null,33.3)
