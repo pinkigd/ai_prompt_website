@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIZZO Lime Zap — A day in Mumbai</title>
+<meta name="claude:search" content="A scroll-driven story website for FIZZO Lime Zap, a probiotic soda. Scrolling walks through one Mumbai day in comic pop-art style — local train, cutting chai, dabbawala and vada pav, an afternoon slump and a lime ZAP, sunset at the Gateway — then every piece flies together into the full poster. Bright green sunburst, purple bolts and a pink bubble-letter logo, like an animated comic-book ad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111;--pink:#ff4fa3;--purple:#8a2be2;--lime:#b8ff3c;--green:#0f7a2e;--deep:#063d18;--cream:#fff8ec;--bw:min(100vw,177.78vh)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none}
+.disp{font-family:"Titan One","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;line-height:1.02;paint-order:stroke fill}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:.7em 1.4em;border:3px solid var(--ink);border-radius:999px;background:var(--pink);color:#fff;font:700 17px/1 "Space Grotesk",sans-serif;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.alt{background:var(--lime);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(14px,3vw,36px)}
+nav .logo{font-size:28px;color:var(--pink);-webkit-text-stroke:5px var(--ink);text-shadow:3px 3px 0 var(--ink);text-decoration:none}
+nav .btn{min-height:44px;padding:.55em 1.1em;font-size:15px}
+#bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--pink);z-index:60}
+</style>
+<div id="bar"></div>
+<nav><a class="logo disp" href="#top">FIZZO</a><a class="btn" href="#shop">Shop Lime Zap</a></nav>
+
+<style>
+#story{position:relative;height:1000vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--green)}
+.rays{position:absolute;left:50%;top:50%;width:max(190vw,190vh);aspect-ratio:1;translate:-50% -50%;background:url(fizzo-rays-bg-16x9.webp) center/cover;animation:spin 90s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.dots{position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.16) 1.2px,transparent 1.6px) 0 0/9px 9px;mix-blend-mode:multiply;pointer-events:none}
+.box{position:absolute;left:50%;top:50%;width:var(--bw);aspect-ratio:16/9;translate:-50% -50%}
+@media (orientation:portrait){:root{--bw:178vw}.box{top:46%}}
+.el{position:absolute;will-change:transform}
+.el img{width:100%;height:auto;filter:drop-shadow(.35vw .35vw 0 rgba(0,0,0,.28))}
+.sky{left:-6%;top:52%;width:112%;opacity:.95}
+.sky img{filter:none}
+.train{left:-1%;top:47%;width:43%}
+.chai{left:9.6%;top:21%;width:8.6%}
+.steam{position:absolute;left:18%;bottom:96%;width:60%;overflow:visible}
+.steam path{fill:none;stroke:var(--cream);stroke-width:5;stroke-linecap:round;stroke-dasharray:14 10;animation:steam 1.6s linear infinite}
+@keyframes steam{to{stroke-dashoffset:-48}}
+.lime{left:18.2%;top:30%;width:13.4%;z-index:6}
+.kettle{left:83.2%;top:3.6%;width:14.4%}
+.vada{left:69.5%;top:26.5%;width:20.5%}
+.gate{left:65%;top:41%;width:34%}
+.dabba{left:24%;top:74%;width:15%}
+.taxi{left:65.6%;top:71.5%;width:31%}
+.b1{left:32.4%;top:47%;width:5.4%;z-index:6}
+.b2{left:56.5%;top:13%;width:4.6%;z-index:6}
+.b3{left:62%;top:50%;width:5.6%;z-index:6}
+.can{left:41.6%;top:27%;width:16.6%;z-index:5}
+.can img{filter:drop-shadow(.6vw .8vw 0 rgba(0,0,0,.3))}
+.canFloat{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-1.4%) rotate(1.2deg)}}
+.h1,.h2{position:absolute;left:0;right:0;text-align:center;z-index:6}
+.h1{top:1.5%;font-size:calc(var(--bw)*.072);color:var(--pink);-webkit-text-stroke:calc(var(--bw)*.009) var(--ink);text-shadow:calc(var(--bw)*.004) calc(var(--bw)*.005) 0 var(--ink)}
+.h2{top:13%;font-size:calc(var(--bw)*.078);color:var(--purple);-webkit-text-stroke:calc(var(--bw)*.009) var(--cream);text-shadow:calc(var(--bw)*.005) calc(var(--bw)*.006) 0 var(--ink)}
+.zap{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0}
+.zap span{font-size:min(32vw,46vh);color:var(--lime);-webkit-text-stroke:min(1.6vw,2.2vh) var(--ink);text-shadow:1.2vw 1.2vw 0 var(--purple);rotate:-6deg}
+.wipe{position:absolute;inset:0;background:var(--lime);clip-path:circle(0% at 50% 50%);pointer-events:none}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:8;pointer-events:none}
+</style>
+<section id="story" aria-label="A day in Mumbai with Lime Zap">
+<div class="stage" id="top">
+  <div class="rays"></div>
+  <div class="wipe" id="wipe"></div>
+  <div class="zap disp" id="zap"><span>ZAP!</span></div>
+  <div class="box" id="box">
+    <div class="el sky"><img src="fizzo-skyline-5x1.webp" alt=""></div>
+    <div class="el gate"><img src="fizzo-gateway-of-india.webp" alt="Gateway of India"></div>
+    <div class="el train"><img src="fizzo-train.webp" alt="Mumbai local train"></div>
+    <div class="el chai"><svg class="steam" viewBox="0 0 60 90" aria-hidden="true"><path d="M20 88 C 0 70, 40 60, 20 42 S 40 14, 26 2"/><path d="M40 88 C 24 72, 56 62, 40 46 S 54 22, 46 10"/></svg><img src="fizzo-chai.webp" alt="Cutting chai"></div>
+    <div class="el kettle"><img src="fizzo-kettle.webp" alt="Tea kettle"></div>
+    <div class="el vada"><img src="fizzo-vada-pav-bubble.webp" alt="Vada pav thought bubble"></div>
+    <div class="el dabba"><img src="fizzo-dabbawala.webp" alt="Dabbawala on a bicycle"></div>
+    <div class="el taxi"><img src="fizzo-taxi.webp" alt="Kaali-peeli taxi"></div>
+    <div class="el lime"><img src="fizzo-lime.webp" alt="Lime"></div>
+    <div class="el can" id="can"><div id="canDrop"><div class="canFloat"><img id="canImg" src="fizzo-can-lime-zap-tilted.webp" alt="FIZZO Lime Zap probiotic soda can"></div></div></div>
+    <div class="el b1"><img src="fizzo-bolt1.webp" alt=""></div>
+    <div class="el b2"><img src="fizzo-bolt2.webp" alt=""></div>
+    <div class="el b3"><img src="fizzo-bolt3.webp" alt=""></div>
+    <div class="h1 disp" id="h1">FIZZO</div>
+    <div class="h2 disp" id="h2">LIME ZAP</div>
+  </div>
+  <div class="flash" id="flash"></div>
+  <div class="dots"></div>
+
+<style>
+.caps{position:absolute;left:clamp(14px,4vw,56px);bottom:clamp(16px,5vh,56px);width:min(460px,calc(100vw - 28px));z-index:20;display:grid}
+.cap{grid-area:1/1;align-self:end;background:var(--cream);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:14px 18px 16px;opacity:0;visibility:hidden}
+.cap b{display:inline-block;background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:6px}
+.cap p{margin:0;font:400 clamp(20px,2.4vw,30px)/1.15 "Titan One",sans-serif}
+.cap small{display:block;margin-top:6px;font-size:14px;opacity:.75}
+.hint{position:absolute;right:clamp(14px,4vw,56px);bottom:clamp(20px,5vh,56px);z-index:20;color:var(--cream);font-weight:700;display:flex;align-items:center;gap:8px;text-shadow:2px 2px 0 var(--ink)}
+.hint i{width:26px;height:40px;border:3px solid var(--cream);border-radius:14px;position:relative;box-shadow:2px 2px 0 var(--ink)}
+.hint i::after{content:"";position:absolute;left:50%;top:7px;width:5px;height:8px;margin-left:-2.5px;border-radius:3px;background:var(--cream);animation:wheel 1.4s ease-in-out infinite}
+@keyframes wheel{60%{transform:translateY(12px);opacity:0}}
+@media (orientation:portrait){.hint{display:none}}
+</style>
+  <div class="caps" id="caps">
+    <div class="cap"><b>Good morning, Mumbai</b><p>Mumbai never stops. Neither does your gut.</p><small>Scroll to live one day with Lime Zap.</small></div>
+    <div class="cap"><b>7:42 AM</b><p>Fast local. Zero personal space.</p></div>
+    <div class="cap"><b>9:15 AM</b><p>Third cutting chai. Your gut is filing a complaint.</p></div>
+    <div class="cap"><b>1:00 PM</b><p>Dabba's here. Vada pav o'clock, obviously.</p></div>
+    <div class="cap"><b>3:30 PM</b><p>The slump hits. Everything goes grey.</p></div>
+    <div class="cap"><b>3:31 PM</b><p>Then: ZAP. 1B live cultures, 5g sugar.</p></div>
+    <div class="cap"><b>7:00 PM</b><p>Sunset at the Gateway. Still feeling fresh.</p></div>
+    <div class="cap"><b>Made for Mumbai</b><p>Brewed for your gut. Fizzy for your soul.</p></div>
+  </div>
+  <div class="hint" id="hint"><i></i>Scroll</div>
+</div>
+</section>
+
+<style>
+.marq{background:var(--ink);color:var(--lime);overflow:hidden;border-block:3px solid var(--ink);padding:14px 0}
+.marq div{display:flex;gap:2.5rem;width:max-content;animation:marq 22s linear infinite;font:400 clamp(20px,2.6vw,30px)/1 "Titan One",sans-serif;white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+#shop{--fbg:var(--lime);--fdot:var(--purple);background:var(--fbg);transition:background-color .5s;padding:clamp(56px,9vw,110px) clamp(16px,4vw,48px);border-bottom:3px solid var(--ink)}
+.shop{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:760px){.shop{grid-template-columns:minmax(0,1fr)}}
+.shop h2{margin:0 0 14px;font-size:clamp(40px,6vw,76px);color:var(--purple);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+.shop p{font-size:17px;max-width:56ch;margin:0 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.facts li{background:var(--cream);border:3px solid var(--ink);border-radius:14px;padding:8px 14px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.facts li strong{display:block;font:400 26px/1 "Titan One",sans-serif;color:var(--green)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.shopcan{position:relative;display:grid;place-items:center}
+.shopcan::before{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:var(--fdot);transition:background-color .5s;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.shopcan img{position:relative;width:min(62%,300px);rotate:6deg;filter:drop-shadow(10px 12px 0 rgba(0,0,0,.3))}
+.shopcan .fl{animation:float 3.2s ease-in-out infinite;display:grid;place-items:center;width:100%}
+.now{display:inline-block;margin:0 0 12px;background:var(--cream);border:3px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.flv{max-width:1240px;margin:clamp(48px,7vw,80px) auto 0}
+.flv h3{margin:0 0 14px;font:400 26px/1.1 "Titan One",sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px 8px 8px;background:var(--cream);border:3px solid var(--ink);border-radius:999px;font:700 16px/1.2 "Space Grotesk",sans-serif;color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.chip:hover,.chip[aria-pressed=true]{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.chip:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.chip i{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink)}
+.chip em{font-style:normal;font-weight:400;opacity:.7;font-size:14px}
+footer{background:var(--deep);color:var(--cream);padding:48px clamp(16px,4vw,48px) 0;overflow:hidden}
+footer .row{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:15px}
+footer .big{font-size:clamp(90px,24vw,330px);color:var(--pink);-webkit-text-stroke:4px var(--ink);text-align:center;line-height:.8;margin:28px 0 -0.12em;text-shadow:6px 6px 0 var(--green)}
+</style>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="shop">
+  <div class="shop">
+    <div>
+      <span class="now" id="now">Now pouring: Lime Zap</span>
+      <h2 class="disp">Your daily zap, by the dozen.</h2>
+      <p>Lime Zap is a sparkling probiotic soda with real lime, a little bite and a lot of fizz. Built for long commutes, third chais and 3:30 slumps.</p>
+      <ul class="facts">
+        <li><strong>1B</strong>live cultures</li>
+        <li><strong>5g</strong>sugar</li>
+        <li><strong>355ml</strong>per can</li>
+      </ul>
+      <div class="ctas"><a class="btn" href="#shop">Grab a 12-pack</a><a class="btn alt" href="#shop">Try the sampler</a></div>
+    </div>
+    <div class="shopcan"><div class="fl"><img id="shopImg" src="fizzo-can-lime-zap.webp" alt="FIZZO Lime Zap can"></div></div>
+  </div>
+  <div class="flv">
+    <h3>Same fizz, five moods. Hover or tap to switch.</h3>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="row"><span>FIZZO Probiotic Soda · Concept site</span><span>Made for Mumbai, brewed for your gut</span></div>
+  <div class="big disp" aria-hidden="true">FIZZO</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const mqText=['PREBIOTIC','PROBIOTIC','5G SUGAR','35 CAL','1B LIVE CULTURES','MADE FOR MUMBAI'];
+const mq=document.getElementById('mq');
+mq.innerHTML=[...mqText,...mqText,...mqText,...mqText].map(t=>`<span>${t} ✦</span>`).join('');
+const flavors=[
+ ['Lime Zap','#b8ff3c','lime + a little bite','lime-zap','#b8ff3c','#8a2be2'],
+ ['Strawberry Lime','#ff3d7f','berry sweet, lime sharp','strawberry-lime','#ff7fb2','#b8ff3c'],
+ ['Blue Razz','#2d6bff','candy-shop raspberry','blue-razz','#6cc4ff','#ff4fa3'],
+ ['Mango Tango','#ff9a1f','Alphonso summer','mango-tango','#ffb52e','#2d6bff'],
+ ['Grape Escape','#8a3cff','dark grape, light fizz','grape-escape','#c9a6ff','#b8ff3c']];
+const chips=document.getElementById('chips'),shop=document.getElementById('shop'),shopImg=document.getElementById('shopImg'),now=document.getElementById('now');
+chips.innerHTML=flavors.map(([n,c,d],i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i?'false':'true'}"><i style="background:${c}"></i>${n} <em>${d}</em></button>`).join('');
+flavors.forEach(f=>{const im=new Image();im.src=`fizzo-can-${f[3]}.webp`});
+let cur=0;
+const pick=i=>{
+  if(i===cur)return;cur=i;const [n,,,k,bg,dot]=flavors[i];
+  chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+  shop.style.setProperty('--fbg',bg);shop.style.setProperty('--fdot',dot);now.textContent='Now pouring: '+n;
+  const swap=()=>{shopImg.src=`fizzo-can-${k}.webp`;shopImg.alt=`FIZZO ${n} can`};
+  if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    gsap.timeline().to(shopImg,{rotationY:90,scaleY:.92,duration:.18,ease:'power2.in',onComplete:swap})
+      .to(shopImg,{rotationY:0,scaleY:1,duration:.5,ease:'back.out(2.4)'});
+  }else swap();
+};
+chips.addEventListener('mouseover',e=>{const b=e.target.closest('.chip');if(b)pick(+b.dataset.i)});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick(+b.dataset.i)});
+chips.addEventListener('focusin',e=>{const b=e.target.closest('.chip');if(b)pick(+b.dataset.i)});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const caps=[...document.querySelectorAll('.cap')];
+
+if(!window.gsap||reduce){
+  document.getElementById('story').style.height='auto';
+  caps.forEach(c=>{c.style.opacity=1;c.style.visibility='visible'});
+  caps.forEach((c,i)=>{if(i<caps.length-1)c.style.display='none'});
+  $('#hint').style.display='none';
+}else{
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){
+    const lenis=new Lenis({lerp:.09});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href')==='#top'?0:a.getAttribute('href'))}));
+  }
+
+  // intro: can drops in and bounces
+  gsap.set(caps[0],{autoAlpha:1});
+  const drop=gsap.timeline({delay:.25});
+  drop.from('#canDrop',{yPercent:-160,duration:.65,ease:'power2.in'})
+      .to('#canDrop',{scaleY:.86,scaleX:1.1,transformOrigin:'50% 100%',duration:.09,ease:'power1.out'})
+      .to('#canDrop',{scaleY:1,scaleX:1,duration:.7,ease:'elastic.out(1.1,.35)'})
+      .from(caps[0],{y:30,autoAlpha:0,duration:.5,ease:'back.out(2)'},'-=.4');
+
+  // hidden starting states
+  const S=gsap.set;
+  S('.train',{x:'-130vw'});S('.chai',{y:'-90vh'});S('.kettle',{y:'-90vh'});
+  S('.dabba',{x:'110vw'});S('.vada',{scale:0,autoAlpha:0});S('.lime',{x:'-90vw',rotation:-200});
+  S(['.b1','.b2','.b3'],{scale:0,rotation:-50,autoAlpha:0});
+  S('.gate',{y:'90vh'});S('.sky',{y:'40vh',autoAlpha:0});S('.taxi',{x:'110vw'});
+  S('#h1',{y:'-50vh'});S('#h2',{scale:2.4,autoAlpha:0});
+
+  const tl=gsap.timeline({defaults:{ease:'power2.out'}});
+  const cap=(i,at)=>{tl.to(caps[i-1],{autoAlpha:0,y:-16,duration:1},at).fromTo(caps[i],{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:1.4,ease:'back.out(2)'},at+.6)};
+  tl.to('#hint',{autoAlpha:0,duration:2},0);
+
+  // 1 · local train
+  cap(1,5);
+  tl.to('.train',{x:'18vw',y:'-6vh',scale:1.18,duration:6,ease:'power3.out'},5)
+    .to('#canImg',{rotation:4,duration:.6,repeat:7,yoyo:true,ease:'sine.inOut'},7)
+    .to('.train',{x:'-140vw',duration:3,ease:'power2.in'},15);
+  // 2 · chai + kettle
+  cap(2,18);
+  tl.to('.chai',{y:'6vh',x:'12vw',scale:1.7,rotation:-6,duration:4,ease:'back.out(1.6)'},18)
+    .to('.kettle',{y:'14vh',x:'-14vw',scale:1.3,rotation:8,duration:4,ease:'back.out(1.6)'},19)
+    .to('.chai',{x:'-80vw',duration:3,ease:'power2.in'},27)
+    .to('.kettle',{x:'80vw',duration:3,ease:'power2.in'},27);
+  // 3 · dabbawala + vada pav
+  cap(3,30);
+  tl.to('.dabba',{x:'-4vw',y:'-30vh',scale:1.7,duration:5,ease:'power2.out'},30)
+    .to('.vada',{autoAlpha:1,scale:1.25,x:'-8vw',y:'6vh',duration:2.5,ease:'back.out(2.4)'},33)
+    .to('.dabba',{x:'-130vw',duration:3,ease:'power2.in'},39)
+    .to('.vada',{scale:0,autoAlpha:0,duration:2,ease:'back.in(2)'},39.5);
+  // 4a · the slump
+  cap(4,42);
+  tl.fromTo(['.rays','#can'],{filter:'grayscale(0) brightness(1)'},{filter:'grayscale(1) brightness(.8)',duration:3,ease:'none'},42)
+    .to('#canImg',{rotation:-9,yPercent:4,duration:4,ease:'sine.inOut'},43);
+  // 4b · ZAP
+  cap(5,50);
+  tl.to('.lime',{x:'14vw',y:'4vh',rotation:0,scale:1.35,duration:2.5,ease:'back.out(1.4)'},49.5)
+    .to('.b1',{autoAlpha:1,scale:2.2,rotation:0,x:'-4vw',y:'-8vh',duration:1.6,ease:'back.out(3)'},50)
+    .to('.b3',{autoAlpha:1,scale:2.2,rotation:0,x:'4vw',y:'-4vh',duration:1.6,ease:'back.out(3)'},50.4)
+    .to('.b2',{autoAlpha:1,scale:2,rotation:0,duration:1.6,ease:'back.out(3)'},50.8)
+    .to('#flash',{opacity:1,duration:.5,ease:'none'},51.5)
+    .set(['.rays','#can'],{filter:'grayscale(0) brightness(1)'},52)
+    .to('#flash',{opacity:0,duration:1.5,ease:'power1.out'},52)
+    .to('#wipe',{clipPath:'circle(140% at 50% 50%)',duration:2.5,ease:'power2.out'},52)
+    .to('#canImg',{rotation:360,yPercent:0,scale:1.28,duration:3,ease:'back.out(1.4)'},52)
+    .fromTo('#zap',{autoAlpha:0,scale:.2},{autoAlpha:1,scale:1,duration:1.6,ease:'back.out(3)'},52.4)
+    .to('#zap',{autoAlpha:0,scale:1.6,duration:1.5,ease:'power2.in'},57)
+    .to('#wipe',{autoAlpha:0,duration:2},57)
+    .to('#canImg',{scale:1,rotation:360,duration:2.5,ease:'power2.inOut'},57)
+    .to('.lime',{x:'-80vw',rotation:-160,duration:2.5,ease:'power2.in'},57.5)
+    .to(['.b1','.b2','.b3'],{autoAlpha:0,scale:.4,duration:1.5,ease:'power2.in'},58);
+  // 5 · Gateway, skyline, taxi
+  cap(6,60);
+  tl.to('.sky',{y:0,autoAlpha:1,duration:4},60)
+    .to('.gate',{y:'-4vh',scale:1.12,duration:5,ease:'power3.out'},61)
+    .to('.taxi',{x:'-30vw',y:'-2vh',scale:1.2,duration:5,ease:'power2.out'},64);
+  // 6 · everything flies into the poster
+  cap(7,75);
+  tl.to(['.train','.chai','.kettle','.dabba','.lime','.gate','.taxi'],{x:0,y:0,scale:1,rotation:0,duration:6,stagger:.5,ease:'back.out(1.1)'},75)
+    .to('.vada',{autoAlpha:1,scale:1,x:0,y:0,duration:3,ease:'back.out(2)'},78)
+    .to(['.b1','.b3'],{autoAlpha:1,scale:1,x:0,y:0,rotation:0,duration:2.5,stagger:.4,ease:'back.out(3)'},80)
+    .to('#h1',{y:0,duration:3,ease:'bounce.out'},82)
+    .to('#h2',{scale:1,autoAlpha:1,duration:2.4,ease:'back.out(2.2)'},84)
+    .to(caps[7],{autoAlpha:0,y:16,duration:1.5},91)
+    .to({},{duration:6},92);
+
+  ScrollTrigger.create({trigger:'#story',start:'top top',end:'bottom bottom',scrub:1,animation:tl});
+  gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{trigger:'body',start:'top top',end:'bottom bottom',scrub:.3}});
+}
+}
+</script>
+</body>
+</html>
