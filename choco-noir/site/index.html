@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0D0806">
+  <meta name="description" content="Unwrap the story of Choco Noir, a single-origin 85% dark chocolate bar. Explore three shades of noir.">
+  <title>Choco Noir — Single Origin Dark Chocolate</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='%230d0806'/%3E%3Ctext fill='%23e8c877' x='10' y='39' font-size='42' font-family='serif'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/choco-noir/choco-noir-01-closed-16x9.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+  <script defer src="./main.js"></script>
+</head>
+<body id="top">
+  <svg class="defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="foil" x1="0" y1="1" x2="1" y2="0">
+        <stop stop-color="#8C6A2B"/><stop offset=".52" stop-color="#E8C877"/><stop offset="1" stop-color="#A9822F"/>
+      </linearGradient>
+      <symbol id="pod" viewBox="0 0 40 52">
+        <path d="M19 49C13 44 3 39 6 23Q8 12 19 12C34 12 43 34 19 49ZM19 49Q3 23 19 12Q37 24 19 49ZM19 49Q15 27 19 12Q25 23 19 49ZM19 12Q17 6 24 2M19 10Q9 11 4 3Q14 2 19 10ZM20 10Q28 1 37 7Q31 14 20 10Z"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H21M14 5L21 12L14 19"/></symbol>
+      <symbol id="bag" viewBox="0 0 24 24"><path d="M4.5 7H19.5L21 21H3ZM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol>
+      <clipPath id="flood" clipPathUnits="objectBoundingBox">
+        <path id="tide" d="M0 .85 H1 V1 H0Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+  <a class="skip" href="#origin">Skip the film</a>
+  <div class="page-progress" aria-hidden="true"></div>
+  <header class="nav">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#pod"/></svg>CHOCO NOIR</a>
+    <nav class="links" aria-label="Main"><a href="#story">Story</a><a href="#origin">Origin</a><a href="#collection">Collection</a><a href="#gift">Gift</a></nav>
+    <div class="nav-actions">
+      <button class="sound" aria-pressed="false" aria-label="Sound off" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-8v6"/></svg>
+        <span>Sound off</span>
+      </button>
+      <a class="btn outline" href="#collection"><svg aria-hidden="true"><use href="#bag"/></svg>Shop the bar</a>
+      <button class="bag-count" aria-label="Open bag" hidden></button>
+      <button class="menu-toggle" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </header>
+  <dialog id="menu" aria-label="Menu" data-lenis-prevent>
+    <button class="close" aria-label="Close menu"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <nav aria-label="Mobile"><a href="#story">Story</a><a href="#origin">Origin</a><a href="#collection">Collection</a><a href="#gift">Gift</a></nav>
+  </dialog>
+
+  <main>
+    <div class="cinema">
+      <div class="stage">
+        <section class="hero" aria-labelledby="headline">
+          <div class="product-stage" aria-hidden="true">
+            <div class="stage-glow"></div>
+            <div class="product-motion">
+              <div class="product-face">
+                <div class="hero-art">
+                  <video id="hero-loop" muted playsinline autoplay loop preload="metadata"
+                    poster="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/choco-noir/choco-noir-01-closed-16x9.webp"
+                    src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/choco-noir/choco-noir-hero-loop.mp4"></video>
+                </div>
+                <div class="film"><canvas id="sequence"></canvas></div>
+                <div class="specular"></div>
+              </div>
+            </div>
+            <div class="flash"></div>
+          </div>
+          <div class="hero-copy">
+            <div class="hero-copy-inner">
+              <p class="label">Single origin · 85% cacao</p>
+              <h1 id="headline"><span class="mask"><span>Darkness,</span></span> <span class="mask"><em>wrapped in gold.</em></span></h1>
+              <p class="lede">A bar made slowly, from bean to snap. Bittersweet, velvet, unforgettable.</p>
+              <div class="actions">
+                <a class="btn filled" href="#story">Unwrap the story <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                <a class="more" href="#collection">View collection <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <a class="indicator" href="#story" aria-label="Scroll to story"><span>Scroll</span></a>
+          <button class="playback" aria-label="Pause background videos"><i></i></button>
+        </section>
+        <section class="story-film" aria-label="The story">
+          <div class="loader" role="progressbar" aria-label="Loading story frames" aria-valuemin="0" aria-valuemax="540" aria-valuenow="0"></div>
+          <div class="chapters">
+            <article data-at="0"><p class="label">01 · The Sleeve</p><h2>Held in black.</h2><p>A matte sleeve, an embossed band of gold. The promise before the first bite.</p></article>
+            <article data-at="0.14"><p class="label">02 · The Foil</p><h2>Unwrapped slowly.</h2><p>Gold foil folds back to reveal the bar beneath.</p></article>
+            <article data-at="0.28"><p class="label">03 · The Origin</p><h2>From the pod.</h2><p>Fine cacao beans, roasted low and slow, ground for days.</p></article>
+            <article data-at="0.43"><p class="label">04 · The Snap</p><h2>Listen for it.</h2><p>A clean, sharp snap: the mark of perfectly tempered chocolate.</p></article>
+            <article data-at="0.57"><p class="label">05 · The Melt</p><h2>Then it melts.</h2><p>Velvet on the tongue, slow and deep.</p></article>
+            <article data-at="0.71"><p class="label">06 · The Wave</p><h2>A wave of cocoa.</h2><p>Notes of dark cherry, roasted coffee and a long bitter finish.</p></article>
+            <article data-at="0.85"><p class="label">07 · Noir</p><h2>Pure darkness.</h2></article>
+          </div>
+          <nav class="rail" aria-label="Jump to chapter"></nav>
+          <a class="skip" href="#origin">Skip to craft</a>
+        </section>
+        <canvas class="dust" aria-hidden="true"></canvas>
+        <div class="flood-bg" aria-hidden="true"></div>
+        <div class="wave" aria-hidden="true"><video muted playsinline loop preload="metadata" data-poster="wave-texture-16x9" aria-hidden="true"></video></div>
+        <div class="flood-copy" aria-hidden="true">
+          <p class="label">The craft</p>
+          <div>Made the <em>slow way.</em></div>
+        </div>
+      </div>
+      <div id="story" aria-hidden="true"></div>
+      <div class="transition" aria-hidden="true"></div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="ribbon"><span>Snap · Melt · Savour · Noir ·&nbsp;</span></div>
+    </div>
+
+    <section id="origin" class="craft" aria-labelledby="craft-title">
+      <div class="craft-window">
+        <div class="craft-head">
+          <p class="label">The craft</p>
+          <h2 id="craft-title">Made the <em>slow way.</em></h2>
+        </div>
+        <div class="facts">
+          <article>
+              <img class="craft-bg" alt="" loading="lazy" src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/choco-noir/choco-noir-04-origin-16x9.webp">
+              <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="33" r="21"/><circle cx="30" cy="33" r="17"/><path d="M30 19V33L39 39M26 12V6H34V12M23 6H37M46 19L51 14M48 11L54 17"/></svg>
+              <h3 aria-label="72 hours"><span class="counter">72</span><span> hours</span></h3><p>of stone grinding for a silky texture.</p>
+            </article>
+          <article>
+              <img class="craft-bg" alt="" loading="lazy" src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/choco-noir/choco-noir-06-melt-16x9.webp">
+              <svg aria-hidden="true" viewBox="0 0 60 60"><use href="#pod" x="6" y="1" width="48" height="58" transform="rotate(28 30 30)"/></svg>
+              <h3 aria-label="85% cacao"><span class="counter">85</span><span>% cacao</span></h3><p>Single-origin beans, nothing to hide behind.</p>
+            </article>
+          <article>
+              <img class="craft-bg" alt="" loading="lazy" src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/choco-noir/choco-noir-07-wave-16x9.webp">
+              <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 55Q10 38 28 5Q48 30 30 55ZM30 55Q34 28 28 5M29 53Q5 51 5 22Q22 28 29 53ZM31 53Q55 51 55 22Q38 28 31 53ZM6 23Q14 40 28 52M54 23Q46 40 32 52"/></svg>
+              <h3 aria-label="3 ingredients"><span class="counter">3</span><span> ingredients</span></h3><p>Cacao, cane sugar, cocoa butter. That's all.</p>
+            </article>
+        </div>
+        <nav class="craft-nav" aria-label="Craft panels">
+          <button aria-label="72 hours">01</button><button aria-label="85% cacao">02</button><button aria-label="3 ingredients">03</button>
+        </nav>
+      </div>
+    </section>
+
+    <section id="collection" class="collection" aria-labelledby="collection-title">
+      <div class="collection-track">
+      <div class="collection-window">
+        <div class="collection-inner">
+          <div class="collection-head">
+            <p class="label">The collection</p>
+            <h2 id="collection-title">Three shades <em>of noir.</em></h2>
+          </div>
+          <div class="tasting">
+            <div role="tablist" class="tabs" aria-label="Cacao percentage" aria-orientation="vertical">
+              <button role="tab" id="doux" aria-controls="tasting-card" aria-selected="true">70%</button>
+              <button role="tab" id="classique" aria-controls="tasting-card" aria-selected="false" tabindex="-1">85%</button>
+              <button role="tab" id="absolu" aria-controls="tasting-card" aria-selected="false" tabindex="-1">92%</button>
+            </div>
+            <div class="display">
+              <div class="photo">
+                <img loading="lazy" width="1600" height="900" src="https://cdn.jsdelivr.net/gh/pinkigd/ai_prompt_website@main/choco-noir/choco-noir-08-collection-16x9.webp" alt="Three bars in black sleeves with gold foil, from 70% to 92% cacao">
+              </div>
+              <div id="tasting-card" role="tabpanel" aria-labelledby="doux">
+                <div aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
+                <strong></strong><button class="btn outline" data-add="0">Add to bag</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <ul class="products">
+        <li><h3>Noir Doux</h3><span>70%</span><p>Gentle, rounded, notes of caramel.</p><strong>₹450</strong><button class="btn outline" data-add="0">Add to bag</button></li>
+        <li><h3>Noir Classique</h3><span>85%</span><p>Our signature. Deep, balanced, bittersweet.</p><strong>₹520</strong><button class="btn outline" data-add="1">Add to bag</button></li>
+        <li><h3>Noir Absolu</h3><span>92%</span><p>Intense, dry, for the true dark lover.</p><strong>₹580</strong><button class="btn outline" data-add="2">Add to bag</button></li>
+      </ul>
+    </section>
+    <section id="gift" class="gift" aria-labelledby="gift-title">
+      <div class="gift-art"><video muted playsinline loop autoplay preload="metadata" data-poster="wave-texture-16x9" aria-hidden="true"></video></div>
+      <p class="label">Limited edition</p>
+      <div class="gift-mask"><h2 id="gift-title">Give someone <em>the dark.</em></h2></div>
+      <p>The Noir gift box: three bars, hand-wrapped in gold foil.</p>
+      <button class="btn filled magnetic" data-add="3">Order the gift box <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="playback" aria-label="Pause background videos"><i></i></button>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#pod"/></svg>CHOCO NOIR</a>
+    <nav class="links" aria-label="Footer">
+      <a href="#collection">Shop</a><a href="#story">Story</a><a href="mailto:hello@choconoir.example">Contact</a>
+      <a href="https://www.instagram.com/studio__barefoot/" rel="noopener noreferrer" target="_blank">Instagram</a>
+    </nav>
+    <form id="newsletter">
+      <label for="email">Newsletter</label>
+      <div><input type="email" id="email" autocomplete="email" placeholder="Your email address" required>
+        <button aria-label="Join newsletter"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <small role="status"></small>
+    </form>
+    <small>© 2026 Choco Noir. A concept by Studio Barefoot.</small>
+  </footer>
+
+  <dialog id="cart" aria-labelledby="bag-title" data-lenis-prevent>
+    <button class="close" aria-label="Close bag"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="bag-title">Your bag</h2>
+    <div class="items"></div>
+    <p class="total" aria-live="polite"></p>
+    <p>Concept store only. Orders and payments are disabled.</p>
+    <button class="btn filled close-cart">Continue exploring</button>
+  </dialog>
+  <div class="cursor" aria-hidden="true"><i></i><b><span></span></b></div>
+</body>
+</html>
