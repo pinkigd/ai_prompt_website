@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FIZZO Lime Zap — A day in Mumbai</title>
 <meta name="claude:search" content="An award-style scroll story website for FIZZO Lime Zap, a probiotic soda, set over one Mumbai day in comic pop-art: local train, cutting chai, dabbawala and vada pav, an afternoon slump and a lime ZAP with screen shake and bubbles, sunset at the Gateway, then every piece flies into the full poster. Includes a preloader, custom cursor, giant kinetic chapter words, a live clock, optional fizz sounds and a pinned sideways scroll through five flavor cans.">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -127,6 +128,10 @@ html.static #menu{transition:none}
 .b1{left:32.4%;top:47%;width:5.4%;z-index:6}.b2{left:56.5%;top:13%;width:4.6%;z-index:6}.b3{left:62%;top:50%;width:5.6%;z-index:6}
 .can{left:41.6%;top:27%;width:16.6%;z-index:5}
 .can img{filter:drop-shadow(.6vw .8vw 0 rgba(0,0,0,.3))}
+.cimg{position:relative;aspect-ratio:1098/2132}
+.cimg img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
+.c3d{position:absolute;left:-30%;top:-15%;width:160%;height:130%;touch-action:pan-y;cursor:grab;filter:drop-shadow(.6vw .8vw 0 rgba(0,0,0,.28));opacity:0;transition:opacity .6s}
+html.has3d .c3d{opacity:1}html.has3d .cimg img{opacity:0}
 .canFloat{animation:float 3.2s ease-in-out infinite;translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-10px);transition:translate .6s cubic-bezier(.2,.7,.3,1)}
 @keyframes float{50%{transform:translateY(-1.4%) rotate(1.2deg)}}
 .h1,.h2{position:absolute;left:0;right:0;text-align:center;z-index:6}
@@ -170,7 +175,7 @@ html.static #story{height:auto}html.static .hero,html.static .word,html.static .
       <div class="el dabba"><svg class="wheels" viewBox="0 0 1638 1393" aria-hidden="true"><g class="wh wr" data-c="438 1266"><circle cx="438" cy="1266" r="297" fill="none" stroke="#141414" stroke-width="26"/><circle cx="438" cy="1266" r="276" fill="none" stroke="#6b6b6b" stroke-width="7"/><g stroke="#2b2b2b" stroke-width="4"><line x1="438" y1="1266" x2="718" y2="1266"/><line x1="438" y1="1266" x2="701" y2="1362"/><line x1="438" y1="1266" x2="652" y2="1446"/><line x1="438" y1="1266" x2="578" y2="1508"/><line x1="438" y1="1266" x2="487" y2="1542"/><line x1="438" y1="1266" x2="389" y2="1542"/><line x1="438" y1="1266" x2="298" y2="1508"/><line x1="438" y1="1266" x2="224" y2="1446"/><line x1="438" y1="1266" x2="175" y2="1362"/><line x1="438" y1="1266" x2="158" y2="1266"/><line x1="438" y1="1266" x2="175" y2="1170"/><line x1="438" y1="1266" x2="224" y2="1086"/><line x1="438" y1="1266" x2="298" y2="1024"/><line x1="438" y1="1266" x2="389" y2="990"/><line x1="438" y1="1266" x2="487" y2="990"/><line x1="438" y1="1266" x2="578" y2="1024"/><line x1="438" y1="1266" x2="652" y2="1086"/><line x1="438" y1="1266" x2="701" y2="1170"/></g><circle cx="438" cy="1266" r="26" fill="#c9a227" stroke="#111" stroke-width="6"/></g><g class="wh wf" data-c="1531 1264"><circle cx="1531" cy="1264" r="297" fill="none" stroke="#141414" stroke-width="26"/><circle cx="1531" cy="1264" r="276" fill="none" stroke="#6b6b6b" stroke-width="7"/><g stroke="#2b2b2b" stroke-width="4"><line x1="1531" y1="1264" x2="1811" y2="1264"/><line x1="1531" y1="1264" x2="1794" y2="1360"/><line x1="1531" y1="1264" x2="1745" y2="1444"/><line x1="1531" y1="1264" x2="1671" y2="1506"/><line x1="1531" y1="1264" x2="1580" y2="1540"/><line x1="1531" y1="1264" x2="1482" y2="1540"/><line x1="1531" y1="1264" x2="1391" y2="1506"/><line x1="1531" y1="1264" x2="1317" y2="1444"/><line x1="1531" y1="1264" x2="1268" y2="1360"/><line x1="1531" y1="1264" x2="1251" y2="1264"/><line x1="1531" y1="1264" x2="1268" y2="1168"/><line x1="1531" y1="1264" x2="1317" y2="1084"/><line x1="1531" y1="1264" x2="1391" y2="1022"/><line x1="1531" y1="1264" x2="1482" y2="988"/><line x1="1531" y1="1264" x2="1580" y2="988"/><line x1="1531" y1="1264" x2="1671" y2="1022"/><line x1="1531" y1="1264" x2="1745" y2="1084"/><line x1="1531" y1="1264" x2="1794" y2="1168"/></g><circle cx="1531" cy="1264" r="26" fill="#c9a227" stroke="#111" stroke-width="6"/></g></svg><img src="fizzo-dabbawala.webp" alt="Dabbawala on a bicycle" style="--d:24"></div>
       <div class="el taxi"><img src="fizzo-taxi.webp" alt="Kaali-peeli taxi" style="--d:20"></div>
       <div class="el lime"><img src="fizzo-lime.webp" alt="Lime" style="--d:36"></div>
-      <div class="el can" id="can"><div id="canDrop"><div class="canFloat"><img id="canImg" src="fizzo-can-lime-zap-tilted.webp" alt="FIZZO Lime Zap probiotic soda can" style="translate:none"></div></div></div>
+      <div class="el can" id="can"><div id="canDrop"><div class="canFloat"><div id="canImg" class="cimg"><img src="fizzo-can-lime-zap-tilted.webp" alt="FIZZO Lime Zap probiotic soda can" style="translate:none"></div></div></div></div>
       <div class="el b1"><img src="fizzo-bolt1.webp" alt="" style="--d:40"></div>
       <div class="el b2"><img src="fizzo-bolt2.webp" alt="" style="--d:44"></div>
       <div class="el b3"><img src="fizzo-bolt3.webp" alt="" style="--d:40"></div>
@@ -217,6 +222,10 @@ html.static #story{height:auto}html.static .hero,html.static .word,html.static .
 .panel .stage2{position:relative;display:grid;place-items:center;height:100%;z-index:1}
 .panel .disc{position:absolute;width:min(34vw,58vh);aspect-ratio:1;border-radius:50%;background:var(--a);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
 .panel .pcan{position:relative;height:min(68vh,58vw);width:auto;filter:drop-shadow(14px 18px 0 rgba(0,0,0,.28))}
+#flv3d{position:absolute;left:50%;top:0;width:50%;height:100%;z-index:3;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s;filter:drop-shadow(14px 18px 0 rgba(0,0,0,.25))}
+html.has3d #flv3d{opacity:1}html.has3d .panel .pcan{opacity:0}
+@media(max-width:760px){#flv3d{left:0;width:100%;top:64px;height:50%}}
+html.static #flv3d{display:none}
 .fprog{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:5;display:flex;gap:8px;background:var(--cream);border:3px solid var(--ink);border-radius:999px;padding:8px 12px;box-shadow:3px 3px 0 var(--ink)}
 .fprog i{width:28px;height:8px;border-radius:9px;border:2px solid var(--ink);transition:background .3s,width .3s}
 .fprog i.on{background:var(--ink);width:46px}
@@ -226,6 +235,7 @@ html.static #flv{height:auto}html.static .fst{position:relative;height:auto}html
 <section id="flv" aria-label="Flavors">
   <div class="fst">
     <div class="track" id="track"></div>
+    <canvas id="flv3d" data-cur="Drag" aria-label="Drag to spin the can"></canvas>
     <div class="fprog" id="fprog" aria-hidden="true"></div>
   </div>
 </section>
@@ -405,6 +415,7 @@ if(!window.gsap||reduce){
 
   // story timeline
   const P=()=>innerHeight>innerWidth;
+  const C3=window.can3d=window.can3d||{spin:0};
   const tl=gsap.timeline({defaults:{ease:'power2.out'}});
   const cap=(i,at)=>{tl.to(caps[i-1],{autoAlpha:0,y:-16,duration:1},at).fromTo(caps[i],{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:1.4,ease:'back.out(2)'},at+.6)};
   const word=(id,a,b)=>{tl.to(`${id} .wd>span`,{yPercent:0,autoAlpha:1,stagger:.25,duration:1.8,ease:'back.out(1.8)'},a).to(`${id} .wd>span`,{yPercent:-110,autoAlpha:0,stagger:.15,duration:1.5,ease:'power2.in'},b)};
@@ -450,10 +461,12 @@ if(!window.gsap||reduce){
     .to('#shake',{keyframes:{x:[0,-18,16,-12,10,-6,0],y:[0,10,-8,6,-4,2,0]},duration:1.6,ease:'none'},52)
     .to('#wipe',{clipPath:'circle(140% at 50% 50%)',duration:2.5,ease:'power2.out'},52)
     .to('#lines',{opacity:.6,duration:.8},52).to('#lines',{opacity:0,duration:2},56)
-    .to('#canImg',{rotation:360,yPercent:0,scale:1.28,duration:3,ease:'back.out(1.4)'},52);
+    .to('#canImg',{rotation:0,yPercent:0,scale:1.28,duration:3,ease:'back.out(1.4)'},52)
+    .to(C3,{spin:Math.PI*4,duration:3.2,ease:'back.out(1.2)'},52);
   word('#w5',52.3,57);
   tl.to('#wipe',{autoAlpha:0,duration:2},57)
-    .to('#canImg',{scale:1,rotation:360,duration:2.5,ease:'power2.inOut'},57)
+    .to('#canImg',{scale:1,rotation:0,duration:2.5,ease:'power2.inOut'},57)
+    .to(C3,{spin:Math.PI*6,duration:6,ease:'power2.inOut'},75)
     .to('.lime',{x:'-80vw',rotation:-160,duration:2.5,ease:'power2.in'},57.5)
     .to(['.b1','.b2','.b3'],{autoAlpha:0,scale:.4,duration:1.5,ease:'power2.in'},58);
   // 5 sunset
@@ -502,7 +515,7 @@ if(!window.gsap||reduce){
   // horizontal flavors
   const track=$('#track'),panels=$$('.panel'),fp=$$('#fprog i');
   const hz=gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#flv',start:'top top',end:'bottom bottom',scrub:1,invalidateOnRefresh:true,
-    onUpdate:s=>{const i=Math.min(panels.length-1,Math.round(s.progress*(panels.length-1)));fp.forEach((d,j)=>d.classList.toggle('on',j===i));if(i!==hz._last){hz._last=i;pop(.5)}}}});
+    onUpdate:s=>{window.fizzoFlv=s.progress;const i=Math.min(panels.length-1,Math.round(s.progress*(panels.length-1)));window.fizzo3d&&window.fizzo3d.setFlavor(i);fp.forEach((d,j)=>d.classList.toggle('on',j===i));if(i!==hz._last){hz._last=i;pop(.5)}}}});
   hz._last=0;fp[0].classList.add('on');
   panels.forEach(p=>{
     gsap.fromTo(p.querySelector('.pcan'),{rotation:-16,yPercent:8},{rotation:14,yPercent:-6,ease:'none',scrollTrigger:{trigger:p,containerAnimation:hz,start:'left right',end:'right left',scrub:true}});
@@ -517,5 +530,6 @@ if(!window.gsap||reduce){
 }
 }
 </script>
+<script type="module" src="fizzo-can3d.js"></script>
 </body>
 </html>
