@@ -1,0 +1,184 @@
+/* The closing shot recedes into the same black as the collection. */
+#origins { position:relative; overflow:visible; background:var(--ink); padding-bottom:0 }
+#origins::before {
+  content:""; position:absolute; bottom:100%; inset-inline:0; height:min(17svh,180px);
+  background:linear-gradient(transparent,var(--ink)); pointer-events:none;
+}
+.collection-head { overflow:clip; margin-inline:calc(-1 * var(--gutter)); padding-inline:var(--gutter) }
+.collection-head .botanicals { inset:0 }
+.botanicals svg { stroke-dasharray:530; stroke-dashoffset:var(--draw,0) }
+.origin-art {
+  position:absolute; width:clamp(38px,14%,78px); left:5%; top:4%; color:var(--tint);
+  opacity:0; filter:drop-shadow(0 2px 3px #100803); stroke-dasharray:200; stroke-dashoffset:200;
+  transition:opacity .24s,stroke-dashoffset .8s;
+}
+.portrait:is(:focus-visible,:hover) .origin-art { opacity:1; stroke-dashoffset:0 }
+.portrait .pack::after {
+  content:""; position:absolute; inset:0; opacity:0; transition:opacity .35s;
+  background:radial-gradient(ellipse 29% 38% at var(--glint,50%) 40%,#ffdf9eab,transparent);
+  mix-blend-mode:soft-light; pointer-events:none;
+}
+.portrait:hover .pack::after { opacity:1 }
+@media(hover:none) {
+  .origin-art { opacity:.85; stroke-dashoffset:0 }
+}
+#product.departing { background:transparent; pointer-events:none; overflow:visible }
+#product.departing::backdrop { animation:withdraw .32s both }
+#product.departing :is(.close,.product-copy) { visibility:hidden }
+@keyframes withdraw { to { background:transparent; backdrop-filter:blur(0) } }
+
+/* A line-engraved chart on the same paper as the coffee labels. */
+#journey {
+  position:relative; display:grid; align-items:center; grid-template-columns:32% 68%;
+  grid-template-areas:"title chart" "route chart"; overflow:hidden;
+  margin-top:clamp(80px,9vw,180px); padding:clamp(66px,7vw,132px) var(--gutter);
+  background:radial-gradient(ellipse at 61% 52%,#24170e,#130e0a 69%,var(--ink));
+}
+#journey-title { grid-area:title; align-self:end; font-size:clamp(3rem,5.3vw,6.6rem) }
+.chart { grid-area:chart; min-width:0; margin-right:-5vw }
+.globe { position:relative; aspect-ratio:1080/480; width:100% }
+.globe img,.globe svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.globe img { mask-image:radial-gradient(ellipse 58% 59%,#000 40%,#0008 76%,transparent) }
+.globe svg { overflow:visible; fill:none; stroke:#e2a861; stroke-width:1.25 }
+.globe path { vector-effect:non-scaling-stroke; stroke-dasharray:1; opacity:.5; transition:opacity .4s }
+.globe path.selected { opacity:1; stroke:#ffd593; stroke-width:2; filter:drop-shadow(0 0 4px #de8a47) }
+.pin,.destination {
+  position:absolute; display:grid; place-items:center; width:44px; height:44px;
+  transform:translate(-50%,-50%); border-radius:50%; color:#f9ebd5;
+}
+.pin::before,.destination::before {
+  content:""; width:9px; height:9px; border-radius:50%; background:currentColor; box-shadow:0 0 0 3px #271408;
+}
+.pin::after,.destination::after {
+  content:""; position:absolute; inset:11px; border:1px solid; border-radius:50%; transition:transform .4s;
+}
+.pin:is([aria-pressed=true],:hover,:focus-visible) { color:var(--gold) }
+.pin:is([aria-pressed=true],:hover)::after { transform:scale(1.35) }
+.pin span,.destination {
+  font:500 clamp(.9rem,1.3vw,1.7rem)/1 var(--display);
+  text-shadow:0 1px 4px #110800,0 0 9px #000,0 0 5px #000;
+}
+.pin span { position:absolute; top:calc(100% + 2px) }
+.destination { left:74.54%; top:35.83%; color:#ffca77; padding-bottom:64px; width:auto; pointer-events:none; white-space:nowrap; font-style:italic }
+.destination::before,.destination::after { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(45deg); border-radius:1px }
+.destination::after { width:15px; height:15px }
+.routes { grid-area:route; align-self:start; margin-top:clamp(22px,2.4vw,40px); max-width:395px }
+.places { display:flex; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line) }
+.places button { position:relative; min-height:46px; font-size:clamp(.8rem,1.1vw,1rem); font-weight:600; color:#c2ac94 }
+.places button:is(:hover,[aria-pressed=true]) { color:var(--gold) }
+.places button::after { content:""; position:absolute; height:2px; background:currentColor; inset:auto 0 -1px; transform:scaleX(0); transition:transform .35s }
+.places button[aria-pressed=true]::after { transform:none }
+.selection { display:flex; align-items:center; gap:clamp(14px,1.55vw,28px); text-align:left; width:100%; margin-top:24px }
+.selection .pack { width:28%; height:auto; aspect-ratio:4/5; flex:none }
+.selection:hover img { transform:scale(1.06) }
+.selection strong { font:italic 400 clamp(1.45rem,2vw,2.4rem)/1.15 var(--display); color:var(--tint,var(--cream)) }
+.selection .notes { display:block; font-size:.86rem; margin-top:6px; color:#ddcbb8 }
+.selection .inline-link { font-size:.86rem; gap:9px }
+.selection:hover .icon { transform:translateX(5px) }
+@media(max-width:1050px) {
+  #journey { grid-template-columns:34% 66% }
+  .selection .notes { font-size:.8rem }
+  .chart { margin-right:-8vw }
+  .globe { transform:translateX(-2%) }
+}
+@media(max-width:850px) {
+  #journey { grid-template-columns:100%; grid-template-areas:"title" "chart" "route"; padding-block:55px }
+  #journey-title { text-align:center; font-size:clamp(2.5rem,7vw,4rem) }
+  #journey-title br { display:none }
+  .chart { margin:24px -10vw 0 }
+  .globe { transform:none }
+  .routes { justify-self:center; margin-top:12px; width:min(100%,420px) }
+  .selection strong { font-size:1.85rem }
+  .selection .pack { width:86px }
+  .selection { gap:22px }
+  .places button { font-size:.91rem }
+}
+@media(max-width:550px) {
+  #journey-title { font-size:9.75vw }
+  .chart { margin:20px -23vw 0 }
+  .globe { transform:translateX(-4%) }
+  .pin span,.destination { font-size:.81rem }
+  .pin span { top:94% }
+  .pin::before { width:7px; height:7px }
+  .pin::after { inset:13px }
+  .globe path.selected { stroke-width:1.5 }
+  .routes { margin-top:0 }
+}
+
+/* Images and their effects share a single crop and camera move. */
+.scene { overflow:hidden; pointer-events:none }
+.scene img,.scene canvas { position:absolute; inset:0; width:100%; height:100%; object-position:inherit }
+#subscribe .scene { transition:filter .55s }
+#roastery::after { content:""; position:absolute; inset:auto 0 0; height:17%; pointer-events:none; background:linear-gradient(transparent,#f5b457); mix-blend-mode:screen; opacity:var(--dawn,0) }
+#brew { position:relative }
+.ritual { position:relative; z-index:1 }
+#brew::before { position:absolute; content:""; inset:0; background:linear-gradient(#ecae62,transparent 34%); opacity:var(--wash,0); pointer-events:none }
+.reveal-line { overflow:clip; display:block; padding:.09em .06em .15em; margin:-.09em -.06em -.15em }
+.reveal-line > span { display:block }
+#journey .reveal-line { display:inline-block; vertical-align:bottom }
+.foot-mark { position:relative; overflow:hidden; padding-bottom:.1em }
+.foot-mark i { display:inline-block; font-style:inherit }
+.foot-sprig { position:absolute; left:-3%; bottom:1%; width:33%; color:#df9a53; opacity:.25; pointer-events:none }
+footer { isolation:isolate; background:var(--ink) }
+.foot-links { position:relative }
+.page-ring { width:calc(100% + 4px); height:calc(100% + 4px); position:absolute; inset:-2px; fill:none; stroke:var(--gold); stroke-width:2.2; stroke-dasharray:1; stroke-dashoffset:1; pointer-events:none }
+.page-ring + .icon { grid-area:1 / 1 }
+.to-top { position:relative }
+@media(max-width:900px) { .to-top { position:absolute; top:0; right:0 } .local { padding-right:50px } }
+@media(max-width:767px) {
+  .foot-sprig { width:52%; bottom:13% }
+  #roastery::after { height:9% }
+}
+
+/* Feedback inside the pour-over recipe. */
+.dose-cup { width:44px; height:38px; fill:none; stroke:var(--brown); stroke-width:2.3; stroke-linecap:round; flex-shrink:0 }
+.dose-cup .liquor { fill:var(--strength,#8e461d); stroke:none; transition:fill .5s }
+.brew-progress { display:flex; gap:5px; align-items:center; margin-top:20px; font-size:.77rem; font-weight:650; color:#6f4221 }
+.brew-progress span { margin-right:12px }
+.brew-progress i { flex:1; height:3px; background:var(--rule); transform-origin:left }
+.brew-progress i.filled { background:var(--brown) }
+.steps { margin-top:12px }
+.steps li.done > button::before { content:"✓"; font:700 1.2rem Manrope,sans-serif }
+.steps .advance,.brew-again { margin-top:9px }
+.brew-again { display:flex; flex-wrap:wrap; align-items:center; gap:6px 24px }
+.brew-again .inline-link { font-size:.86rem; gap:6px }
+#brew .brew-shop { border-bottom:1px solid }
+.water-line { position:relative; overflow:hidden; height:10px; border-radius:8px }
+.water-line span { position:relative; z-index:1 }
+.water-line::before { content:""; position:absolute; inset:0; background:#c7803b; transform-origin:left }
+#bloom-info.complete .dial { background:#753710; color:var(--paper); border-radius:50% }
+#bloom-info.complete #arc { stroke:#ffce81; stroke-dashoffset:0!important }
+@media(max-width:420px) { .method { gap:9px; font-size:.78rem } .dose-cup { width:38px } }
+@media(max-width:360px) { .method span { display:none } .places button { font-size:.83rem } }
+
+/* Only enhance the navigation once the opening is behind us. */
+.after-film #menu a { position:relative }
+.after-film #menu a::after { content:""; position:absolute; inset:auto 0 -5px; height:1px; background:var(--gold); transform:scaleX(0); transition:transform .26s; transform-origin:right }
+.after-film #menu a:is(:hover,:focus-visible)::after { transform:scaleX(1); transform-origin:left }
+.fly-pack { position:fixed; pointer-events:none; z-index:4; transform-origin:0 0; overflow:hidden }
+#subscribe .thanks:not(:empty)::before { animation:check .52s both }
+@keyframes check { from { transform:rotate(-45deg) scale(0) } 65% { transform:rotate(-45deg) scale(1.25) } }
+@keyframes pour { from {transform:scaleX(.12)} to {transform:scaleX(1)} }
+@keyframes trace { from {stroke-dashoffset:600} to {stroke-dashoffset:0} }
+@keyframes toast { 50% { transform:translateY(-5px) rotate(5deg) } }
+@keyframes arrow-exit { 46% { transform:translateX(12px); opacity:0 } 47% { transform:translateX(-12px); opacity:0 } }
+@keyframes ink { from { opacity:.25; clip-path:inset(0 16% 0 0) } }
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.paused) #pour-info:not([hidden]) .water-line::before { animation:pour 1.45s cubic-bezier(.3,.5,.3,1) }
+  body:not(.paused) #grind-info:not([hidden]) rect { stroke-dasharray:600; animation:trace 1.4s ease-out }
+  body:not(.paused) #bloom-info.complete .dial { animation:toast .62s ease-out }
+  body:not(.paused) :is(.selection,.inline-link,#subscribe .button):hover .icon:not(.down) { animation:arrow-exit .4s ease both }
+  body:not(.paused) .notes + .inline-link { pointer-events:none }
+  body:not(.paused) .scene img,body:not(.paused) .pack img { transition:opacity .48s, transform .88s cubic-bezier(.2,.75,.25,1) }
+  .awaiting-image { opacity:0 }
+}
+.paused :is(.portrait,.portrait:hover) .pack,.paused .portrait:hover img { transform:none }
+
+#cart.receiving[open] { animation:none }
+#cart.receiving::backdrop { animation:dim-in .32s ease-out }
+#cart.receiving .cart-head,#cart.receiving .cart-foot { animation:ink .35s ease both }
+.old-value { position:absolute; left:0; bottom:100%; opacity:.6; white-space:nowrap }
+.old-value::before { content:attr(data-value) }
+.recipe > span,.row .quantity { overflow:clip }
+.recipe b,.row .quantity span { position:relative; display:inline-block }
+.buy .button,#subscribe .button,.to-top { transition:translate .19s,background .25s,color .25s,transform .25s }

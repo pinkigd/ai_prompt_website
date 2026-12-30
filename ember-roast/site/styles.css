@@ -1,0 +1,714 @@
+@font-face {
+  font-family: Fraunces;
+  src: url("fonts/fraunces-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("fonts/fraunces-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("fonts/manrope-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --ink: #0e0a08;
+  --surface: #1c130e;
+  --amber: #e8892b;
+  --gold: #f5b661;
+  --cream: #efe4d2;
+  --latte: #9c8b78;
+  --line: rgb(239 228 210 / .21);
+  --gutter: clamp(24px, 6.25vw, 140px);
+  --header: clamp(78px, 7.25vw, 112px);
+  --display: Fraunces, Georgia, serif;
+  scrollbar-color: #745036 var(--ink);
+  scroll-padding-top: var(--header);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ol, figure { margin: 0 }
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font: 500 1rem/1.6 Manrope, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--gold); color: var(--ink) }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px }
+a { color: inherit; text-decoration: none }
+button, input { font: inherit; color: inherit; border: 0; background: none; padding: 0 }
+button { cursor: pointer }
+img, video { display: block; width: 100%; height: 100%; object-fit: cover }
+[hidden] { display: none !important }
+.symbols { position: absolute; width: 0; height: 0 }
+.icon { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round }
+.down { transform: rotate(90deg) }
+h1, h2, h3, figcaption {
+  font: 400 clamp(2.8rem, 5.5vw, 6rem)/1.03 var(--display);
+  font-variation-settings: "opsz" 78;
+  letter-spacing: -.028em;
+  text-wrap: balance;
+}
+em { color: var(--amber); font-weight: 390 }
+.label { font: 700 .65rem/1.4 Manrope, sans-serif; letter-spacing: .2em; text-transform: uppercase }
+.button, .shop-link, .cart-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: .94rem;
+  font-weight: 700;
+  line-height: 1.2;
+  min-height: 56px;
+  padding: 0 29px;
+  border: 1px solid transparent;
+  border-radius: 50px;
+  background: var(--amber);
+  color: var(--ink);
+  transition: color .25s, border-color .25s, background .25s, transform .25s;
+}
+.button:hover { background: var(--gold); transform: translateY(-2px) }
+.ghost { background: #100b081c; border-color: #efdfc285; color: var(--cream) }
+.ghost:hover, .shop-link:hover, .cart-link:hover { color: var(--gold); border-color: var(--gold); background: #e8892b12 }
+body::after, .grain {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 48%, #08030142 100%);
+}
+.grain { inset: -120px; opacity: .075; mix-blend-mode: overlay; animation: film .55s steps(5) infinite }
+@keyframes film { to { transform: translate(112px, 96px) } }
+.skip { position: fixed; z-index: 20; background: var(--ink); padding: 15px; top: -100px }
+.skip:focus { top: 6px; left: 6px }
+
+/* Masthead */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--header);
+  padding: 0 var(--gutter);
+  z-index: 11;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  transition: background .4s, backdrop-filter .4s;
+}
+.scrolled, .expanded { background: #0e0a08d9; backdrop-filter: blur(16px) }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  width: max-content;
+  font: 550 clamp(1.15rem, 1.65vw, 1.65rem)/1 var(--display);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.brand svg { width: 32px; height: 41px; color: var(--amber) }
+#menu, .tools { display: flex; align-items: center }
+#menu { gap: clamp(28px, 3.4vw, 60px); font-size: .94rem; font-weight: 600 }
+#menu a, footer a { transition: color .2s }
+#menu a:hover, footer a:hover { color: var(--gold) }
+.tools { justify-self: end }
+.shop-link, .cart-link { gap: 10px; background: transparent; color: var(--cream); border-color: #e8892bbf; font-size: .875rem; min-height: 45px; padding: 0 21px }
+.shop-link svg, .cart-link svg { color: var(--gold); width: 17px }
+.menu-toggle { display: none }
+
+/* One viewport from the opening title through the final pour. */
+#subscribe { isolation: isolate; position: relative; overflow: hidden }
+#story { position: relative; scroll-margin-top: calc(-1 * var(--header)) }
+#story.scrub { height: 900vh }
+.stage {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.scrub .stage { position: sticky; top: 0 }
+.film, .poster, .hero, .shade { position: absolute; inset: 0 }
+/* Keep the source at 16:9. The opening fits vertically, then the moving
+   shot expands to cover. Both the video and registered poster move together. */
+.stage { --expand: 0 }
+.film {
+  --intro: 0;
+  --still-height: min(96dvh, calc(105dvh - var(--header)));
+  --still-x: calc(65% - 5% * var(--intro));
+  --still-y: calc(100% - var(--still-height) / 2);
+  --cover-height: max(110dvh, 63vw);
+  --fit: calc(1 - var(--expand));
+}
+.crop {
+  position: absolute;
+  left: calc(var(--still-x) * var(--fit) + 52% * var(--expand));
+  top: calc(var(--still-y) * var(--fit) + 51% * var(--expand));
+  height: calc(var(--still-height) * var(--fit) + var(--cover-height) * var(--expand));
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  /* The mark begins at 93.8% of the source width. Keep it outside the
+     visible area even when the entire height fits on ultrawide displays. */
+  clip-path: inset(0 7% 0 0);
+  mask-image: linear-gradient(90deg, transparent, black calc(20% * var(--fit)), black calc(93% - 9% * var(--fit)), transparent 93%),
+              linear-gradient(transparent, black calc(9% * var(--fit)), black 100%);
+  mask-composite: intersect;
+}
+/* Keep the same high-resolution first frame even on the light video. */
+.crop { background: var(--ink) url("images/story-opening.webp") center / cover }
+.crop video { opacity: var(--footage, 0) }
+.poster {
+  overflow: hidden;
+  background: var(--ink) url("images/story-opening.webp") center / cover;
+  transition: opacity .24s linear;
+}
+.poster.decoded { opacity: 0; pointer-events: none }
+/* Frame 01 is a tighter crop of the source. Match the bag to the decoded
+   video in 16:9 source coordinates, then let both share the same zoom. */
+.poster img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  transform: translate(-52.57%, -50%) scale(.89272);
+  mask-image: linear-gradient(transparent, black 4%, black 97%, transparent);
+}
+.hero {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gutter);
+}
+.hero[inert] { visibility: hidden }
+.shade {
+  background: linear-gradient(90deg, rgba(14,10,8,.85), rgba(14,10,8,.63) 34%, transparent 55%),
+              linear-gradient(#0e0a08a8, transparent 19%);
+}
+.intro { position: relative }
+.flourish { width: 99px; display: block; color: var(--amber); margin-bottom: clamp(22px, 2.25vw, 36px) }
+h1 { font-size: min(4.5vw, 10svh, 7.5rem); line-height: 1.06; white-space: nowrap }
+.intro p, #subscribe p { font-size: clamp(1rem, 1.27vw, 1.3rem); color: #d3c4b4; margin-top: 1.5em; line-height: 1.75 }
+.intro p { max-width: min(26em, 40vw); text-wrap: balance }
+.actions { display: flex; gap: 16px; margin-top: clamp(28px, 2.8vw, 48px) }
+.cue, .motion { position: absolute; bottom: 5.2%; height: 42px; display: flex; align-items: center; color: #e1d3bf }
+.cue { gap: 17px; font-size: .64rem }
+.cue span { width: 1px; height: 100%; background: #e8892b52; overflow: hidden }
+.cue span::after { content: ""; display: block; height: 65%; background: var(--amber); animation: scroll 2.3s ease-in-out infinite }
+@keyframes scroll { 0% { transform: translateY(-100%) } 80%, 100% { transform: translateY(160%) } }
+.motion { right: var(--gutter); width: 42px; border: 1px solid #efe4d27d; border-radius: 50%; justify-content: center; background: #0e0a0844 }
+.motion svg { width: 18px }
+.motion:hover { color: var(--gold); border-color: currentColor }
+
+.stage::after, .beats figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #0e0a08de, transparent 50%, transparent 80%, #0e0a085e);
+}
+.stage::after { opacity: calc(.22 + .78 * var(--expand)) }
+.progress, .loading { position: absolute; z-index: 3; background: var(--amber); transform-origin: top left }
+.progress { top: 0; width: 3px; height: 100%; transform: scaleY(var(--progress, 0)) }
+.loading { bottom: 0; width: 100%; height: 2px; transform: scaleX(.08); transition: transform .3s }
+.beats figure { position: relative; overflow: hidden }
+.beats img { height: auto; min-height: 62svh }
+figcaption { position: absolute; z-index: 1; bottom: 11%; left: var(--gutter); right: var(--gutter); max-width: 16em; font-size: clamp(2rem,4.5vw,5rem); text-shadow: 0 3px 24px #0e0a08 }
+figcaption .label { display: flex; align-items: center; gap: 16px; color: var(--gold); margin-bottom: 20px; font-size: .9rem }
+figcaption .label::after { content: ""; width: 55px; height: 1px; background: currentColor }
+.scrub .beats, .scrub figure { position: absolute; inset: 0; pointer-events: none }
+.scrub .beats { z-index: 1 }
+.scrub .hero:not([inert]) ~ .beats { visibility: hidden }
+.scrub .beats figure:first-child { transition: opacity .2s ease-out }
+.scrub .hero:not([inert]) ~ .beats figure:first-child { transition: none; opacity: 0 !important }
+.scrub figure { opacity: 0 }
+.scrub figure::after { display: none }
+
+@media (max-width: 1050px) {
+  :root { --gutter: 4.8vw }
+  .actions { gap: 10px }
+  .button { font-size: .86rem; min-height: 50px; padding: 0 20px; gap: 9px }
+  .shop-link { padding-inline: 14px }
+}
+@media (max-width: 800px), (max-aspect-ratio: 11/10) {
+  :root { --header: 76px; --gutter: 6vw }
+  .topbar { display: flex; justify-content: space-between }
+  #menu { display: none; position: absolute; inset: 100% 0 auto; padding: 15px var(--gutter) 32px; background: #0e0a08fa; font: 400 2rem var(--display) }
+  .expanded #menu { display: grid; gap: 0 }
+  #menu a { border-top: 1px solid var(--line); padding: 12px 0 }
+  .menu-toggle { display: grid; align-content: center; justify-content: end; width: 44px; height: 44px; gap: 6px }
+  .menu-toggle i { width: 24px; height: 1.5px; background: var(--cream); transition: transform .25s }
+  .expanded i:first-child { transform: translateY(3.75px) rotate(45deg) }
+  .expanded i:last-child { transform: translateY(-3.75px) rotate(-45deg) }
+  .cue, .motion { bottom: 3.5% }
+}
+@media (max-aspect-ratio: 11/10) {
+  .film {
+    --room: calc(86dvh - var(--header) - min(23vw, 16svh) - 130px);
+    --still-height: min(calc(98vw + 7vw * var(--intro)), calc(var(--room) + 9dvh * var(--intro)));
+    --still-x: 50%;
+    --still-y: calc(var(--header) + var(--room) / 2 + 6dvh * var(--intro));
+  }
+  .crop {
+    mask-image: linear-gradient(90deg, transparent, black calc(8% * var(--fit)), black calc(93% - 5% * var(--fit)), transparent 93%),
+                linear-gradient(transparent, black calc(9% * var(--fit)), black calc(100% - 6% * var(--fit)), transparent);
+  }
+  .hero { align-items: flex-end; justify-content: center; text-align: center; padding-bottom: 13svh }
+  .shade {
+    background: linear-gradient(0deg, var(--ink) 0%, transparent 37%);
+  }
+  h1 { font-size: min(10vw, 7.6svh) }
+  .flourish { display: none }
+  .intro p { margin: 18px auto 0; max-width: 26em; line-height: 1.55 }
+  .actions { margin-top: 24px; justify-content: center }
+  .cue { left: var(--gutter); bottom: 2%; text-shadow: 0 2px 4px var(--ink) }
+  .motion { bottom: 2% }
+}
+@media (max-width: 767px) {
+  #story.scrub { height: 600vh }
+}
+@media (max-width: 580px) {
+  :root { --header: 66px; --gutter: 5.35vw }
+  .brand { font-size: 1rem; gap: 6px }
+  .brand svg { width: 23px; height: 32px }
+  .tools { gap: 4px }
+  .shop-link, .cart-link { font-size: .73rem; min-height: 36px; padding: 0 12px; gap: 6px }
+  .shop-link svg { display: none }
+  .menu-toggle { width: 36px }
+  .menu-toggle i { width: 21px }
+  h1 { font-size: 11.3vw; line-height: 1.08 }
+  .intro p { max-width: 24em; font-size: .9rem; margin-top: 16px }
+  .actions { margin-top: 21px }
+  .actions .button { font-size: clamp(.7rem,3.3vw,.87rem); padding-inline: 4vw; gap: 7px; min-height: 46px }
+  .actions .icon { width: 16px }
+  .motion, .cue { height: 36px; bottom: 1.7% }
+  .motion { width: 36px }
+  .cue { font-size: .54rem; gap: 10px }
+  .cue span { height: 26px }
+  .beats img { min-height: 66svh }
+}
+@media (max-width: 580px) and (max-height: 735px) {
+  .actions, .intro p { margin-top: 13px }
+}
+@media (min-aspect-ratio: 111/100) and (max-height: 620px) {
+  :root { --header: 60px }
+  .intro p { font-size: .85rem; margin-top: 14px }
+  .flourish { display: none }
+  .actions { margin-top: 18px }
+  .button { font-size: .76rem; padding-inline: 14px; min-height: 44px }
+  .motion, .cue { bottom: 2% }
+  .cue { height: 30px }
+}
+@media (min-aspect-ratio: 111/100) and (max-width: 850px) {
+  .actions .button { padding-inline: 1.6vw; gap: 5px; font-size: clamp(.7rem,1.73vw,.84rem) }
+  .actions .icon { width: 15px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  .motion { display: none }
+}
+.paused *, .paused *::after { animation-play-state: paused !important }
+
+/* Playback controls only enter after the opening title. */
+.film-still { position:absolute; inset:0; opacity:0; background-size:100% 800%; pointer-events:none }
+.film-still.visible { opacity:1 }
+.chapters {
+  position:absolute; bottom:10%; right:var(--gutter); z-index:3;
+  display:flex; align-items:center; gap:14px; font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 8px #000;
+}
+.chapters button, .close, .quantity button, .to-top, .open-profile {
+  display:inline-grid; place-items:center; border:1px solid #efe4d266;
+  border-radius:50%; width:46px; height:46px; transition:background .3s,border-color .3s,color .3s;
+}
+.chapters button, .close { background:#130c08ab }
+.chapters button:first-child svg { transform:rotate(180deg) }
+.chapters a { padding:14px 0 14px 14px; color:var(--gold) }
+.chapters a:hover, .inline-link:hover { text-decoration:underline; text-underline-offset:6px }
+.chapters button:hover, .close:hover, .quantity button:hover, .to-top:hover { background:var(--cream); color:var(--ink) }
+.scrub figcaption { max-width: min(57vw,16em) }
+.inline-link { display:inline-flex; gap:16px; align-items:center; color:var(--gold); font-weight:700; font-size:.92rem; min-height:44px }
+.inline-link svg, .buy .icon { transition:transform .35s }
+.inline-link:hover .down { transform:rotate(90deg) translateX(4px) }
+
+/* Three individually framed panels of the same campaign photograph. */
+#origins { overflow:hidden; padding:0 var(--gutter) clamp(90px,10vw,180px) }
+.collection-head { text-align:center; position:relative; padding:clamp(120px,11vw,190px) 0 clamp(68px,6vw,96px) }
+.collection-head p { max-width:min(36em,53vw); margin:22px auto 0; text-wrap:balance; color:#c4b29d }
+.collection-head h2 { font-size:clamp(3.1rem,5.85vw,7rem) }
+/* Engraved leaves and cherries echo the art on the bags. */
+.botanicals { position:absolute; inset:0 calc(-1 * var(--gutter)); overflow:hidden; pointer-events:none; color:#c89055 }
+.botanicals svg { position:absolute; left:-3%; top:55%; width:23%; transform:translateY(-50%); opacity:.79 }
+.botanicals svg:last-child { left:auto; right:-3%; transform:translateY(-50%) scaleX(-1) }
+.collection-head h2, .collection-head p { position:relative }
+@media (max-width:767px) {
+  .botanicals svg { width:min(34%,162px); top:17%; left:-4% }
+  .botanicals svg:last-child { right:-4% }
+}
+.coffees { max-width:1640px; margin:auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.25vw,46px); padding-top:20px }
+.origin { --tint:#f4d8aa; perspective:1100px; min-width:0 }
+.colombia { --tint:#eb9a73; --panel:50% }
+.sumatra { --tint:#c1cd9e; --panel:100% }
+.portrait { display:block; isolation:isolate; position:relative; width:100%; aspect-ratio:4/5; transition:transform .4s ease-out; cursor:zoom-in }
+.portrait .pack { transition:transform .4s ease-out }
+.pack { position:relative; display:block; width:100%; height:100%; overflow:hidden; background:var(--surface) }
+.pack img { position:absolute; inset:0; width:100%; height:100%; object-position:var(--panel,0%) center; transform:scale(1.014); transition:transform 1s cubic-bezier(.2,.75,.25,1) }
+.portrait::after { position:absolute; inset:0; content:""; background:linear-gradient(118deg,transparent 32%,#ffdfa525 50%,transparent 68%) 110% 0/360% 100%; transition:background-position 1s; pointer-events:none }
+.open-profile { position:absolute; bottom:20px; right:20px; background:#130d0aa3; color:var(--cream); border-color:#fff7; display:flex; justify-content:center; overflow:hidden; border-radius:40px; transition:width .4s,background .3s }
+.open-profile span { font-size:.82rem; white-space:nowrap; max-width:0; opacity:0; transition:opacity .3s,max-width .4s }
+.open-profile svg { transform:rotate(-45deg); flex-shrink:0 }
+.portrait:is(:hover,:focus-visible) .open-profile { width:145px; background:var(--cream); color:var(--ink) }
+.portrait:is(:hover,:focus-visible) .open-profile span { opacity:1; max-width:110px; padding-right:9px }
+@media (hover:hover) {
+  .portrait:hover .pack { transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px) }
+  .portrait:hover img { transform:scale(1.085) }
+  .portrait:hover::after { background-position:0 0 }
+  .buy button:hover svg { transform:rotate(90deg) }
+}
+.profile { padding:clamp(20px,2vw,34px) 0 0 }
+.profile h3 { font-size:clamp(1.6rem,2.36vw,2.85rem); line-height:1.12 }
+.profile em, #product em { color:var(--tint) }
+.profile p { color:#d3c2ae; margin:10px 0 20px; font-size:clamp(.89rem,1.08vw,1.125rem) }
+.roast,.roast span,.buy,.cart-head,.quantity,.row,.product-actions { display:flex; align-items:center }
+.roast { color:#cabbab; gap:14px; font-size:.63rem }
+.roast span { gap:6px }
+.roast i { width:8px; height:8px; border-radius:100%; background:#514034 }
+.roast .lit { background:var(--amber); box-shadow:0 0 8px #ff932862 }
+.buy { margin-top:24px; border-top:1px solid var(--line); padding-top:20px; justify-content:space-between; gap:10px; font-size:1.22rem; font-weight:700 }
+.buy small { color:#bfa990; font-size:.82rem; font-weight:500 }
+.buy button { min-height:46px; font-size:.875rem; padding:0 20px; gap:12px }
+.buy .icon { width:17px }
+
+/* Kolkata at daybreak */
+#roastery, #subscribe { position:relative; overflow:hidden; isolation:isolate; padding:clamp(90px,10vw,180px) var(--gutter) }
+#roastery > .scene, #subscribe > .scene { position:absolute; inset:0; z-index:-2; object-position:70% center }
+#roastery::before, #subscribe::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#090604cf,#10090590 38%,transparent 72%) }
+.roaster-copy { max-width:min(39vw,640px) }
+.roaster-copy h2, #subscribe h2 { font-size:clamp(3rem,5.65vw,7.25rem) }
+.roast-clock,.art-caption { display:flex; gap:20px; align-items:center }
+.roast-clock { max-width:350px; color:var(--gold); margin:30px 0 }
+.roast-clock span:nth-child(2), .art-rule { flex:1; height:1px; background:currentColor; opacity:.55 }
+.roast-clock time { font:italic 1.5rem var(--display) }
+.roaster-copy p { font-size:clamp(1rem,1.16vw,1.25rem); margin:1em 0; color:#e0d1bd; line-height:1.75; max-width:42ch }
+.roaster-copy a { margin-top:16px }
+
+/* A roaster's stamp. Only its outer lettering turns with the scroll. */
+.seal {
+  position:absolute; width:clamp(112px,10.4vw,184px); bottom:7%; right:var(--gutter);
+  fill:#f1cc8d; filter:drop-shadow(0 1px 5px #120c07); color:#f1cc8d;
+  transform:rotate(-12deg); pointer-events:none;
+}
+.seal circle { fill:#21110896; stroke:currentColor; stroke-width:.9 }
+.seal circle + circle { fill:none }
+.seal-type { transform-origin:center }
+.seal text { font:700 13px Manrope,sans-serif; text-anchor:middle; letter-spacing:3.6px }
+@media (max-width:767px) {
+  .seal { width:clamp(82px,21vw,110px); bottom:auto; top:clamp(180px,50vw,326px); right:5vw }
+}
+
+/* An interactive page from the roaster’s recipe book. */
+#brew { --paper:#f1e4cf; --brown:#773814; --rule:#41200642; background:var(--paper); color:#291809; display:grid; grid-template-columns:48fr 52fr; color-scheme:light }
+#brew :focus-visible { outline-color:var(--brown) }
+.brew-art { position:relative; overflow:hidden; isolation:isolate; background:var(--surface); color:var(--cream) }
+.brew-screen { position:relative; background:var(--surface) }
+@media(min-width:768px) {
+  .brew-art { position:sticky; top:var(--header); height:100%; max-height:calc(100svh - var(--header)) }
+}
+.brew-art img { position:absolute; inset:0; z-index:-2; object-position:center }
+.brew-art video { position:absolute; inset:0; opacity:0; z-index:-1; transition:opacity .32s }
+.brew-art video.exposed { opacity:1 }
+.brew-art::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 60%,#100805db); pointer-events:none }
+.art-caption { position:absolute; bottom:6%; left:9%; right:9%; z-index:1; text-shadow:0 1px 6px #1c0e05 }
+.art-rule { opacity:.55 }
+.clip-toggle { position:relative; width:48px; height:48px; flex:none; color:var(--cream); transition:color .2s; border-radius:50%; background:#130b064f }
+.clip-toggle:hover { color:var(--gold) }
+#brew .clip-toggle:focus-visible { outline-color:var(--gold) }
+.clip-toggle svg { display:block; fill:currentColor }
+.clip-toggle circle { fill:none; stroke:var(--gold); stroke-width:2; stroke-dasharray:1; stroke-dashoffset:1; transform:rotate(-90deg); transform-origin:center }
+.clip-toggle::before { content:""; position:absolute; inset:1px; border-radius:50%; border:1px solid #f1ce9b80 }
+.method { display:flex; align-items:center; gap:12px; margin-top:16px; font-size:.92rem; font-weight:600; color:#70401c }
+.method span { width:clamp(26px,4vw,80px); height:1px; background:var(--rule) }
+.brew-count { font:italic 1.5rem var(--display) }
+.ritual { padding:clamp(60px,7vw,132px) var(--gutter); min-width:0; align-self:center }
+.ritual h2 { font-size:clamp(2.65rem,4.95vw,6rem) }
+.ritual em,.ritual .inline-link { color:var(--brown) }
+.settings { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; margin:32px 0 28px }
+fieldset { padding:0; margin:0; border:0 }
+legend { padding:0 0 12px; color:#6d4a30 }
+fieldset label { position:relative; display:inline-flex; cursor:pointer }
+fieldset input { position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer }
+fieldset span { display:grid; place-items:center; border:1px solid var(--rule); border-radius:32px; padding:0 1.1em; min-width:44px; height:44px; font-size:.87rem; font-weight:650; transition:color .25s, background .25s }
+fieldset input:checked + span, .start { background:#351d0f; color:var(--paper) }
+fieldset input:focus-visible + span { outline:2px solid var(--brown); outline-offset:3px }
+.recipe { display:flex; align-items:baseline; gap:12px; justify-content:space-between; font-size:.82rem; color:#5b402a; font-variant-numeric:tabular-nums }
+.recipe b { color:#2d1609; font:430 clamp(1.5rem,2.3vw,2.4rem) var(--display) }
+.steps { list-style:none; counter-reset:brew; padding:0; margin-top:24px; overflow-anchor:none }
+.steps li { counter-increment:brew; border-top:1px solid var(--rule) }
+.steps li:last-child { border-bottom:1px solid var(--rule) }
+.steps li > button { padding:18px 0; display:flex; width:100%; align-items:center; text-align:left; gap:16px; font:450 clamp(1.5rem,2.1vw,2.5rem) var(--display); letter-spacing:-.03em }
+.steps li > button::before { content:counter(brew,decimal-leading-zero); color:var(--brown); font:italic 1.1rem var(--display) }
+.steps li > button::after { content:""; height:8px; width:8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); transition:transform .25s }
+
+.steps li > button:is(:hover,[aria-expanded="true"]) { color:var(--brown) }
+.step-info { margin-left:auto; font:650 .83rem Manrope,sans-serif; color:#64442a; letter-spacing:0 }
+.steps li > div { padding:0 0 24px 36px; font-size:.97rem; line-height:1.65; color:#513520 }
+.grind-guide,.timer,.water-scale { display:flex; align-items:center; gap:16px; font-size:.79rem; font-weight:650; margin-top:16px }
+.grind-guide svg { flex:1; min-width:0; height:32px; fill:#673914 }
+.timer button { padding:0 20px; min-height:44px; border-radius:40px; font-size:.9rem; cursor:pointer }
+.reset { text-decoration:underline; text-underline-offset:4px }
+.dial { width:76px; height:76px; position:relative; display:grid; place-items:center; font:500 1.55rem var(--display); font-variant-numeric:tabular-nums }
+.dial svg { width:100%; position:absolute; inset:0; transform:rotate(-90deg); fill:none; stroke:var(--rule); stroke-width:2.5 }
+#arc { stroke:#a84e12; stroke-dasharray:30; transition:stroke-dashoffset .2s linear }
+.water-line { height:5px; margin-top:24px; background:#b4824e55 }
+.water-line span { display:block; background:var(--brown); width:13.333%; height:100%; transition:width .55s }
+.water-scale { justify-content:space-between; margin:5px 0 0 }
+#rest-info a { margin-top:10px }
+
+/* Subscription and colophon */
+#subscribe { padding-block:clamp(78px,9.4vw,215px); min-height:40vw }
+
+#subscribe::before { background:linear-gradient(90deg,#0e0a0899 3%,#0e0a0852 34%,transparent 62%) }
+.subscribe-copy { position:relative }
+@media (min-width:768px) and (max-width:1100px) {
+  .subscribe-copy { max-width:45vw }
+  #subscribe .button { padding-inline:17px }
+  #subscribe > .scene { object-position:63% center }
+  #subscribe input { padding-inline:14px }
+}
+#subscribe form { display:flex; gap:10px; margin-top:36px; max-width:520px }
+#subscribe input { font-size:1rem; width:100%; min-width:0; background:#100b07a6; border:1px solid #e6d0b488; border-radius:40px; padding-inline:23px; caret-color:var(--amber) }
+#subscribe input::placeholder { color:#d8c6ad }
+#subscribe small { display:block; margin-top:14px; font-size:.77rem; color:#c4b39e }
+.thanks:not(:empty) { display:flex; align-items:center; margin-top:36px; min-height:56px; color:var(--gold) }
+footer { position:relative; padding:clamp(60px,7vw,140px) var(--gutter) 30px; color:#d4c2ad; font-size:.93rem; overflow:hidden }
+.foot-links { display:grid; grid-template-columns:2.25fr repeat(3,1fr) auto; gap:24px 3vw }
+.local { display:flex; align-items:flex-start; gap:18px }
+.local .flame { width:32px; height:40px; color:var(--amber) }
+.local time { color:var(--gold); display:block; margin-top:.85em; font-variant-numeric:tabular-nums }
+.foot-links h3 { color:var(--gold); margin:5px 0 18px }
+.foot-links a:not(.to-top) { display:block; width:fit-content; padding:6px 0 }
+.to-top { width:58px; height:58px; transform:rotate(-90deg) }
+.foot-mark { text-align:center; color:var(--cream); font:400 16.3vw/1.14 var(--display); font-variation-settings:"opsz" 92; white-space:nowrap; letter-spacing:-.055em; margin:5vw -4vw 1vw }
+.credits { border-top:1px solid var(--line); padding-top:26px; display:flex; justify-content:space-between; color:#bfad9b; font-size:.8rem }
+/* Coffee profiles and shopping bag */
+dialog { background:var(--surface); border:0; color:var(--cream); padding:0; overscroll-behavior:contain }
+dialog::backdrop { background:#080503b8; backdrop-filter:blur(5px) }
+html:has(dialog[open]) { overflow:hidden }
+#product { width:min(950px,94vw); max-width:none; max-height:92dvh; --tint:#f4d8aa }
+#product[open] { display:grid; grid-template-columns:46% 54% }
+#product.colombia { --tint:#eb9a73 }
+#product.sumatra { --tint:#c1cd9e }
+.product-art { position:relative; transform-origin:0 0; align-self:center; aspect-ratio:4/5; width:100% }
+.product-copy { padding:56px clamp(25px,3.5vw,54px) 30px }
+#product .close { position:absolute; top:12px; right:12px; z-index:1 }
+#product-title { font-size:clamp(2rem,3.8vw,3.8rem) }
+#product-title em { display:block }
+.product-notes { color:var(--tint); font-size:1.05rem; margin:20px 0 12px }
+.product-story { font-size:.94rem; color:#d3bfab }
+.flavour { display:grid; grid-template-columns:auto 1fr; gap:8px 26px; align-items:center; font-size:.8rem; margin:24px 0 30px }
+.flavour dd { padding:0; margin:0; background:#ffffff22; height:3px }
+.flavour dd span { display:block; height:100%; background:var(--tint); transform-origin:left; animation:fill .6s ease-out }
+@keyframes fill { from { transform:scaleX(0) } }
+.grind { display:flex; align-items:center; justify-content:space-between; padding-block:4px; border-block:1px solid var(--line) }
+.grind select,.row select { background:var(--surface); min-height:42px; border:none; font:inherit; color:var(--cream); cursor:pointer }
+.product-actions { gap:16px; margin:26px 0 12px }
+.product-actions .button { flex:1; padding-inline:10px }
+.quantity { gap:12px; font-variant-numeric:tabular-nums }
+.quantity button { width:38px; height:38px }
+.quantity button:disabled { opacity:.42; cursor:default }
+#cart { margin:0 0 0 auto; width:min(100%,490px); height:100%; max-height:100%; max-width:none; padding:32px; }
+#cart[open] { display:flex; flex-direction:column; animation:drawer .35s cubic-bezier(.15,.8,.25,1) }
+@keyframes drawer { from { transform:translateX(100%) } }
+.cart-head,.row,.total { justify-content:space-between }
+.cart-head h2 { font-size:2.6rem }
+.items { margin-block:32px; font-size:.94rem }
+.row { padding:22px 0; border-block-start:1px solid var(--line); gap:16px }
+.row .pack { width:23%; aspect-ratio:4/5; height:auto }
+.row > div { flex:1 }
+.row small { display:block; color:#cbb7a2; margin:6px 0 12px }
+.row select { color:var(--gold); font-size:.86rem; min-height:36px }
+.row .quantity { justify-content:space-between }
+.row .quantity b { margin-left:auto; font-weight:650 }
+.cart-foot { margin-top:auto; border-top:1px solid var(--line); padding-top:25px }
+.total { font-size:1.2rem; font-weight:700; display:flex }
+.note { color:#cfbda8; font-size:.86rem; margin:14px 0 28px }
+#checkout { width:100% }
+.continue { display:flex; margin:12px auto 0 }
+.empty { text-align:center; padding-block:10vh; font:400 1.7rem var(--display) }
+.empty .icon { stroke-width:1; width:44px; height:44px; color:var(--gold); margin:20px }
+#cart.review .items { position:relative; background:#f1e4cf; color:#341c0f; padding:4px clamp(14px,3vw,24px) 14px }
+#cart.review .items::after {
+  content:""; position:absolute; inset:auto 0 0; height:7px;
+  background:radial-gradient(circle at 50% 100%,var(--surface) 4px,transparent 4.5px) 0 0/14px 100%;
+}
+#cart.review .row { border-top:1px dashed #602f1555 }
+#cart.review .row:first-child { border:0 }
+#cart.review .row small { color:#69482d }
+#cart.review .quantity { font-size:.91rem }
+#cart.review .quantity button,#cart.review select { display:none }
+#cart.review .quantity span::before { content:"Bags × " }
+@media (max-width:1100px) {
+  .scrub figcaption { max-width:min(54vw,calc(100vw - var(--gutter) * 2 - 345px)) }
+  .profile h3 em { display:block }
+  .buy button { padding-inline:14px; gap:5px; font-size:.8rem }
+  .buy { font-size:1rem }
+  .ritual { padding-inline:4.5vw }
+  fieldset span { padding-inline:12px }
+  .foot-links { grid-template-columns:1.85fr repeat(3,1fr) auto }
+}
+@media (max-width:900px) {
+  .chapters { gap:10px }
+  .chapters a { padding-left:0 }
+  .buy { align-items:flex-start; flex-direction:column; gap:14px }
+  .buy button { width:100% }
+  .profile p { min-height:3.4em }
+  .roaster-copy { max-width:50vw }
+  #roastery > .scene { object-position:84% center }
+  #roastery::before { background:linear-gradient(90deg,#090604e0,#100905a8 49%,transparent 82%) }
+  #brew { grid-template-columns:1fr 1.3fr }
+  .recipe b { display:block }
+  .ritual { padding-block:60px }
+  .settings { margin-top:24px }
+  #subscribe form { max-width:380px }
+  .steps li > div { padding-left:0 }
+  .foot-links { grid-template-columns:repeat(3,1fr) }
+  .local { grid-column:1/-1 }
+  .to-top { position:absolute; right:var(--gutter); top:55px }
+  #product[open] { grid-template-columns:40% 60% }
+}
+@media (max-width:767px) {
+  .scrub figcaption { max-width:none; bottom:max(120px,17%); font-size:clamp(1.85rem,7vw,2.8rem) }
+  .chapters { bottom:max(24px,5%); left:var(--gutter); right:var(--gutter); gap:12px }
+  .chapters a { margin-left:auto; font-size:.58rem }
+  .chapters button { height:42px; width:42px }
+  .collection-head { padding:clamp(110px,28vw,155px) 0 40px }
+  .collection-head p { font-size:.92rem; max-width:25em }
+  .collection-head h2 { max-width:7em; margin:auto; font-size:clamp(2.7rem,12vw,4.6rem) }
+  .coffees { max-width:490px; grid-template-columns:1fr; gap:68px }
+  .profile h3 { font-size:clamp(1.65rem,7vw,2.35rem) }
+  .profile h3 em { display:inline }
+  .profile p { min-height:0; margin-block:10px 16px }
+  .buy { align-items:center; flex-direction:row; margin-top:18px; padding-top:18px; font-size:1.12rem }
+  .buy button { width:auto; padding-inline:22px; font-size:.87rem }
+  #roastery { padding-block:clamp(270px,73vw,450px) 58px }
+  #roastery > .scene { object-position:88% 56%; height:clamp(335px,92vw,560px); mask-image:linear-gradient(black 80%,transparent 94%) }
+  #roastery::before { background:linear-gradient(transparent 44%,var(--ink) 98%); height:clamp(335px,92vw,560px) }
+  .roaster-copy { max-width:36em; margin:auto }
+  .roast-clock { margin:22px 0 }
+  #brew { grid-template-columns:1fr }
+  .brew-screen:not(:has(.brew-art)) { display:none }
+  .brew-art { height:clamp(245px,75vw,420px) }
+  .art-caption { left:var(--gutter); right:var(--gutter); bottom:18px }
+  .ritual { padding:48px var(--gutter) 68px }
+  .settings { margin:28px 0 32px; gap:16px 12px }
+  .settings span { padding-inline:11px; min-width:39px; font-size:.83rem }
+  .recipe { font-size:.77rem }
+  .recipe b { font-size:1.7rem }
+  .steps li > button { gap:12px }
+  .timer { gap:8px }
+  .timer button { padding-inline:16px }
+  .steps li > div { font-size:.92rem }
+  #subscribe { text-align:center; --cup-height:clamp(280px,84vw,420px); padding:68px var(--gutter) calc(var(--cup-height) + 22px) }
+  #subscribe .scene { object-position:93% bottom; height:var(--cup-height); top:auto; mask-image:linear-gradient(transparent,black 20%) }
+  #subscribe::before { top:auto; height:var(--cup-height); background:linear-gradient(var(--ink),transparent 32%) }
+  #subscribe p { margin-inline:auto; max-width:24em; line-height:1.5 }
+  #subscribe form { margin-inline:auto; gap:7px; margin-top:26px }
+  #subscribe input { padding-inline:15px }
+  #subscribe .button { padding-inline:17px }
+  #subscribe .icon { display:none }
+  #subscribe small { font-size:.7rem }
+  .foot-links { font-size:.8rem; gap:36px 8px }
+  .local { gap:10px; font-size:.83rem }
+  .to-top { width:42px; height:42px }
+  .local .flame { width:24px }
+  .foot-links h3 { font-size:.56rem }
+  .foot-mark { margin-block:14vw 5vw }
+  .credits { flex-direction:column; gap:8px; font-size:.74rem }
+  #product[open] { display:block }
+  #product .close { position:sticky; top:12px; float:right; margin:12px 12px -58px 0 }
+  .product-art { width:min(51vw,260px); margin:auto; padding-top:0 }
+  .product-copy { padding:24px 22px }
+  #product-title em { display:inline }
+  .product-actions { gap:10px }
+  .product-actions .button { font-size:.81rem }
+  #cart { padding:24px 20px }
+  .row .pack { width:20% }
+  .row .quantity { gap:8px }
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .scrub figcaption { font-size:1.65rem; bottom:12%; max-width:50vw }
+  .chapters { right:3%; left:auto; bottom:10% }
+  .chapters a { display:none }
+}
+@media (prefers-reduced-motion:reduce) {
+  .portrait:hover, .foot-mark, #roastery img { transform:none }
+  .portrait:hover img { transform:scale(1.014) }
+}
+
+/* Let the image lead the reveal. Keep the details available during motion. */
+#product[open] { overflow-x:hidden }
+#product[open]::backdrop { animation:dim-in .32s ease-out }
+@keyframes dim-in { from { background:transparent; backdrop-filter:blur(0) } }
+#next-origin { min-height:44px; line-height:1.2 }
+#next-origin:hover svg,.inline-link:hover svg:not(.down) { transform:translateX(4px) }
+#product .close, #cart .close { transition:transform .3s,background .25s,color .25s }
+#product .close:hover, #cart .close:hover { transform:rotate(90deg) }
+.foot-mark span, .foot-mark em { display:inline-block }
+.foot-links a:not(.to-top) { position:relative }
+.foot-links a:not(.to-top)::after {
+  content:""; position:absolute; bottom:3px; left:0; width:100%; height:1px;
+  background:var(--gold); transform:scaleX(0); transform-origin:right; transition:transform .3s;
+}
+.foot-links a:is(:hover,:focus-visible)::after { transform:scaleX(1); transform-origin:left }
+.to-top:hover .icon { transform:translateX(4px) }
+.inline-link svg, .to-top .icon, .buy .icon { transition:transform .3s }
+#subscribe .thanks:not(:empty)::before { content:""; width:16px; height:8px; margin-right:14px; border:solid currentColor; border-width:0 0 2px 2px; transform:rotate(-45deg) }
+.ritual .recipe b { display:inline-block }
+.steps li > div { overflow:clip }
+.clip-toggle circle { transition:stroke-dashoffset .2s linear }
+.steps li > button { scroll-margin-top:16px }
+.steps li > button[aria-expanded="true"]::after { border:0; transform:none; height:1px; background:currentColor; width:11px }
+@media(max-width:900px) {
+  .recipe span { display:grid; gap:2px }
+  .profile h3 { font-size:clamp(1.45rem,3vw,1.7rem) }
+  .roast { gap:9px; font-size:.58rem }
+  .profile p { margin-bottom:12px }
+  .roast span { gap:5px }
+  .method { font-size:.82rem }
+}
+@media(max-width:767px) {
+  .steps li > div { scroll-margin-top:16px }
+  .steps .brew-art { margin:0 0 18px; height:clamp(176px,55vw,290px); color:var(--cream) }
+  .steps .brew-art .art-caption { left:14px; right:15px; gap:12px; bottom:12px }
+  .brew-count { font-size:1.25rem }
+  .art-caption .label { font-size:.58rem }
+  .profile h3 { font-size:clamp(1.65rem,7vw,2.35rem) }
+  .profile p { margin-bottom:18px }
+  .roast { font-size:.64rem; gap:13px }
+  .buy button { min-height:46px }
+  .foot-links a:not(.to-top) { padding:10px 0 }
+  #product .close { background:#100907e3 }
+  #product .close:hover { background:var(--cream) }
+  .product-copy { padding-top:20px }
+  .product-notes { margin-top:12px }
+  .product-story { line-height:1.55 }
+  .flavour { margin:18px 0 22px }
+  .product-actions { margin-top:20px }
+}
+@media(max-width:360px) {
+  .profile h3 { font-size:1.55rem }
+  .product-copy { padding-inline:14px }
+  .product-actions .button { font-size:.73rem; padding-inline:4px }
+  .quantity { gap:7px }
+  .timer button { padding-inline:10px }
+  .buy button { padding-inline:14px }
+  .foot-links { font-size:.75rem }
+}
+@media (prefers-reduced-motion:reduce) {
+  .portrait:hover .pack { transform:none }
+}
